@@ -56,6 +56,18 @@ Route::prefix('office')->name('office.')->group(function () {
         
         // معلومات الاشتراك
         Route::get('/subscription', [OfficeSubscriptionController::class, 'show'])->name('subscription');
+        Route::post('/subscription/renew', [OfficeSubscriptionController::class, 'renew'])->name('subscription.renew');
+        
+        // الباقات المتاحة
+        Route::get('/plans', [\App\Http\Controllers\Api\OfficePlanController::class, 'index'])->name('plans.index');
+        Route::get('/plans/{plan}', [\App\Http\Controllers\Api\OfficePlanController::class, 'show'])->name('plans.show');
+        
+        // المدفوعات
+        Route::prefix('payments')->name('payments.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Api\OfficePaymentController::class, 'index'])->name('index');
+            Route::get('/stats', [\App\Http\Controllers\Api\OfficePaymentController::class, 'stats'])->name('stats');
+            Route::get('/{payment}', [\App\Http\Controllers\Api\OfficePaymentController::class, 'show'])->name('show');
+        });
         
         // البيانات الأساسية (محمية - للمكاتب المسجلة فقط)
         Route::prefix('data')->name('data.')->group(function () {
