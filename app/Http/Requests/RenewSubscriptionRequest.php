@@ -26,7 +26,7 @@ class RenewSubscriptionRequest extends FormRequest
             'plan_id' => ['required', 'integer', 'exists:plans,id'],
             'billing_period' => ['required', 'in:monthly,quarterly,semi_annual,annual'],
             'payment_method' => ['required', 'in:cash,bank_transfer'],
-            'payment_proof' => ['required', 'image', 'mimes:jpeg,png,jpg,pdf', 'max:5120'], // 5MB
+            'payment_proof' => ['required', 'file', 'mimes:jpeg,png,jpg,pdf', 'max:5120'], // 5MB
             'notes' => ['nullable', 'string', 'max:500'],
         ];
     }
@@ -58,7 +58,7 @@ class RenewSubscriptionRequest extends FormRequest
             'payment_method.required' => 'طريقة الدفع مطلوبة',
             'payment_method.in' => 'طريقة الدفع غير صحيحة. الخيارات المتاحة: cash, bank_transfer',
             'payment_proof.required' => 'إيصال الدفع مطلوب',
-            'payment_proof.image' => 'إيصال الدفع يجب أن يكون صورة',
+            'payment_proof.file' => 'إيصال الدفع يجب أن يكون ملف',
             'payment_proof.mimes' => 'صيغة إيصال الدفع غير مدعومة. الصيغ المدعومة: jpeg, png, jpg, pdf',
             'payment_proof.max' => 'حجم إيصال الدفع يجب أن لا يتجاوز 5 ميجابايت',
         ];

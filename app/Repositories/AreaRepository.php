@@ -15,4 +15,13 @@ class AreaRepository extends BaseRepository
     {
         parent::__construct($model);
     }
+
+    public function getByDistrict($districtId)
+    {
+        return $this->query()
+            ->where('district_id', $districtId)
+            ->where('is_active', true)
+            ->orderBy('name_ar', 'asc')
+            ->get();
+    }
 }

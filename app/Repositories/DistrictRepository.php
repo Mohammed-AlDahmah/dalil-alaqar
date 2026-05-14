@@ -15,4 +15,13 @@ class DistrictRepository extends BaseRepository
     {
         parent::__construct($model);
     }
+
+    public function getByGovernorate($governorateId)
+    {
+        return $this->query()
+            ->where('governorate_id', $governorateId)
+            ->where('is_active', true)
+            ->orderBy('name_ar', 'asc')
+            ->get();
+    }
 }

@@ -161,7 +161,7 @@ class OfficeSubscriptionController extends Controller
                 
                 if ($currentSubscription && $currentSubscription->isActive()) {
                     // إذا يوجد اشتراك نشط، الجديد يبدأ بعد انتهائه
-                    $startDate = $currentSubscription->end_date->addDay();
+                    $startDate = $currentSubscription->end_date->copy()->addDay();
                 } else {
                     // إذا لا يوجد اشتراك نشط، يبدأ فوراً بعد الموافقة
                     $startDate = now();
@@ -169,30 +169,33 @@ class OfficeSubscriptionController extends Controller
 
                 // حساب تاريخ النهاية
                 $endDate = $this->subscriptionService->calculateEndDate($startDate, $request->billing_period);
+                $trialEndsAt = $plan->trial_days > 0 ? now()->addDays($plan->trial_days) : null;
 
-                // إنشاء الاشتراك (pending)
-                $subscription = $this->subscriptionService->create([
+                // إنشاء الاشتراك (pending) مباشرة
+                $subscription = \App\Models\Subscription::create([
                     'office_id' => $office->id,
                     'plan_id' => $plan->id,
                     'billing_period' => $request->billing_period,
                     'start_date' => $startDate,
                     'end_date' => $endDate,
+                    'trial_ends_at' => $trialEndsAt,
                     'status' => 'pending',
                     'notes' => $request->notes,
+                    'created_by' => $user->id,
                 ]);
 
                 // إنشاء الدفعة (pending)
-                $payment = $this->paymentService->create([
-                    'office_id' => $office->id,
-                    'subscription_id' => $subscription->id,
-                    'plan_id' => $plan->id,
-                    'billing_period' => $request->billing_period,
-                    'amount' => $amount,
-                    'payment_method' => $request->payment_method,
-                    'payment_proof' => $paymentProofPath,
-                    'payment_date' => now(),
-                    'payment_status' => 'pending',
-                ]);
+                $payment = $this->paymentService->create(
+                    office: $office,
+                    plan: $plan,
+                    billingPeriod: $request->billing_period,
+                    amount: $amount,
+                    paymentMethod: $request->payment_method,
+                    paymentProof: $paymentProofPath,
+                    paymentDate: now()->toDateTimeString(),
+                    subscription: $subscription,
+                    createdBy: $user->id
+                );
 
                 DB::commit();
 

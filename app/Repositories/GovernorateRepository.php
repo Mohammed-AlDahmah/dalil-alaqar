@@ -17,4 +17,9 @@ class GovernorateRepository extends BaseRepository
     {
         return $this->query()->where('is_active', true)->get();
     }
+
+    public function getActive()
+    {
+        return $this->active();
+    }
 }
