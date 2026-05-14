@@ -25,13 +25,13 @@ class UpdateOfficeEmployeeRequest extends FormRequest
         $userId = $this->route('employee'); // من الـ route parameter
 
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($userId)],
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'email' => ['sometimes', 'required', 'email', Rule::unique('users', 'email')->ignore($userId)],
             'password' => ['nullable', 'string', 'min:6'],
-            'phone_number' => ['required', 'string', 'max:20'],
+            'phone_number' => ['sometimes', 'required', 'string', 'max:20'],
             'whatsapp_number' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:500'],
-            'role' => ['required', 'in:manager,employee,viewer'],
+            'role' => ['sometimes', 'required', 'in:manager,employee,viewer'],
             'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ];
     }
