@@ -22,6 +22,7 @@ class UsersSeeder extends Seeder
             [
                 'name' => 'Super Admin',
                 'password' => Hash::make('password'),
+                'user_type' => 'admin',
                 'is_active' => true,
             ]
         );
@@ -37,6 +38,7 @@ class UsersSeeder extends Seeder
             [
                 'name' => 'Admin User',
                 'password' => Hash::make('password'),
+                'user_type' => 'admin',
                 'is_active' => true,
             ]
         );
@@ -52,6 +54,7 @@ class UsersSeeder extends Seeder
             [
                 'name' => 'Manager User',
                 'password' => Hash::make('password'),
+                'user_type' => 'admin',
                 'is_active' => true,
             ]
         );
@@ -67,6 +70,7 @@ class UsersSeeder extends Seeder
             [
                 'name' => 'Editor User',
                 'password' => Hash::make('password'),
+                'user_type' => 'admin',
                 'is_active' => true,
             ]
         );
@@ -82,6 +86,7 @@ class UsersSeeder extends Seeder
             [
                 'name' => 'Data Entry User',
                 'password' => Hash::make('password'),
+                'user_type' => 'admin',
                 'is_active' => true,
             ]
         );
@@ -97,6 +102,7 @@ class UsersSeeder extends Seeder
             [
                 'name' => 'Viewer User',
                 'password' => Hash::make('password'),
+                'user_type' => 'admin',
                 'is_active' => true,
             ]
         );

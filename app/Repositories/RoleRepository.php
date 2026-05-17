@@ -3,9 +3,10 @@
 namespace App\Repositories;
 
 use App\Models\Role;
+use App\Repositories\Contracts\RoleRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
 
-class RoleRepository extends BaseRepository
+class RoleRepository extends BaseRepository implements RoleRepositoryInterface
 {
     public function __construct(Role $model)
     {
@@ -19,7 +20,7 @@ class RoleRepository extends BaseRepository
 
     public function create(array $attributes)
     {
-        
+
         $role = $this->model->newQuery()->create([
             'name'        => $attributes['name'],
             'guard_name'  => $attributes['guard_name'] ?? 'web',

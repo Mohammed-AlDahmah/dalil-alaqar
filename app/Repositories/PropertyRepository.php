@@ -3,11 +3,14 @@
 namespace App\Repositories;
 
 use App\Models\Property;
+use App\Repositories\Contracts\PropertyRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
-class PropertyRepository extends BaseRepository
+class PropertyRepository extends BaseRepository implements PropertyRepositoryInterface
 {
     public function __construct(Property $model)
     {
@@ -131,16 +134,33 @@ class PropertyRepository extends BaseRepository
     }
 
     /**
-     * الحصول على عدد العقارات حسب الحالة
+     * الحصول على عدد العقارات حسب الحالة (استعلام واحد مع GROUP BY)
      */
     public function countByStatus(): array
     {
+        $counts = $this->model
+            ->select('status', DB::raw('COUNT(*) as count'))
+            ->groupBy('status')
+            ->pluck('count', 'status')
+            ->toArray();
+
         return [
-            'available' => $this->model->where('status', 'available')->count(),
-            'reserved' => $this->model->where('status', 'reserved')->count(),
-            'sold' => $this->model->where('status', 'sold')->count(),
-            'rented' => $this->model->where('status', 'rented')->count(),
+            'available' => $counts['available'] ?? 0,
+            'reserved' => $counts['reserved'] ?? 0,
+            'sold' => $counts['sold'] ?? 0,
+            'rented' => $counts['rented'] ?? 0,
         ];
+    }
+
+    /**
+     * عدد العقارات الجديدة هذا الشهر
+     */
+    public function countNewThisMonth(): int
+    {
+        return $this->model
+            ->whereMonth('created_at', Carbon::now()->month)
+            ->whereYear('created_at', Carbon::now()->year)
+            ->count();
     }
 
     /**
@@ -228,16 +248,28 @@ class PropertyRepository extends BaseRepository
     }
 
     /**
-     * عدد عقارات مكتب معين حسب الحالة
+     * عدد عقارات مكتب معين حسب الحالة (استعلام واحد مع GROUP BY)
      */
     public function countOfficePropertiesByStatus(int $officeId): array
     {
+        $counts = $this->model
+            ->where('office_id', $officeId)
+            ->select('status', DB::raw('COUNT(*) as count'))
+            ->groupBy('status')
+            ->pluck('count', 'status')
+            ->toArray();
+
+        $available = $counts['available'] ?? 0;
+        $reserved = $counts['reserved'] ?? 0;
+        $sold = $counts['sold'] ?? 0;
+        $rented = $counts['rented'] ?? 0;
+
         return [
-            'total' => $this->model->where('office_id', $officeId)->count(),
-            'available' => $this->model->where('office_id', $officeId)->where('status', 'available')->count(),
-            'reserved' => $this->model->where('office_id', $officeId)->where('status', 'reserved')->count(),
-            'sold' => $this->model->where('office_id', $officeId)->where('status', 'sold')->count(),
-            'rented' => $this->model->where('office_id', $officeId)->where('status', 'rented')->count(),
+            'total' => $available + $reserved + $sold + $rented,
+            'available' => $available,
+            'reserved' => $reserved,
+            'sold' => $sold,
+            'rented' => $rented,
         ];
     }
 }

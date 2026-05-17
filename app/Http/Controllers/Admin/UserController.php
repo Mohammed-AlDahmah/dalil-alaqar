@@ -8,15 +8,16 @@ use Illuminate\Http\Request;
 use App\Http\Requests\UpdateUserRequest;
 use Inertia\Inertia;
 use App\Services\UserService;
+use App\Repositories\Contracts\OfficeRepositoryInterface;
 use App\Models\User;
 use App\DTOs\UserDTO;
 use App\Http\Requests\StoreUserRequest;
 
 class UserController extends Controller
 {
-
-    public function __construct()
-    {
+    public function __construct(
+        private OfficeRepositoryInterface $officeRepository
+    ) {
         $this->middleware('permission:users.view')->only(['index', 'show']);
         $this->middleware('permission:users.create')->only(['create', 'store']);
         $this->middleware('permission:users.update')->only(['edit', 'update' , 'activate', 'deactivate']);
@@ -38,10 +39,7 @@ class UserController extends Controller
 
     public function create()
     {
-        $offices = \App\Models\Office::where('status', 'active')
-            ->select('id', 'name', 'email')
-            ->orderBy('name')
-            ->get();
+        $offices = $this->officeRepository->getActiveList();
 
         return Inertia::render('Admin/User/Create', [
             'offices' => $offices,
@@ -72,10 +70,7 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        $offices = \App\Models\Office::where('status', 'active')
-            ->select('id', 'name', 'email')
-            ->orderBy('name')
-            ->get();
+        $offices = $this->officeRepository->getActiveList();
 
         $userDTO = UserDTO::fromModel($user)->toArray();
 

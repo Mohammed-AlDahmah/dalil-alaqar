@@ -3,56 +3,83 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-// Repositories
-use App\Repositories\UserRepository;
-use App\Repositories\AreaRepository;
-use App\Repositories\DistrictRepository;
-use App\Repositories\GovernorateRepository;
-use App\Repositories\PaymentRepository;
+
+// Repository Interfaces
+use App\Repositories\Contracts\PropertyRepositoryInterface;
+use App\Repositories\Contracts\OfficeRepositoryInterface;
+use App\Repositories\Contracts\SubscriptionRepositoryInterface;
+use App\Repositories\Contracts\PaymentRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Contracts\GovernorateRepositoryInterface;
+use App\Repositories\Contracts\DistrictRepositoryInterface;
+use App\Repositories\Contracts\AreaRepositoryInterface;
+use App\Repositories\Contracts\PropertyTypeRepositoryInterface;
+use App\Repositories\Contracts\OfferTypeRepositoryInterface;
+use App\Repositories\Contracts\AdvertisementRepositoryInterface;
+use App\Repositories\Contracts\PromotionRepositoryInterface;
+use App\Repositories\Contracts\CurrencyRepositoryInterface;
+use App\Repositories\Contracts\RoleRepositoryInterface;
+use App\Repositories\Contracts\PermissionRepositoryInterface;
+use App\Repositories\Contracts\ActivityLogRepositoryInterface;
+use App\Repositories\Contracts\PlanRepositoryInterface;
+use App\Repositories\Contracts\ReviewRepositoryInterface;
+use App\Repositories\Contracts\ComplaintRepositoryInterface;
+use App\Repositories\Contracts\ConversationRepositoryInterface;
+
+// Repository Implementations
 use App\Repositories\PropertyRepository;
+use App\Repositories\OfficeRepository;
+use App\Repositories\SubscriptionRepository;
+use App\Repositories\PaymentRepository;
+use App\Repositories\UserRepository;
+use App\Repositories\GovernorateRepository;
+use App\Repositories\DistrictRepository;
+use App\Repositories\AreaRepository;
 use App\Repositories\PropertyTypeRepository;
 use App\Repositories\OfferTypeRepository;
-// Models
-use App\Models\User;
-use App\Models\Area;
-use App\Models\District;
-use App\Models\Governorate;
-use App\Models\Payment;
-use App\Models\Property;
-use App\Models\PropertyType;
-use App\Models\OfferType;
-
-// Services
-use App\Services\UserService;
-use App\Services\AreaService;
-use App\Services\DistrictService;
-use App\Services\GovernorateService;
-use App\Services\PropertyService;
-use App\Services\PropertyTypeService;
-use App\Services\OfferTypeService;
-
+use App\Repositories\AdvertisementRepository;
+use App\Repositories\PromotionRepository;
+use App\Repositories\CurrencyRepository;
+use App\Repositories\RoleRepository;
+use App\Repositories\PermissionRepository;
+use App\Repositories\ActivityLogRepository;
+use App\Repositories\PlanRepository;
+use App\Repositories\ReviewRepository;
+use App\Repositories\ComplaintRepository;
+use App\Repositories\ConversationRepository;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
-    public function register()
-    {
-        $this->app->bind(UserRepository::class, fn($app) => new UserRepository($app->make(User::class)));
-        $this->app->bind(AreaRepository::class, fn($app) => new AreaRepository($app->make(Area::class)));
-        $this->app->bind(DistrictRepository::class, fn($app) => new DistrictRepository($app->make(District::class)));
-        $this->app->bind(GovernorateRepository::class, fn($app) => new GovernorateRepository($app->make(Governorate::class)));
-        $this->app->bind(PaymentRepository::class, fn($app) => new PaymentRepository($app->make(Payment::class)));
-        $this->app->bind(PropertyRepository::class, fn($app) => new PropertyRepository($app->make(Property::class)));
-        $this->app->bind(PropertyTypeRepository::class, fn($app) => new PropertyTypeRepository($app->make(PropertyType::class)));
-        $this->app->bind(OfferTypeRepository::class, fn($app) => new OfferTypeRepository($app->make(OfferType::class)));
-        
+    /**
+     * Interface-to-implementation bindings for all repositories.
+     */
+    private array $repositories = [
+        PropertyRepositoryInterface::class => PropertyRepository::class,
+        OfficeRepositoryInterface::class => OfficeRepository::class,
+        SubscriptionRepositoryInterface::class => SubscriptionRepository::class,
+        PaymentRepositoryInterface::class => PaymentRepository::class,
+        UserRepositoryInterface::class => UserRepository::class,
+        GovernorateRepositoryInterface::class => GovernorateRepository::class,
+        DistrictRepositoryInterface::class => DistrictRepository::class,
+        AreaRepositoryInterface::class => AreaRepository::class,
+        PropertyTypeRepositoryInterface::class => PropertyTypeRepository::class,
+        OfferTypeRepositoryInterface::class => OfferTypeRepository::class,
+        AdvertisementRepositoryInterface::class => AdvertisementRepository::class,
+        PromotionRepositoryInterface::class => PromotionRepository::class,
+        CurrencyRepositoryInterface::class => CurrencyRepository::class,
+        RoleRepositoryInterface::class => RoleRepository::class,
+        PermissionRepositoryInterface::class => PermissionRepository::class,
+        ActivityLogRepositoryInterface::class => ActivityLogRepository::class,
+        PlanRepositoryInterface::class => PlanRepository::class,
+        ReviewRepositoryInterface::class => ReviewRepository::class,
+        ComplaintRepositoryInterface::class => ComplaintRepository::class,
+        ConversationRepositoryInterface::class => ConversationRepository::class,
+    ];
 
-        // Bind Services to their Repositories
-        $this->app->bind(UserService::class, fn($app) => new UserService($app->make(UserRepository::class)));
-        $this->app->bind(AreaService::class, fn($app) => new AreaService($app->make(AreaRepository::class)));
-        $this->app->bind(DistrictService::class, fn($app) => new DistrictService($app->make(DistrictRepository::class)));
-        $this->app->bind(GovernorateService::class, fn($app) => new GovernorateService($app->make(GovernorateRepository::class)));
-        $this->app->bind(PropertyService::class, fn($app) => new PropertyService($app->make(PropertyRepository::class)));
-        $this->app->bind(PropertyTypeService::class, fn($app) => new PropertyTypeService($app->make(PropertyTypeRepository::class)));
-        $this->app->bind(OfferTypeService::class, fn($app) => new OfferTypeService($app->make(OfferTypeRepository::class)));
+    public function register(): void
+    {
+        foreach ($this->repositories as $interface => $implementation) {
+            $this->app->bind($interface, $implementation);
+        }
     }
 }

@@ -2,17 +2,22 @@
 
 namespace App\Services;
 
-use App\Models\Office;
-use App\Models\Subscription;
-use App\Models\Payment;
-use App\Models\Property;
-use App\Models\User;
+use App\Repositories\Contracts\OfficeRepositoryInterface;
+use App\Repositories\Contracts\SubscriptionRepositoryInterface;
+use App\Repositories\Contracts\PaymentRepositoryInterface;
+use App\Repositories\Contracts\PropertyRepositoryInterface;
 use Spatie\Activitylog\Models\Activity;
-use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class DashboardService
 {
+    public function __construct(
+        private OfficeRepositoryInterface $officeRepository,
+        private SubscriptionRepositoryInterface $subscriptionRepository,
+        private PaymentRepositoryInterface $paymentRepository,
+        private PropertyRepositoryInterface $propertyRepository,
+    ) {}
+
     /**
      * الحصول على جميع إحصائيات Dashboard
      */
@@ -31,21 +36,18 @@ class DashboardService
      */
     private function getOfficesStats(): array
     {
-        $total = Office::count();
-        $active = Office::where('status', 'active')->count();
-        $inactive = Office::where('status', 'inactive')->count();
-        $suspended = Office::where('status', 'suspended')->count();
-        
-        // المكاتب الجديدة هذا الشهر
-        $newThisMonth = Office::whereMonth('created_at', Carbon::now()->month)
-            ->whereYear('created_at', Carbon::now()->year)
-            ->count();
+        // استعلام واحد مع GROUP BY بدلاً من 4 استعلامات منفصلة
+        $stats = $this->officeRepository->getStatsByStatus();
+        $newThisMonth = $this->officeRepository->countNewThisMonth();
+
+        $total = ($stats['active'] ?? 0) + ($stats['inactive'] ?? 0) + ($stats['suspended'] ?? 0);
+        $active = $stats['active'] ?? 0;
 
         return [
             'total' => $total,
             'active' => $active,
-            'inactive' => $inactive,
-            'suspended' => $suspended,
+            'inactive' => $stats['inactive'] ?? 0,
+            'suspended' => $stats['suspended'] ?? 0,
             'new_this_month' => $newThisMonth,
             'active_percentage' => $total > 0 ? round(($active / $total) * 100, 1) : 0,
         ];
@@ -56,28 +58,21 @@ class DashboardService
      */
     private function getSubscriptionsStats(): array
     {
-        $active = Subscription::where('status', 'active')->count();
-        $expired = Subscription::where('status', 'expired')->count();
-        $cancelled = Subscription::where('status', 'cancelled')->count();
-        
+        // استعلام واحد مع GROUP BY بدلاً من 3 استعلامات منفصلة
+        $stats = $this->subscriptionRepository->countByStatus();
+
         // الاشتراكات القريبة من الانتهاء (خلال 7 أيام)
-        $expiringSoon = Subscription::where('status', 'active')
-            ->where('end_date', '<=', Carbon::now()->addDays(7))
-            ->where('end_date', '>=', Carbon::now())
-            ->count();
-        
+        $expiringSoon = $this->subscriptionRepository->countExpiringSoon(7);
+
         // الاشتراكات القريبة من الانتهاء (خلال 30 يوم)
-        $expiringThisMonth = Subscription::where('status', 'active')
-            ->where('end_date', '<=', Carbon::now()->addDays(30))
-            ->where('end_date', '>=', Carbon::now())
-            ->count();
+        $expiringThisMonth = $this->subscriptionRepository->countExpiringSoon(30);
 
         return [
-            'active' => $active,
-            'expired' => $expired,
-            'cancelled' => $cancelled,
-            'expiring_soon' => $expiringSoon, // خلال 7 أيام
-            'expiring_this_month' => $expiringThisMonth, // خلال 30 يوم
+            'active' => $stats['active'] ?? 0,
+            'expired' => $stats['expired'] ?? 0,
+            'cancelled' => $stats['cancelled'] ?? 0,
+            'expiring_soon' => $expiringSoon,
+            'expiring_this_month' => $expiringThisMonth,
         ];
     }
 
@@ -86,31 +81,18 @@ class DashboardService
      */
     private function getPaymentsStats(): array
     {
-        $pending = Payment::where('payment_status', 'pending')->count();
-        $confirmed = Payment::where('payment_status', 'confirmed')->count();
-        $rejected = Payment::where('payment_status', 'rejected')->count();
-        
-        // المبالغ المعلقة
-        $pendingAmount = Payment::where('payment_status', 'pending')->sum('amount');
-        
-        // الدفعات المؤكدة هذا الشهر
-        $confirmedThisMonth = Payment::where('payment_status', 'confirmed')
-            ->whereMonth('confirmed_at', Carbon::now()->month)
-            ->whereYear('confirmed_at', Carbon::now()->year)
-            ->count();
-        
+        // استعلام واحد مع GROUP BY بدلاً من 3 استعلامات منفصلة
+        $stats = $this->paymentRepository->getStatsByStatus();
+
         // إجمالي الإيرادات هذا الشهر
-        $revenueThisMonth = Payment::where('payment_status', 'confirmed')
-            ->whereMonth('confirmed_at', Carbon::now()->month)
-            ->whereYear('confirmed_at', Carbon::now()->year)
-            ->sum('amount');
+        $revenueThisMonth = $this->paymentRepository->getRevenueThisMonth();
 
         return [
-            'pending' => $pending,
-            'confirmed' => $confirmed,
-            'rejected' => $rejected,
-            'pending_amount' => $pendingAmount,
-            'confirmed_this_month' => $confirmedThisMonth,
+            'pending' => $stats['pending'] ?? 0,
+            'confirmed' => $stats['confirmed'] ?? 0,
+            'rejected' => $stats['rejected'] ?? 0,
+            'pending_amount' => $stats['pending_amount'] ?? 0,
+            'confirmed_this_month' => $stats['confirmed_this_month'] ?? 0,
             'revenue_this_month' => $revenueThisMonth,
         ];
     }
@@ -120,24 +102,19 @@ class DashboardService
      */
     private function getPropertiesStats(): array
     {
-        $total = Property::count();
-        $available = Property::where('status', 'available')->count();
-        $reserved = Property::where('status', 'reserved')->count();
-        $sold = Property::where('status', 'sold')->count();
-        $rented = Property::where('status', 'rented')->count();
-        
-        // العقارات الجديدة هذا الشهر
-        $newThisMonth = Property::whereMonth('created_at', Carbon::now()->month)
-            ->whereYear('created_at', Carbon::now()->year)
-            ->count();
+        // استعلام واحد مع GROUP BY بدلاً من 5 استعلامات منفصلة
+        $stats = $this->propertyRepository->countByStatus();
+
+        $total = ($stats['available'] ?? 0) + ($stats['reserved'] ?? 0)
+            + ($stats['sold'] ?? 0) + ($stats['rented'] ?? 0);
 
         return [
             'total' => $total,
-            'available' => $available,
-            'reserved' => $reserved,
-            'sold' => $sold,
-            'rented' => $rented,
-            'new_this_month' => $newThisMonth,
+            'available' => $stats['available'] ?? 0,
+            'reserved' => $stats['reserved'] ?? 0,
+            'sold' => $stats['sold'] ?? 0,
+            'rented' => $stats['rented'] ?? 0,
+            'new_this_month' => $this->propertyRepository->countNewThisMonth(),
         ];
     }
 
@@ -179,22 +156,18 @@ class DashboardService
     }
 
     /**
-     * رسم بياني: الاشتراكات الشهرية (آخر 6 أشهر)
+     * رسم بياني: الاشتراكات الشهرية (آخر 6 أشهر) - استعلام واحد مع GROUP BY
      */
     private function getSubscriptionsMonthlyChart(): array
     {
+        $monthlyData = $this->subscriptionRepository->getMonthlySubscriptions(6);
+
         $months = [];
         $data = [];
 
-        for ($i = 5; $i >= 0; $i--) {
-            $date = Carbon::now()->subMonths($i);
-            $monthName = $date->locale('ar')->translatedFormat('F');
-            
-            $count = Subscription::whereMonth('created_at', $date->month)
-                ->whereYear('created_at', $date->year)
-                ->count();
-
-            $months[] = $monthName;
+        foreach ($monthlyData as $monthKey => $count) {
+            $date = Carbon::createFromFormat('Y-m', $monthKey);
+            $months[] = $date->locale('ar')->translatedFormat('F');
             $data[] = $count;
         }
 
@@ -205,38 +178,35 @@ class DashboardService
     }
 
     /**
-     * رسم بياني: توزيع المكاتب حسب الحالة
+     * رسم بياني: توزيع المكاتب حسب الحالة - يستخدم نفس بيانات getStatsByStatus
      */
     private function getOfficesByStatusChart(): array
     {
-        $active = Office::where('status', 'active')->count();
-        $inactive = Office::where('status', 'inactive')->count();
-        $suspended = Office::where('status', 'suspended')->count();
+        $stats = $this->officeRepository->getStatsByStatus();
 
         return [
             'labels' => ['نشطة', 'معطلة', 'معلقة'],
-            'data' => [$active, $inactive, $suspended],
+            'data' => [
+                $stats['active'] ?? 0,
+                $stats['inactive'] ?? 0,
+                $stats['suspended'] ?? 0,
+            ],
         ];
     }
 
     /**
-     * رسم بياني: الإيرادات الشهرية (آخر 6 أشهر)
+     * رسم بياني: الإيرادات الشهرية (آخر 6 أشهر) - استعلام واحد مع GROUP BY
      */
     private function getRevenueMonthlyChart(): array
     {
+        $monthlyData = $this->paymentRepository->getMonthlyRevenue(6);
+
         $months = [];
         $data = [];
 
-        for ($i = 5; $i >= 0; $i--) {
-            $date = Carbon::now()->subMonths($i);
-            $monthName = $date->locale('ar')->translatedFormat('F');
-            
-            $revenue = Payment::where('payment_status', 'confirmed')
-                ->whereMonth('confirmed_at', $date->month)
-                ->whereYear('confirmed_at', $date->year)
-                ->sum('amount');
-
-            $months[] = $monthName;
+        foreach ($monthlyData as $monthKey => $revenue) {
+            $date = Carbon::createFromFormat('Y-m', $monthKey);
+            $months[] = $date->locale('ar')->translatedFormat('F');
             $data[] = $revenue;
         }
 
@@ -251,14 +221,14 @@ class DashboardService
      */
     public function getAlerts(): array
     {
+        $paymentStats = $this->paymentRepository->getStatsByStatus();
+        $officeStats = $this->officeRepository->getStatsByStatus();
+
         return [
-            'pending_payments' => Payment::where('payment_status', 'pending')->count(),
-            'expiring_subscriptions' => Subscription::where('status', 'active')
-                ->where('end_date', '<=', Carbon::now()->addDays(7))
-                ->where('end_date', '>=', Carbon::now())
-                ->count(),
-            'inactive_offices' => Office::where('status', 'inactive')->count(),
-            'suspended_offices' => Office::where('status', 'suspended')->count(),
+            'pending_payments' => $paymentStats['pending'] ?? 0,
+            'expiring_subscriptions' => $this->subscriptionRepository->countExpiringSoon(7),
+            'inactive_offices' => $officeStats['inactive'] ?? 0,
+            'suspended_offices' => $officeStats['suspended'] ?? 0,
         ];
     }
 }

@@ -7,17 +7,18 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 use App\Services\AreaService;
+use App\Repositories\Contracts\DistrictRepositoryInterface;
 use App\Http\Requests\StoreAreaRequest;
 use App\Http\Requests\UpdateAreaRequest;
 
 use App\DTOs\AreaDTO;
 use App\Models\Area;
-use App\Models\District;
 
 class AreaController extends Controller
 {
-    public function __construct()
-    {
+    public function __construct(
+        private DistrictRepositoryInterface $districtRepository
+    ) {
         $this->middleware('permission:areas.view')->only(['index', 'show']);
         $this->middleware('permission:areas.create')->only(['create', 'store']);
         $this->middleware('permission:areas.update')->only(['edit', 'update' , 'activate', 'deactivate']);
@@ -41,8 +42,7 @@ class AreaController extends Controller
 
     public function create()
     {
-        // نحتاج قائمة المديريات للاختيار
-        $districts = District::query()->select(['id', 'name_ar', 'name_en'])->get();
+        $districts = $this->districtRepository->getSelectList();
 
         return Inertia::render('Admin/Area/Create', [
             'districts' => $districts,
@@ -59,8 +59,6 @@ class AreaController extends Controller
 
     public function show(Area $area)
     {
-        // إن كان DTO يعتمد على علاقات، AreaRepository يحمّل district افتراضياً،
-        // أما هنا فلدقة أكبر يمكن تحميلها:
         $area->loadMissing(['district:id,name_ar,name_en']);
 
         $dto = AreaDTO::fromModel($area)->toArray();
@@ -74,7 +72,7 @@ class AreaController extends Controller
     {
         $area->loadMissing(['district:id,name_ar,name_en']);
 
-        $districts = District::query()->select(['id', 'name_ar', 'name_en'])->get();
+        $districts = $this->districtRepository->getSelectList();
         $dto = AreaDTO::fromModel($area)->toArray();
 
         return Inertia::render('Admin/Area/Edit', [

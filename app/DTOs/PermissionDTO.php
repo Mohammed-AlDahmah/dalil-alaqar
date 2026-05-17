@@ -9,14 +9,27 @@ class PermissionDTO extends BaseDTO
     public $id;
     public $name;
 
-    public function __construct($id, $name)
+    protected function fill(array $data): void
     {
-        $this->id = $id;
-        $this->name = $name;
+        $this->id = $data['id'] ?? null;
+        $this->name = $data['name'] ?? null;
     }
 
-    public static function fromModel(Permission $p): self
+    public static function fromModel($model): static
     {
-        return new self($p->id, $p->name);
+        /** @var Permission $p */
+        $p = $model;
+        return new self([
+            'id' => $p->id,
+            'name' => $p->name,
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+        ];
     }
 }

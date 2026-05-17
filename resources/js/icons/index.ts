@@ -47,6 +47,7 @@ import BellIcon from "./BellIcon.vue";
 import BarChartIcon from "./BarChartIcon.vue";
 import BuildingIcon from "./BuildingIcon.vue";
 import HistoryIcon from "./HistoryIcon.vue";
+import GlobeIcon from "./GlobeIcon.vue";
 
 export {
   BellIcon,
@@ -98,4 +99,5 @@ export {
   MailBox,
   SendIcon,
   DraftIcon,
+  GlobeIcon,
 };

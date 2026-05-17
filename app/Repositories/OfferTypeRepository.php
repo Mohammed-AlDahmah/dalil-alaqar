@@ -3,9 +3,10 @@
 namespace App\Repositories;
 
 use App\Models\OfferType;
+use App\Repositories\Contracts\OfferTypeRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
 
-class OfferTypeRepository extends BaseRepository
+class OfferTypeRepository extends BaseRepository implements OfferTypeRepositoryInterface
 {
     public function __construct(OfferType $model)
     {

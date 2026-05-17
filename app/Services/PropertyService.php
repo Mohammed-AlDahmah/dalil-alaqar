@@ -3,16 +3,16 @@
 namespace App\Services;
 
 use App\DTOs\PropertyDTO;
-use App\Repositories\PropertyRepository;
+use App\Repositories\Contracts\PropertyRepositoryInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class PropertyService
 {
-    protected PropertyRepository $propertyRepository;
+    protected PropertyRepositoryInterface $propertyRepository;
 
-    public function __construct(PropertyRepository $propertyRepository)
+    public function __construct(PropertyRepositoryInterface $propertyRepository)
     {
         $this->propertyRepository = $propertyRepository;
     }
@@ -262,9 +262,6 @@ class PropertyService
 
             $property = $this->propertyRepository->create($data);
 
-            // تحديث عدد العقارات في المكتب
-            $property->office->increment('total_properties');
-
             // تسجيل النشاط
             activity()
                 ->performedOn($property)
@@ -337,9 +334,6 @@ class PropertyService
             $deleted = $this->propertyRepository->delete($id);
 
             if ($deleted) {
-                // تحديث عدد العقارات في المكتب
-                $property->office->decrement('total_properties');
-
                 // تسجيل النشاط
                 activity()
                     ->performedOn($property)

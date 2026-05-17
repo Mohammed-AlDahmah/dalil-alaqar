@@ -16,35 +16,34 @@ class AreaDTO extends BaseDTO
     public $created_by;
     public $updated_by;
 
-    public function __construct($id, $name_ar, $name_en, $is_active, $district_id, $created_by, $updated_by, $district_name_ar = null, $district_name_en = null)
+    protected function fill(array $data): void
     {
-        $this->id = $id;
-        $this->name_ar = $name_ar;
-        $this->name_en = $name_en;
-        $this->is_active = $is_active;
-        $this->district_id = $district_id;
-        $this->created_by = $created_by;
-        $this->updated_by = $updated_by;
-        $this->district_name_ar = $district_name_ar;
-        $this->district_name_en = $district_name_en;
+        $this->id = $data['id'] ?? null;
+        $this->name_ar = $data['name_ar'] ?? null;
+        $this->name_en = $data['name_en'] ?? null;
+        $this->is_active = $data['is_active'] ?? null;
+        $this->district_id = $data['district_id'] ?? null;
+        $this->created_by = $data['created_by'] ?? null;
+        $this->updated_by = $data['updated_by'] ?? null;
+        $this->district_name_ar = $data['district_name_ar'] ?? null;
+        $this->district_name_en = $data['district_name_en'] ?? null;
     }
 
-    public static function fromModel(Area $area): self
+    public static function fromModel($model): static
     {
-        $d_ar = $area->district ? $area->district->name_ar : null;
-        $d_en = $area->district ? $area->district->name_en : null;
-
-        return new self(
-            $area->id,
-            $area->name_ar,
-            $area->name_en,
-            $area->is_active,
-            $area->district_id,
-            $area->created_by,
-            $area->updated_by,
-            $d_ar,
-            $d_en
-        );
+        /** @var Area $area */
+        $area = $model;
+        return new self([
+            'id' => $area->id,
+            'name_ar' => $area->name_ar,
+            'name_en' => $area->name_en,
+            'is_active' => $area->is_active,
+            'district_id' => $area->district_id,
+            'created_by' => $area->created_by,
+            'updated_by' => $area->updated_by,
+            'district_name_ar' => $area->district ? $area->district->name_ar : null,
+            'district_name_en' => $area->district ? $area->district->name_en : null,
+        ]);
     }
 
     public function toArray(): array

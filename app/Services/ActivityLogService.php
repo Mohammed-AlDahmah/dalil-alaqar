@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\Repositories\ActivityLogRepository;
+use App\Repositories\Contracts\ActivityLogRepositoryInterface;
 
 class ActivityLogService
 {
-    protected ActivityLogRepository $logs;
+    protected ActivityLogRepositoryInterface $logs;
 
-    public function __construct(ActivityLogRepository $logs)
+    public function __construct(ActivityLogRepositoryInterface $logs)
     {
         $this->logs = $logs;
     }
@@ -20,7 +20,7 @@ class ActivityLogService
 
     public function paginate(int $perPage = 15, array $with = [])
     {
-        
+
         return $this->logs->paginate($perPage, $with);
     }
 

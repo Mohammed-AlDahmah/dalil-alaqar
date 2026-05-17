@@ -14,6 +14,7 @@ class Plan extends BaseModel
         'name',
         'slug',
         'description',
+        'currency_id',
         'price_monthly',
         'price_quarterly',
         'price_semi_annual',
@@ -45,6 +46,11 @@ class Plan extends BaseModel
     }
 
     // العلاقات
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class);
+    }
+
     public function subscriptions()
     {
         return $this->hasMany(Subscription::class);

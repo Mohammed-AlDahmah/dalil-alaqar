@@ -6,39 +6,53 @@ use App\Models\OfferType;
 
 class OfferTypeDTO extends BaseDTO
 {
-    public function __construct(
-        public ?int $id = null,
-        public ?string $name = null,
-        public ?bool $is_active = true,
-        public ?int $created_by = null,
-        public ?int $updated_by = null,
-        public ?string $created_at = null,
-        public ?string $updated_at = null,
-        public ?string $deleted_at = null,
-        public ?array $creator = null,
-        public ?array $updater = null,
-    ) {}
+    public ?int $id;
+    public ?string $name;
+    public ?bool $is_active;
+    public ?int $created_by;
+    public ?int $updated_by;
+    public ?string $created_at;
+    public ?string $updated_at;
+    public ?string $deleted_at;
+    public ?array $creator;
+    public ?array $updater;
 
-    public static function fromModel(OfferType $offerType): self
+    protected function fill(array $data): void
     {
-        return new self(
-            id: $offerType->id,
-            name: $offerType->name,
-            is_active: $offerType->is_active,
-            created_by: $offerType->created_by,
-            updated_by: $offerType->updated_by,
-            created_at: $offerType->created_at?->toDateTimeString(),
-            updated_at: $offerType->updated_at?->toDateTimeString(),
-            deleted_at: $offerType->deleted_at?->toDateTimeString(),
-            creator: $offerType->creator ? [
+        $this->id = $data['id'] ?? null;
+        $this->name = $data['name'] ?? null;
+        $this->is_active = $data['is_active'] ?? true;
+        $this->created_by = $data['created_by'] ?? null;
+        $this->updated_by = $data['updated_by'] ?? null;
+        $this->created_at = $data['created_at'] ?? null;
+        $this->updated_at = $data['updated_at'] ?? null;
+        $this->deleted_at = $data['deleted_at'] ?? null;
+        $this->creator = $data['creator'] ?? null;
+        $this->updater = $data['updater'] ?? null;
+    }
+
+    public static function fromModel($model): static
+    {
+        /** @var OfferType $offerType */
+        $offerType = $model;
+        return new self([
+            'id' => $offerType->id,
+            'name' => $offerType->name,
+            'is_active' => $offerType->is_active,
+            'created_by' => $offerType->created_by,
+            'updated_by' => $offerType->updated_by,
+            'created_at' => $offerType->created_at?->toDateTimeString(),
+            'updated_at' => $offerType->updated_at?->toDateTimeString(),
+            'deleted_at' => $offerType->deleted_at?->toDateTimeString(),
+            'creator' => $offerType->creator ? [
                 'id' => $offerType->creator->id,
                 'name' => $offerType->creator->name,
             ] : null,
-            updater: $offerType->updater ? [
+            'updater' => $offerType->updater ? [
                 'id' => $offerType->updater->id,
                 'name' => $offerType->updater->name,
             ] : null,
-        );
+        ]);
     }
 
     public function toArray(): array

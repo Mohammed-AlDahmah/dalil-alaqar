@@ -23,68 +23,54 @@ class UserDTO extends BaseDTO
     public $created_at;
     public $updated_at;
 
-    public function __construct(
-        $id,
-        $name,
-        $email,
-        $address,
-        $phone_number,
-        $whatsapp_number,
-        $user_type,
-        $role,
-        $office_id,
-        $office,
-        $is_active,
-        $avatar,
-        $locale,
-        $last_login_at,
-        $created_at,
-        $updated_at
-    ) {
-        $this->id = $id;
-        $this->name = $name;
-        $this->email = $email;
-        $this->address = $address;
-        $this->phone_number = $phone_number;
-        $this->whatsapp_number = $whatsapp_number;
-        $this->user_type = $user_type;
-        $this->role = $role;
-        $this->office_id = $office_id;
-        $this->office = $office;
-        $this->is_active = $is_active;
-        $this->avatar = $avatar;
-        $this->locale = $locale;
-        $this->last_login_at = $last_login_at;
-        $this->created_at = $created_at;
-        $this->updated_at = $updated_at;
+    protected function fill(array $data): void
+    {
+        $this->id = $data['id'] ?? null;
+        $this->name = $data['name'] ?? null;
+        $this->email = $data['email'] ?? null;
+        $this->address = $data['address'] ?? null;
+        $this->phone_number = $data['phone_number'] ?? null;
+        $this->whatsapp_number = $data['whatsapp_number'] ?? null;
+        $this->user_type = $data['user_type'] ?? null;
+        $this->role = $data['role'] ?? null;
+        $this->office_id = $data['office_id'] ?? null;
+        $this->office = $data['office'] ?? null;
+        $this->is_active = $data['is_active'] ?? null;
+        $this->avatar = $data['avatar'] ?? null;
+        $this->locale = $data['locale'] ?? null;
+        $this->last_login_at = $data['last_login_at'] ?? null;
+        $this->created_at = $data['created_at'] ?? null;
+        $this->updated_at = $data['updated_at'] ?? null;
     }
 
-    public static function fromModel(User $user): self
+    public static function fromModel($model): static
     {
+        /** @var User $user */
+        $user = $model;
         $user->loadMissing(['office']);
 
-        return new self(
-            $user->id,
-            $user->name,
-            $user->email,
-            $user->address,
-            $user->phone_number,
-            $user->whatsapp_number,
-            $user->user_type,
-            $user->role,
-            $user->office_id,
-            $user->office ? [
+        return new self([
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'address' => $user->address,
+            'phone_number' => $user->phone_number,
+            'whatsapp_number' => $user->whatsapp_number,
+            'user_type' => $user->user_type,
+            'role' => $user->role,
+            'office_id' => $user->office_id,
+            'office' => $user->office ? [
                 'id' => $user->office->id,
                 'name' => $user->office->name,
                 'email' => $user->office->email,
             ] : null,
-            $user->is_active,
-            $user->avatar,
-            $user->locale,
-            $user->last_login_at?->format('Y-m-d H:i:s'),
-            $user->created_at?->format('Y-m-d H:i:s'),
-            $user->updated_at?->format('Y-m-d H:i:s')
-        );
+            'is_active' => $user->is_active,
+            'avatar' => $user->avatar,
+            'locale' => $user->locale,
+            'last_login_at' => $user->last_login_at?->format('Y-m-d H:i:s'),
+            'created_at' => $user->created_at?->format('Y-m-d H:i:s'),
+            'updated_at' => $user->updated_at?->format('Y-m-d H:i:s'),
+        ]);
     }
 
     public function toArray(): array

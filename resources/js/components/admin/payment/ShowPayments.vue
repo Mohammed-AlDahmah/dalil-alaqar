@@ -83,11 +83,8 @@
             </td>
             <td class="px-4 py-3 border border-gray-100 dark:border-gray-800">
               <Tooltip :text="t('common.view')">
-                <button @click="goToShow(payment.id)" class="text-gray-500 hover:text-brand-500 dark:text-gray-400 dark:hover:text-brand-500">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M2.5 10C2.5 10 5 4.16667 10 4.16667C15 4.16667 17.5 10 17.5 10C17.5 10 15 15.8333 10 15.8333C5 15.8333 2.5 10 2.5 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M10 12.5C11.3807 12.5 12.5 11.3807 12.5 10C12.5 8.61929 11.3807 7.5 10 7.5C8.61929 7.5 7.5 8.61929 7.5 10C7.5 11.3807 8.61929 12.5 10 12.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+                <button @click="goToShow(payment.id)" class="text-brand-500 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.75" fill="currentColor"/></svg>
                 </button>
               </Tooltip>
             </td>
@@ -122,6 +119,7 @@
 </template>
 
 <script setup>
+import { formatCurrency } from '@/utils/formatNumber'
 import { ref, computed, watch } from 'vue'
 import { router } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
@@ -167,11 +165,7 @@ const visiblePages = computed(() => {
 
 // Methods
 const formatPrice = (price) => {
-  return new Intl.NumberFormat('ar-YE', {
-    style: 'currency',
-    currency: 'YER',
-    minimumFractionDigits: 0,
-  }).format(price)
+  return formatCurrency(price)
 }
 
 const getStatusClass = (status) => {

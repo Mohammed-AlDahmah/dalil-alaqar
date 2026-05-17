@@ -4,15 +4,15 @@ namespace App\Services;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
 
 class AuthService
 {
     // تسجيل دخول API (token) - للمكاتب
-    public function loginApi(array $credentials)
+    public function loginApi(array $credentials, ?string $ip = null): array
     {
         $user = User::where('email', $credentials['email'])->first();
 
@@ -56,6 +56,11 @@ class AuthService
 
         $token = $user->createToken('office-app')->plainTextToken;
 
+        // ✅ إعادة تعيين عداد محاولات تسجيل الدخول بعد النجاح
+        if ($ip) {
+            RateLimiter::clear(md5('office-login' . $ip));
+        }
+
         $userData = [
             'id' => $user->id,
             'name' => $user->name,
@@ -79,7 +84,7 @@ class AuthService
     }
 
     // تسجيل دخول session (Inertia/web)
-    public function loginWeb(array $credentials)
+    public function loginWeb(array $credentials): \App\Models\User
     {
         if (!Auth::attempt(['email' => $credentials['email'], 'password' => $credentials['password']])) {
             throw ValidationException::withMessages([
@@ -88,7 +93,7 @@ class AuthService
         }
 
         $user = Auth::user();
-        
+
         // ✅ التحقق 1: المستخدم من نوع إدارة فقط
         if ($user->user_type !== 'admin') {
             Auth::logout();
@@ -96,7 +101,7 @@ class AuthService
                 'email' => ['غير مصرح لك بالدخول إلى لوحة التحكم الإدارية'],
             ]);
         }
-        
+
         // ✅ التحقق 2: الحساب نشط
         if (!$user->is_active) {
             Auth::logout();
@@ -104,14 +109,14 @@ class AuthService
                 'email' => ['الحساب معطل، يرجى التواصل مع الإدارة'],
             ]);
         }
-        
+
         // تحديث آخر تسجيل دخول
         $user->update(['last_login_at' => now()]);
-        
+
         return $user;
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request): \Illuminate\Http\RedirectResponse
     {
         Auth::logout();
 
@@ -122,7 +127,7 @@ class AuthService
     }
 
 
-    public function logoutFromAllDevices($user)
+    public function logoutFromAllDevices($user): bool
     {
         if ($user) {
             $user->tokens()->delete();
@@ -133,7 +138,7 @@ class AuthService
     /**
      * تغيير كلمة المرور
      */
-    public function changePassword($userId, $currentPassword, $newPassword)
+    public function changePassword($userId, $currentPassword, $newPassword): bool
     {
         $user = User::find($userId);
 
@@ -160,7 +165,7 @@ class AuthService
     /**
      * إرسال رابط إعادة تعيين كلمة المرور
      */
-    public function sendPasswordResetLink($email)
+    public function sendPasswordResetLink($email): bool
     {
         $user = User::where('email', $email)
             ->whereIn('user_type', ['office_owner', 'office_employee'])
@@ -186,16 +191,13 @@ class AuthService
         // إرسال البريد الإلكتروني (يمكن تفعيله لاحقاً)
         // Mail::to($user->email)->send(new ResetPasswordMail($token));
 
-        // للاختبار: نرجع الـ token
-        Log::info('Password reset token for ' . $email . ': ' . $token);
-
         return true;
     }
 
     /**
      * إعادة تعيين كلمة المرور
      */
-    public function resetPassword($email, $token, $newPassword)
+    public function resetPassword($email, $token, $newPassword): bool
     {
         // البحث عن الـ token
         $resetRecord = \Illuminate\Support\Facades\DB::table('password_reset_tokens')

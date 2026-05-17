@@ -3,33 +3,28 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Repositories\GovernorateRepository;
+use App\Http\Traits\ApiResponse;
 use App\Repositories\DistrictRepository;
 use App\Repositories\AreaRepository;
-use App\Repositories\PropertyTypeRepository;
-use App\Repositories\OfferTypeRepository;
+use App\Services\CacheService;
 use Illuminate\Http\JsonResponse;
 
 class PublicDataController extends Controller
 {
-    protected GovernorateRepository $governorateRepository;
+    use ApiResponse;
+
     protected DistrictRepository $districtRepository;
     protected AreaRepository $areaRepository;
-    protected PropertyTypeRepository $propertyTypeRepository;
-    protected OfferTypeRepository $offerTypeRepository;
+    protected CacheService $cacheService;
 
     public function __construct(
-        GovernorateRepository $governorateRepository,
         DistrictRepository $districtRepository,
         AreaRepository $areaRepository,
-        PropertyTypeRepository $propertyTypeRepository,
-        OfferTypeRepository $offerTypeRepository
+        CacheService $cacheService
     ) {
-        $this->governorateRepository = $governorateRepository;
         $this->districtRepository = $districtRepository;
         $this->areaRepository = $areaRepository;
-        $this->propertyTypeRepository = $propertyTypeRepository;
-        $this->offerTypeRepository = $offerTypeRepository;
+        $this->cacheService = $cacheService;
     }
 
     /**
@@ -37,18 +32,15 @@ class PublicDataController extends Controller
      */
     public function governorates(): JsonResponse
     {
-        $governorates = $this->governorateRepository->getActive();
+        $governorates = $this->cacheService->getGovernorates();
 
-        return response()->json([
-            'success' => true,
-            'data' => $governorates->map(function ($governorate) {
-                return [
-                    'id' => $governorate->id,
-                    'name_ar' => $governorate->name_ar,
-                    'name_en' => $governorate->name_en,
-                ];
-            })
-        ]);
+        return $this->successResponse($governorates->map(function ($governorate) {
+            return [
+                'id' => $governorate->id,
+                'name_ar' => $governorate->name_ar,
+                'name_en' => $governorate->name_en,
+            ];
+        }));
     }
 
     /**
@@ -58,17 +50,14 @@ class PublicDataController extends Controller
     {
         $districts = $this->districtRepository->getByGovernorate($governorateId);
 
-        return response()->json([
-            'success' => true,
-            'data' => $districts->map(function ($district) {
-                return [
-                    'id' => $district->id,
-                    'governorate_id' => $district->governorate_id,
-                    'name_ar' => $district->name_ar,
-                    'name_en' => $district->name_en,
-                ];
-            })
-        ]);
+        return $this->successResponse($districts->map(function ($district) {
+            return [
+                'id' => $district->id,
+                'governorate_id' => $district->governorate_id,
+                'name_ar' => $district->name_ar,
+                'name_en' => $district->name_en,
+            ];
+        }));
     }
 
     /**
@@ -78,17 +67,14 @@ class PublicDataController extends Controller
     {
         $areas = $this->areaRepository->getByDistrict($districtId);
 
-        return response()->json([
-            'success' => true,
-            'data' => $areas->map(function ($area) {
-                return [
-                    'id' => $area->id,
-                    'district_id' => $area->district_id,
-                    'name_ar' => $area->name_ar,
-                    'name_en' => $area->name_en,
-                ];
-            })
-        ]);
+        return $this->successResponse($areas->map(function ($area) {
+            return [
+                'id' => $area->id,
+                'district_id' => $area->district_id,
+                'name_ar' => $area->name_ar,
+                'name_en' => $area->name_en,
+            ];
+        }));
     }
 
     /**
@@ -96,19 +82,16 @@ class PublicDataController extends Controller
      */
     public function propertyTypes(): JsonResponse
     {
-        $propertyTypes = $this->propertyTypeRepository->getActive();
+        $propertyTypes = $this->cacheService->getPropertyTypes();
 
-        return response()->json([
-            'success' => true,
-            'data' => $propertyTypes->map(function ($type) {
-                return [
-                    'id' => $type->id,
-                    'name' => $type->name,
-                    'icon' => $type->icon,
-                    'order' => $type->order,
-                ];
-            })
-        ]);
+        return $this->successResponse($propertyTypes->map(function ($type) {
+            return [
+                'id' => $type->id,
+                'name' => $type->name,
+                'icon' => $type->icon,
+                'order' => $type->order,
+            ];
+        }));
     }
 
     /**
@@ -116,16 +99,25 @@ class PublicDataController extends Controller
      */
     public function offerTypes(): JsonResponse
     {
-        $offerTypes = $this->offerTypeRepository->getActive();
+        $offerTypes = $this->cacheService->getOfferTypes();
 
-        return response()->json([
-            'success' => true,
-            'data' => $offerTypes->map(function ($type) {
-                return [
-                    'id' => $type->id,
-                    'name' => $type->name,
-                ];
-            })
-        ]);
+        return $this->successResponse($offerTypes->map(function ($type) {
+            return [
+                'id' => $type->id,
+                'name' => $type->name,
+            ];
+        }));
+    }
+
+    /**
+     * عرض العملات النشطة
+     */
+    public function currencies(): JsonResponse
+    {
+        $currencies = \App\Models\Currency::where('is_active', true)
+            ->orderBy('is_default', 'desc')
+            ->get(['id', 'name', 'name_en', 'code', 'symbol', 'is_default', 'decimal_places', 'position']);
+
+        return $this->successResponse($currencies);
     }
 }

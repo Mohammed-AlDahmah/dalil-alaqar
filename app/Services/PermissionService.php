@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\Repositories\PermissionRepository;
+use App\Repositories\Contracts\PermissionRepositoryInterface;
 
 class PermissionService
 {
-    protected PermissionRepository $permissions;
+    protected PermissionRepositoryInterface $permissions;
 
-    public function __construct(PermissionRepository $permissions)
+    public function __construct(PermissionRepositoryInterface $permissions)
     {
         $this->permissions = $permissions;
     }

@@ -11,6 +11,18 @@ export const i18n = createI18n({
   locale: initialLocale,
   fallbackLocale: 'en',
   messages: { en, ar },
+  numberFormats: {
+    ar: {
+      decimal: { style: 'decimal', useGrouping: true },
+      currency: { style: 'currency', currency: 'YER', useGrouping: true },
+      percent: { style: 'percent', useGrouping: true },
+    },
+    en: {
+      decimal: { style: 'decimal', useGrouping: true },
+      currency: { style: 'currency', currency: 'YER', useGrouping: true },
+      percent: { style: 'percent', useGrouping: true },
+    },
+  },
 });
 
 export function setHtmlLang(locale: string) {

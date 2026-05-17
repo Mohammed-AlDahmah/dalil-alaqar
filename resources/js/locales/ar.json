@@ -572,6 +572,128 @@
     "deleteConfirmation": "هل أنت متأكد من حذف هذا النوع؟ لن تتمكن من التراجع عن هذا الإجراء.",
     "offerTypeDetails": "تفاصيل نوع العرض",
     "namePlaceholder": "مثال: للبيع، للإيجار..."
+  },
+  "currencies": {
+    "currencies": "العملات",
+    "currency": "العملة",
+    "addCurrency": "إضافة عملة",
+    "editCurrency": "تعديل العملة",
+    "deleteCurrency": "حذف العملة",
+    "deleteConfirmation": "هل أنت متأكد من حذف هذه العملة؟",
+    "name": "اسم العملة",
+    "nameEn": "الاسم بالإنجليزية",
+    "code": "رمز العملة",
+    "symbol": "الرمز",
+    "exchangeRate": "سعر الصرف",
+    "isDefault": "عملة افتراضية",
+    "decimalPlaces": "عدد الخانات العشرية",
+    "position": "موقع الرمز",
+    "positionBefore": "قبل المبلغ",
+    "positionAfter": "بعد المبلغ",
+    "setDefault": "تعيين كافتراضية",
+    "cannotDeleteDefault": "لا يمكن حذف العملة الافتراضية"
+  },
+  "advertisements": {
+    "advertisements": "الإعلانات",
+    "advertisement": "إعلان",
+    "addAdvertisement": "إضافة إعلان",
+    "editAdvertisement": "تعديل الإعلان",
+    "deleteAdvertisement": "حذف الإعلان",
+    "deleteConfirmation": "هل أنت متأكد من حذف هذا الإعلان؟",
+    "title": "عنوان الإعلان",
+    "image": "صورة البانر",
+    "link": "الرابط",
+    "position": "موقع العرض",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ النهاية",
+    "views": "المشاهدات",
+    "clicks": "النقرات",
+    "office": "المكتب المعلن",
+    "adminAd": "إعلان إداري",
+    "statuses": {
+      "active": "نشط",
+      "paused": "متوقف",
+      "pending": "قيد المراجعة",
+      "expired": "منتهي"
+    },
+    "positions": {
+      "home_top": "أعلى الرئيسية",
+      "home_middle": "وسط الرئيسية",
+      "home_bottom": "أسفل الرئيسية",
+      "search_page": "صفحة البحث",
+      "property_page": "صفحة العقار",
+      "sidebar": "الشريط الجانبي"
+    }
+  },
+  "promotions": {
+    "promotions": "العروض الخاصة",
+    "promotion": "عرض",
+    "addPromotion": "إضافة عرض",
+    "editPromotion": "تعديل العرض",
+    "deletePromotion": "حذف العرض",
+    "deleteConfirmation": "هل أنت متأكد من حذف هذا العرض؟",
+    "title": "عنوان العرض",
+    "type": "نوع الخصم",
+    "percentage": "نسبة مئوية",
+    "fixedAmount": "مبلغ ثابت",
+    "freeFeature": "ميزة مجانية",
+    "discountValue": "قيمة الخصم",
+    "startDate": "تاريخ البداية",
+    "endDate": "تاريخ النهاية",
+    "terms": "الشروط والأحكام",
+    "maxUsage": "الحد الأقصى للاستخدام",
+    "usageCount": "عدد الاستخدامات",
+    "usage": "الاستخدام",
+    "unlimited": "غير محدود",
+    "office": "المكتب",
+    "property": "العقار",
+    "plan": "الباقة",
+    "statuses": {
+      "active": "نشط",
+      "paused": "متوقف",
+      "scheduled": "مجدول",
+      "expired": "منتهي"
+    }
+  },
+  "reviews": {
+    "reviews": "التقييمات",
+    "review": "تقييم",
+    "reviewer": "المُقيِّم",
+    "rating": "التقييم",
+    "comment": "التعليق",
+    "approved": "معتمد",
+    "pending": "قيد المراجعة",
+    "approve": "اعتماد",
+    "reject": "رفض"
+  },
+  "complaints": {
+    "complaints": "الشكاوى والمقترحات",
+    "complaint": "شكوى",
+    "suggestion": "مقترح",
+    "subject": "الموضوع",
+    "sender": "المرسل",
+    "priority": "الأولوية",
+    "high": "عالية",
+    "medium": "متوسطة",
+    "low": "منخفضة",
+    "reply": "الرد",
+    "statuses": {
+      "new": "جديد",
+      "in_progress": "قيد المعالجة",
+      "resolved": "تم الحل",
+      "closed": "مغلق"
+    }
+  },
+  "conversations": {
+    "conversations": "المحادثات",
+    "conversation": "محادثة",
+    "guestOffice": "زائر - مكتب",
+    "officeAdmin": "مكتب - إدارة",
+    "open": "مفتوحة",
+    "closed": "مغلقة",
+    "close": "إغلاق",
+    "sendMessage": "إرسال رسالة",
+    "lastMessage": "آخر رسالة"
   }
 }
 

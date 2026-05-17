@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Carbon\Carbon;
 
 class OfficeDashboardController extends Controller
 {
+    use ApiResponse;
+
     /**
      * إحصائيات Dashboard للمكتب
      */
@@ -16,10 +19,7 @@ class OfficeDashboardController extends Controller
         $office = auth()->user()->office;
 
         if (!$office) {
-            return response()->json([
-                'success' => false,
-                'message' => 'المستخدم غير مرتبط بمكتب'
-            ], 403);
+            return $this->errorResponse('المستخدم غير مرتبط بمكتب', 403);
         }
 
         // إحصائيات العقارات
@@ -102,35 +102,32 @@ class OfficeDashboardController extends Controller
                 ];
             });
 
-        return response()->json([
-            'success' => true,
-            'data' => [
-                'properties' => [
-                    'total' => $totalProperties,
-                    'available' => $availableProperties,
-                    'reserved' => $reservedProperties,
-                    'sold' => $soldProperties,
-                    'rented' => $rentedProperties,
-                    'this_month' => $propertiesThisMonth,
-                ],
-                'employees' => [
-                    'total' => $totalEmployees,
-                    'active' => $activeEmployees,
-                    'inactive' => $totalEmployees - $activeEmployees,
-                ],
-                'views' => [
-                    'total' => $totalViews,
-                    'this_month' => $viewsThisMonth,
-                ],
-                'subscription' => $subscriptionData,
-                'limits' => [
-                    'max_properties' => $office->max_properties === -1 ? 'unlimited' : $office->max_properties,
-                    'used_properties' => $totalProperties,
-                    'can_add_more' => $office->canAddProperty(),
-                ],
-                'recent_properties' => $recentProperties,
-                'top_viewed_properties' => $topViewedProperties,
-            ]
+        return $this->successResponse([
+            'properties' => [
+                'total' => $totalProperties,
+                'available' => $availableProperties,
+                'reserved' => $reservedProperties,
+                'sold' => $soldProperties,
+                'rented' => $rentedProperties,
+                'this_month' => $propertiesThisMonth,
+            ],
+            'employees' => [
+                'total' => $totalEmployees,
+                'active' => $activeEmployees,
+                'inactive' => $totalEmployees - $activeEmployees,
+            ],
+            'views' => [
+                'total' => $totalViews,
+                'this_month' => $viewsThisMonth,
+            ],
+            'subscription' => $subscriptionData,
+            'limits' => [
+                'max_properties' => $office->max_properties === -1 ? 'unlimited' : $office->max_properties,
+                'used_properties' => $totalProperties,
+                'can_add_more' => $office->canAddProperty(),
+            ],
+            'recent_properties' => $recentProperties,
+            'top_viewed_properties' => $topViewedProperties,
         ]);
     }
 }

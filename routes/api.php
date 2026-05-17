@@ -18,7 +18,7 @@ use App\Http\Controllers\Api\OfficeDashboardController;
 |
 | هذه Routes مخصصة لتطبيق الموبايل الخاص بالمكاتب (Phase 10)
 | المصادقة: Laravel Sanctum (Token-based)
-| 
+|
 | ملاحظة: جميع الـ APIs تحتاج مصادقة (للمكاتب فقط)
 |
 */
@@ -27,48 +27,52 @@ use App\Http\Controllers\Api\OfficeDashboardController;
 // Office APIs
 // ========================================
 Route::prefix('office')->name('office.')->group(function () {
-    
-    // تسجيل الدخول (بدون مصادقة)
-    Route::post('/login', [AuthController::class, 'login'])->name('login');
-    
-    // نسيت كلمة المرور (بدون مصادقة)
-    Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgot-password');
+
+    // تسجيل الدخول (بدون مصادقة) - محدد بـ 5 محاولات/دقيقة لكل IP
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:office-login')
+        ->name('login');
+
+    // نسيت كلمة المرور (بدون مصادقة) - محدد بـ 3 محاولات/دقيقة لكل بريد إلكتروني
+    Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])
+        ->middleware('throttle:forgot-password')
+        ->name('forgot-password');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('reset-password');
-    
+
     // Routes محمية (تحتاج مصادقة + تحقق من نوع المستخدم)
     Route::middleware(['auth:sanctum', 'check.office.user'])->group(function () {
         // المصادقة
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/user', [AuthController::class, 'user'])->name('user');
         Route::post('/change-password', [AuthController::class, 'changePassword'])->name('change-password');
-        
+
         // Dashboard
         Route::get('/dashboard', [OfficeDashboardController::class, 'index'])->name('dashboard');
-        
+
         // الملف الشخصي
         Route::put('/profile', [OfficeProfileController::class, 'updateProfile'])->name('profile.update');
         Route::post('/profile/avatar', [OfficeProfileController::class, 'uploadAvatar'])->name('profile.avatar');
-        
+
         // معلومات المكتب
         Route::get('/office', [OfficeProfileController::class, 'showOffice'])->name('office.show');
         Route::put('/office', [OfficeProfileController::class, 'updateOffice'])->name('office.update');
         Route::post('/office/logo', [OfficeProfileController::class, 'uploadLogo'])->name('office.logo');
-        
+
         // معلومات الاشتراك
         Route::get('/subscription', [OfficeSubscriptionController::class, 'show'])->name('subscription');
         Route::post('/subscription/renew', [OfficeSubscriptionController::class, 'renew'])->name('subscription.renew');
-        
+
         // الباقات المتاحة
         Route::get('/plans', [\App\Http\Controllers\Api\OfficePlanController::class, 'index'])->name('plans.index');
         Route::get('/plans/{plan}', [\App\Http\Controllers\Api\OfficePlanController::class, 'show'])->name('plans.show');
-        
+
         // المدفوعات
         Route::prefix('payments')->name('payments.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Api\OfficePaymentController::class, 'index'])->name('index');
             Route::get('/stats', [\App\Http\Controllers\Api\OfficePaymentController::class, 'stats'])->name('stats');
             Route::get('/{payment}', [\App\Http\Controllers\Api\OfficePaymentController::class, 'show'])->name('show');
         });
-        
+
         // البيانات الأساسية (محمية - للمكاتب المسجلة فقط)
         Route::prefix('data')->name('data.')->group(function () {
             Route::get('/governorates', [PublicDataController::class, 'governorates'])->name('governorates');
@@ -76,8 +80,9 @@ Route::prefix('office')->name('office.')->group(function () {
             Route::get('/districts/{district}/areas', [PublicDataController::class, 'areas'])->name('areas');
             Route::get('/property-types', [PublicDataController::class, 'propertyTypes'])->name('property-types');
             Route::get('/offer-types', [PublicDataController::class, 'offerTypes'])->name('offer-types');
+            Route::get('/currencies', [PublicDataController::class, 'currencies'])->name('currencies');
         });
-        
+
         // إدارة الموظفين (Phase 9.5)
         Route::prefix('employees')->name('employees.')->group(function () {
             Route::get('/', [OfficeEmployeeController::class, 'index'])->name('index');
@@ -88,7 +93,7 @@ Route::prefix('office')->name('office.')->group(function () {
             Route::delete('/{employee}', [OfficeEmployeeController::class, 'destroy'])->name('destroy');
             Route::patch('/{employee}/toggle-status', [OfficeEmployeeController::class, 'toggleStatus'])->name('toggle-status');
         });
-        
+
         // إدارة العقارات (Phase 11)
         Route::prefix('properties')->name('properties.')->group(function () {
             Route::get('/', [OfficePropertyController::class, 'index'])->name('index');
@@ -98,7 +103,7 @@ Route::prefix('office')->name('office.')->group(function () {
             Route::put('/{property}', [OfficePropertyController::class, 'update'])->name('update');
             Route::delete('/{property}', [OfficePropertyController::class, 'destroy'])->name('destroy');
             Route::patch('/{property}/status', [OfficePropertyController::class, 'updateStatus'])->name('update-status');
-            
+
             // إدارة صور العقارات
             Route::prefix('{property}/images')->name('images.')->group(function () {
                 Route::get('/', [PropertyImageController::class, 'index'])->name('index');

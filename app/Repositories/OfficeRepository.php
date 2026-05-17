@@ -3,53 +3,16 @@
 namespace App\Repositories;
 
 use App\Models\Office;
+use App\Repositories\Contracts\OfficeRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
-class OfficeRepository extends BaseRepository
+class OfficeRepository extends BaseRepository implements OfficeRepositoryInterface
 {
     public function __construct(Office $model)
     {
         parent::__construct($model);
-    }
-
-    public function create(array $data)
-    {
-        // توليد slug تلقائياً من الاسم
-        if (!isset($data['slug']) && isset($data['name'])) {
-            $data['slug'] = Str::slug($data['name']);
-        }
-
-        // معالجة رفع الشعار
-        if (isset($data['logo']) && $data['logo'] instanceof \Illuminate\Http\UploadedFile) {
-            $data['logo'] = $data['logo']->store('offices/logos', 'public');
-        }
-
-        return parent::create($data);
-    }
-
-    public function update($id, array $data)
-    {
-        $office = $this->findOrFail($id);
-
-        // تحديث slug إذا تم تغيير الاسم
-        if (isset($data['name']) && !isset($data['slug'])) {
-            $data['slug'] = Str::slug($data['name']);
-        }
-
-        // معالجة رفع الشعار الجديد
-        if (isset($data['logo']) && $data['logo'] instanceof \Illuminate\Http\UploadedFile) {
-            // حذف الشعار القديم
-            if ($office->logo && Storage::disk('public')->exists($office->logo)) {
-                Storage::disk('public')->delete($office->logo);
-            }
-            
-            // رفع الشعار الجديد
-            $data['logo'] = $data['logo']->store('offices/logos', 'public');
-        }
-
-        return parent::update($id, $data);
     }
 
     public function verify($id)
@@ -77,5 +40,46 @@ class OfficeRepository extends BaseRepository
         $office = $this->findOrFail($id);
         $office->update(['status' => $status]);
         return $office;
+    }
+
+    /**
+     * إحصائيات المكاتب حسب الحالة باستخدام GROUP BY (استعلام واحد)
+     */
+    public function getStatsByStatus(): array
+    {
+        $counts = $this->model
+            ->select('status', DB::raw('COUNT(*) as count'))
+            ->groupBy('status')
+            ->pluck('count', 'status')
+            ->toArray();
+
+        return [
+            'active' => $counts['active'] ?? 0,
+            'inactive' => $counts['inactive'] ?? 0,
+            'suspended' => $counts['suspended'] ?? 0,
+        ];
+    }
+
+    /**
+     * عدد المكاتب الجديدة هذا الشهر
+     */
+    public function countNewThisMonth(): int
+    {
+        return $this->model
+            ->whereMonth('created_at', Carbon::now()->month)
+            ->whereYear('created_at', Carbon::now()->year)
+            ->count();
+    }
+
+    /**
+     * الحصول على قائمة المكاتب النشطة (dropdown)
+     */
+    public function getActiveList(): \Illuminate\Database\Eloquent\Collection
+    {
+        return $this->model
+            ->where('status', 'active')
+            ->select('id', 'name', 'email')
+            ->orderBy('name')
+            ->get();
     }
 }

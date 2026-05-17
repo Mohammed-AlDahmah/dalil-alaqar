@@ -10,19 +10,30 @@ class RoleDTO extends BaseDTO
     public $name;
     public $display_name;
 
-    public function __construct($id, $name, $display_name = null)
+    protected function fill(array $data): void
     {
-        $this->id = $id;
-        $this->name = $name;
-        $this->display_name = $display_name;
+        $this->id = $data['id'] ?? null;
+        $this->name = $data['name'] ?? null;
+        $this->display_name = $data['display_name'] ?? null;
     }
 
-    public static function fromModel(Role $r): self
+    public static function fromModel($model): static
     {
-        return new self(
-            $r->id,
-            $r->name,
-            method_exists($r, 'getTranslations') ? $r->getTranslations('display_name') : null
-        );
+        /** @var Role $r */
+        $r = $model;
+        return new self([
+            'id' => $r->id,
+            'name' => $r->name,
+            'display_name' => method_exists($r, 'getTranslations') ? $r->getTranslations('display_name') : null,
+        ]);
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'display_name' => $this->display_name,
+        ];
     }
 }

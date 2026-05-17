@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\ApiResponse;
 use App\Services\UserService;
 use App\Services\OfficeService;
 use Illuminate\Http\Request;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\Log;
 
 class OfficeProfileController extends Controller
 {
+    use ApiResponse;
+
     protected UserService $userService;
     protected OfficeService $officeService;
 
@@ -37,32 +40,21 @@ class OfficeProfileController extends Controller
                 $request->only(['name', 'phone_number', 'whatsapp_number'])
             );
 
-            return response()->json([
-                'success' => true,
-                'message' => 'تم تحديث الملف الشخصي بنجاح',
-                'data' => [
-                    'id' => $user->id,
-                    'name' => $user->name,
-                    'email' => $user->email,
-                    'phone_number' => $user->phone_number,
-                    'whatsapp_number' => $user->whatsapp_number,
-                ]
-            ]);
+            return $this->successResponse([
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone_number' => $user->phone_number,
+                'whatsapp_number' => $user->whatsapp_number,
+            ], 'تم تحديث الملف الشخصي بنجاح');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'خطأ في البيانات المدخلة',
-                'errors' => $e->errors()
-            ], 422);
+            return $this->errorResponse('خطأ في البيانات المدخلة', 422, $e->errors());
         } catch (\Exception $e) {
             Log::error('Office API Update Profile error: ' . $e->getMessage(), [
                 'user_id' => $request->user()->id,
                 'error' => $e->getMessage(),
             ]);
-            return response()->json([
-                'success' => false,
-                'message' => 'حدث خطأ أثناء تحديث الملف الشخصي'
-            ], 500);
+            return $this->errorResponse('حدث خطأ أثناء تحديث الملف الشخصي', 500);
         }
     }
 
@@ -89,29 +81,18 @@ class OfficeProfileController extends Controller
             // تحديث المستخدم
             $user = $this->userService->update($user->id, ['avatar' => $path]);
 
-            return response()->json([
-                'success' => true,
-                'message' => 'تم رفع الصورة الشخصية بنجاح',
-                'data' => [
-                    'avatar' => $user->avatar,
-                    'avatar_url' => asset('storage/' . $user->avatar)
-                ]
-            ]);
+            return $this->successResponse([
+                'avatar' => $user->avatar,
+                'avatar_url' => asset('storage/' . $user->avatar)
+            ], 'تم رفع الصورة الشخصية بنجاح');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'خطأ في البيانات المدخلة',
-                'errors' => $e->errors()
-            ], 422);
+            return $this->errorResponse('خطأ في البيانات المدخلة', 422, $e->errors());
         } catch (\Exception $e) {
             Log::error('Office API Upload Avatar error: ' . $e->getMessage(), [
                 'user_id' => $request->user()->id,
                 'error' => $e->getMessage(),
             ]);
-            return response()->json([
-                'success' => false,
-                'message' => 'حدث خطأ أثناء رفع الصورة'
-            ], 500);
+            return $this->errorResponse('حدث خطأ أثناء رفع الصورة', 500);
         }
     }
 
@@ -124,42 +105,33 @@ class OfficeProfileController extends Controller
             $office = $request->user()->office;
 
             if (!$office) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'المستخدم غير مرتبط بمكتب'
-                ], 403);
+                return $this->errorResponse('المستخدم غير مرتبط بمكتب', 403);
             }
 
-            return response()->json([
-                'success' => true,
-                'data' => [
-                    'id' => $office->id,
-                    'name' => $office->name,
-                    'email' => $office->email,
-                    'phone' => $office->phone,
-                    'whatsapp_number' => $office->whatsapp_number,
-                    'website' => $office->website,
-                    'facebook' => $office->facebook,
-                    'instagram' => $office->instagram,
-                    'twitter' => $office->twitter,
-                    'description' => $office->description,
-                    'address' => $office->address,
-                    'logo' => $office->logo,
-                    'logo_url' => $office->logo ? asset('storage/' . $office->logo) : null,
-                    'status' => $office->status,
-                    'created_at' => $office->created_at?->format('Y-m-d H:i:s'),
-                    'updated_at' => $office->updated_at?->format('Y-m-d H:i:s'),
-                ]
+            return $this->successResponse([
+                'id' => $office->id,
+                'name' => $office->name,
+                'email' => $office->email,
+                'phone' => $office->phone,
+                'whatsapp_number' => $office->whatsapp_number,
+                'website' => $office->website,
+                'facebook' => $office->facebook,
+                'instagram' => $office->instagram,
+                'twitter' => $office->twitter,
+                'description' => $office->description,
+                'address' => $office->address,
+                'logo' => $office->logo,
+                'logo_url' => $office->logo ? asset('storage/' . $office->logo) : null,
+                'status' => $office->status,
+                'created_at' => $office->created_at?->format('Y-m-d H:i:s'),
+                'updated_at' => $office->updated_at?->format('Y-m-d H:i:s'),
             ]);
         } catch (\Exception $e) {
             Log::error('Office API Show Office error: ' . $e->getMessage(), [
                 'user_id' => $request->user()->id,
                 'error' => $e->getMessage(),
             ]);
-            return response()->json([
-                'success' => false,
-                'message' => 'حدث خطأ أثناء جلب معلومات المكتب'
-            ], 500);
+            return $this->errorResponse('حدث خطأ أثناء جلب معلومات المكتب', 500);
         }
     }
 
@@ -172,18 +144,12 @@ class OfficeProfileController extends Controller
             $office = $request->user()->office;
 
             if (!$office) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'المستخدم غير مرتبط بمكتب'
-                ], 403);
+                return $this->errorResponse('المستخدم غير مرتبط بمكتب', 403);
             }
 
             // التحقق من أن المستخدم هو صاحب المكتب
             if (!$request->user()->isOwner()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'غير مصرح لك بتعديل معلومات المكتب'
-                ], 403);
+                return $this->errorResponse('غير مصرح لك بتعديل معلومات المكتب', 403);
             }
 
             $request->validate([
@@ -206,39 +172,28 @@ class OfficeProfileController extends Controller
                 ])
             );
 
-            return response()->json([
-                'success' => true,
-                'message' => 'تم تحديث معلومات المكتب بنجاح',
-                'data' => [
-                    'id' => $updatedOffice->id,
-                    'name' => $updatedOffice->name,
-                    'email' => $updatedOffice->email,
-                    'phone' => $updatedOffice->phone,
-                    'whatsapp_number' => $updatedOffice->whatsapp_number,
-                    'website' => $updatedOffice->website,
-                    'facebook' => $updatedOffice->facebook,
-                    'instagram' => $updatedOffice->instagram,
-                    'twitter' => $updatedOffice->twitter,
-                    'description' => $updatedOffice->description,
-                    'address' => $updatedOffice->address,
-                ]
-            ]);
+            return $this->successResponse([
+                'id' => $updatedOffice->id,
+                'name' => $updatedOffice->name,
+                'email' => $updatedOffice->email,
+                'phone' => $updatedOffice->phone,
+                'whatsapp_number' => $updatedOffice->whatsapp_number,
+                'website' => $updatedOffice->website,
+                'facebook' => $updatedOffice->facebook,
+                'instagram' => $updatedOffice->instagram,
+                'twitter' => $updatedOffice->twitter,
+                'description' => $updatedOffice->description,
+                'address' => $updatedOffice->address,
+            ], 'تم تحديث معلومات المكتب بنجاح');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'خطأ في البيانات المدخلة',
-                'errors' => $e->errors()
-            ], 422);
+            return $this->errorResponse('خطأ في البيانات المدخلة', 422, $e->errors());
         } catch (\Exception $e) {
             Log::error('Office API Update Office error: ' . $e->getMessage(), [
                 'user_id' => $request->user()->id,
-                'office_id' => $office->id,
+                'office_id' => $office->id ?? null,
                 'error' => $e->getMessage(),
             ]);
-            return response()->json([
-                'success' => false,
-                'message' => 'حدث خطأ أثناء تحديث معلومات المكتب'
-            ], 500);
+            return $this->errorResponse('حدث خطأ أثناء تحديث معلومات المكتب', 500);
         }
     }
 
@@ -251,18 +206,12 @@ class OfficeProfileController extends Controller
             $office = $request->user()->office;
 
             if (!$office) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'المستخدم غير مرتبط بمكتب'
-                ], 403);
+                return $this->errorResponse('المستخدم غير مرتبط بمكتب', 403);
             }
 
             // التحقق من أن المستخدم هو صاحب المكتب
             if (!$request->user()->isOwner()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'غير مصرح لك بتعديل شعار المكتب'
-                ], 403);
+                return $this->errorResponse('غير مصرح لك بتعديل شعار المكتب', 403);
             }
 
             $request->validate([
@@ -280,30 +229,19 @@ class OfficeProfileController extends Controller
             // تحديث المكتب
             $updatedOffice = $this->officeService->update($office->id, ['logo' => $path]);
 
-            return response()->json([
-                'success' => true,
-                'message' => 'تم رفع شعار المكتب بنجاح',
-                'data' => [
-                    'logo' => $updatedOffice->logo,
-                    'logo_url' => asset('storage/' . $updatedOffice->logo)
-                ]
-            ]);
+            return $this->successResponse([
+                'logo' => $updatedOffice->logo,
+                'logo_url' => asset('storage/' . $updatedOffice->logo)
+            ], 'تم رفع شعار المكتب بنجاح');
         } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'خطأ في البيانات المدخلة',
-                'errors' => $e->errors()
-            ], 422);
+            return $this->errorResponse('خطأ في البيانات المدخلة', 422, $e->errors());
         } catch (\Exception $e) {
             Log::error('Office API Upload Logo error: ' . $e->getMessage(), [
                 'user_id' => $request->user()->id,
-                'office_id' => $office->id,
+                'office_id' => $office->id ?? null,
                 'error' => $e->getMessage(),
             ]);
-            return response()->json([
-                'success' => false,
-                'message' => 'حدث خطأ أثناء رفع الشعار'
-            ], 500);
+            return $this->errorResponse('حدث خطأ أثناء رفع الشعار', 500);
         }
     }
 }

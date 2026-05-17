@@ -3,10 +3,11 @@
 namespace App\Repositories;
 
 use App\Models\User;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
 use Illuminate\Support\Facades\Hash;
 
-class UserRepository extends BaseRepository
+class UserRepository extends BaseRepository implements UserRepositoryInterface
 {
     public function __construct(User $model)
     {
@@ -56,7 +57,7 @@ class UserRepository extends BaseRepository
             if ($user->avatar && \Storage::disk('public')->exists($user->avatar)) {
                 \Storage::disk('public')->delete($user->avatar);
             }
-            
+
             // رفع الصورة الجديدة
             $data['avatar'] = $data['avatar']->store('users/avatars', 'public');
         }

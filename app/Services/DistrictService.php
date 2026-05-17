@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\Repositories\DistrictRepository;
+use App\Repositories\Contracts\DistrictRepositoryInterface;
 
 class DistrictService
 {
-    protected DistrictRepository $districts;
+    protected DistrictRepositoryInterface $districts;
 
-    public function __construct(DistrictRepository $districts)
+    public function __construct(DistrictRepositoryInterface $districts)
     {
         $this->districts = $districts;
     }

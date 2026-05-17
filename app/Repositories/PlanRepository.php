@@ -3,10 +3,12 @@
 namespace App\Repositories;
 
 use App\Models\Plan;
+use App\Repositories\Contracts\PlanRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
-class PlanRepository extends BaseRepository
+class PlanRepository extends BaseRepository implements PlanRepositoryInterface
 {
     public function __construct(Plan $model)
     {
@@ -18,7 +20,7 @@ class PlanRepository extends BaseRepository
      */
     public function getAllWithRelations(array $filters = [])
     {
-        $query = $this->model->with(['creator', 'updater'])->withCount('subscriptions');
+        $query = $this->model->with(['creator', 'updater', 'currency:id,name,code,symbol'])->withCount('subscriptions');
 
         // فلترة حسب الحالة
         if (isset($filters['is_active'])) {
@@ -50,7 +52,7 @@ class PlanRepository extends BaseRepository
     /**
      * الحصول على الباقات النشطة
      */
-    public function getActive()
+    public function getActive(): Collection
     {
         return $this->model->active()->get();
     }

@@ -122,6 +122,7 @@
 </template>
 
 <script setup>
+import { formatCurrency } from '@/utils/formatNumber'
 import { computed } from 'vue'
 import { useForm, router } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
@@ -186,11 +187,7 @@ const selectPlan = (planId) => {
 }
 
 const formatPrice = (price) => {
-  return new Intl.NumberFormat('ar-YE', {
-    style: 'currency',
-    currency: 'YER',
-    minimumFractionDigits: 0,
-  }).format(price)
+  return formatCurrency(price)
 }
 
 const submit = () => {

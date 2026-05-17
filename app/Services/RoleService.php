@@ -2,14 +2,14 @@
 
 namespace App\Services;
 
-use App\Repositories\RoleRepository;
+use App\Repositories\Contracts\RoleRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 
 class RoleService
 {
-    protected RoleRepository $roles;
+    protected RoleRepositoryInterface $roles;
 
-    public function __construct(RoleRepository $roles)
+    public function __construct(RoleRepositoryInterface $roles)
     {
         $this->roles = $roles;
     }

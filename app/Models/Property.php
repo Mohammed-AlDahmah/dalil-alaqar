@@ -4,10 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use App\Traits\HasMediaCollections;
 
-class Property extends BaseModel
+class Property extends BaseModel implements HasMedia
 {
-    use HasFactory;
+    use HasFactory, InteractsWithMedia, HasMediaCollections;
+
+    /**
+     * تسجيل مجموعات الوسائط
+     */
+    public function registerMediaCollections(): void
+    {
+        $this->registerDefaultMediaCollections();
+    }
 
     protected $fillable = [
         'office_id',
@@ -17,6 +28,7 @@ class Property extends BaseModel
         'description',
         'reference_number',
         'price',
+        'currency_id',
         'price_negotiable',
         'governorate_id',
         'district_id',
@@ -70,6 +82,11 @@ class Property extends BaseModel
     public function area()
     {
         return $this->belongsTo(Area::class);
+    }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class);
     }
 
     public function images()

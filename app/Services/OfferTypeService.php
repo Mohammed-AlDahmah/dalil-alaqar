@@ -2,14 +2,14 @@
 
 namespace App\Services;
 
-use App\Repositories\OfferTypeRepository;
+use App\Repositories\Contracts\OfferTypeRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class OfferTypeService
 {
     public function __construct(
-        protected OfferTypeRepository $offerTypeRepository
+        protected OfferTypeRepositoryInterface $offerTypeRepository
     ) {}
 
     public function getAll()

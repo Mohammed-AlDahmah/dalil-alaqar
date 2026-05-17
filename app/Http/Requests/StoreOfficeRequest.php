@@ -15,10 +15,12 @@ class StoreOfficeRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
+            'owner_name' => 'nullable|string|max:255',
             'email' => 'required|email|unique:offices,email',
             'phone' => 'required|string|max:20',
             'whatsapp_number' => 'nullable|string|max:20',
             'commercial_license' => 'nullable|string|max:255',
+            'license_number' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'website' => 'nullable|url|max:255',
             'facebook' => 'nullable|url|max:255',

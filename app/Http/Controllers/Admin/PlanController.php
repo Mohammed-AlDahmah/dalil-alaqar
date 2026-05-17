@@ -53,7 +53,13 @@ class PlanController extends Controller
      */
     public function create()
     {
-        return Inertia::render('Admin/Plan/Create');
+        $currencies = \App\Models\Currency::where('is_active', true)
+            ->orderBy('is_default', 'desc')
+            ->get(['id', 'name', 'code', 'symbol', 'is_default']);
+
+        return Inertia::render('Admin/Plan/Create', [
+            'currencies' => $currencies,
+        ]);
     }
 
     /**
@@ -64,7 +70,7 @@ class PlanController extends Controller
         try {
             $data = $request->validated();
             $data['created_by'] = auth()->id();
-            
+
             $plan = $this->planRepository->create($data);
 
             return redirect()
@@ -98,8 +104,13 @@ class PlanController extends Controller
         $plan = $this->planRepository->findOrFail($id);
         $planData = PlanDTO::fromModel($plan)->toArray();
 
+        $currencies = \App\Models\Currency::where('is_active', true)
+            ->orderBy('is_default', 'desc')
+            ->get(['id', 'name', 'code', 'symbol', 'is_default']);
+
         return Inertia::render('Admin/Plan/Edit', [
             'plan' => $planData,
+            'currencies' => $currencies,
         ]);
     }
 
@@ -111,7 +122,7 @@ class PlanController extends Controller
         try {
             $data = $request->validated();
             $data['updated_by'] = auth()->id();
-            
+
             $this->planRepository->update($id, $data);
 
             return redirect()
@@ -131,7 +142,7 @@ class PlanController extends Controller
     {
         try {
             $plan = $this->planRepository->findOrFail($id);
-            
+
             // التحقق من عدم وجود اشتراكات نشطة
             if ($plan->subscriptions()->where('status', 'active')->exists()) {
                 return back()->with('error', 'لا يمكن حذف الباقة لوجود اشتراكات نشطة عليها');

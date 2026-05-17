@@ -40,7 +40,7 @@ class PropertyDTO extends BaseDTO
     public ?string $updated_at;
     public ?string $deleted_at;
 
-    public function __construct(array $data = [])
+    protected function fill(array $data): void
     {
         $this->id = $data['id'] ?? null;
         $this->office_id = $data['office_id'] ?? null;
@@ -68,11 +68,11 @@ class PropertyDTO extends BaseDTO
         $this->status = $data['status'] ?? 'available';
         $this->views_count = $data['views_count'] ?? 0;
         $this->published_at = $data['published_at'] ?? null;
-        
+
         // Images
         $this->images = $data['images'] ?? [];
         $this->primary_image = $data['primary_image'] ?? $data['primary_image']['image_path'] ?? null;
-        
+
         // Audit fields
         $this->created_by = $data['created_by'] ?? null;
         $this->creator_name = $data['creator_name'] ?? $data['creator']['name'] ?? null;

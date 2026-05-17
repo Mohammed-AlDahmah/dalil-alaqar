@@ -7,16 +7,16 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreDistrictRequest;
 use App\Http\Requests\UpdateDistrictRequest;
 use App\Services\DistrictService;
+use App\Repositories\Contracts\GovernorateRepositoryInterface;
 use App\DTOs\DistrictDTO;
 use App\Models\District;
-use App\Models\Governorate;
 use Inertia\Inertia;
 
 class DistrictController extends Controller
 {
-
-    public function __construct()
-    {
+    public function __construct(
+        private GovernorateRepositoryInterface $governorateRepository
+    ) {
         $this->middleware('permission:districts.view')->only(['index', 'show']);
         $this->middleware('permission:districts.create')->only(['create', 'store']);
         $this->middleware('permission:districts.update')->only(['edit', 'update' , 'activate', 'deactivate']);
@@ -37,8 +37,8 @@ class DistrictController extends Controller
 
     public function create()
     {
-        // need governorates for selection
-        $governorates = Governorate::all(['id', 'name_ar', 'name_en']);
+        $governorates = $this->governorateRepository->getSelectList();
+
         return Inertia::render('Admin/District/Create', [
             'governorates' => $governorates,
         ]);
@@ -61,7 +61,7 @@ class DistrictController extends Controller
 
     public function edit(District $district)
     {
-        $governorates = Governorate::all(['id', 'name_ar', 'name_en']);
+        $governorates = $this->governorateRepository->getSelectList();
         $dto = DistrictDTO::fromModel($district)->toArray();
         return Inertia::render('Admin/District/Edit', [
             'district' => $dto,

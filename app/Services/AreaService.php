@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\Repositories\AreaRepository;
+use App\Repositories\Contracts\AreaRepositoryInterface;
 
 class AreaService
 {
-    protected AreaRepository $areas;
+    protected AreaRepositoryInterface $areas;
 
-    public function __construct(AreaRepository $areas)
+    public function __construct(AreaRepositoryInterface $areas)
     {
         $this->areas = $areas;
     }

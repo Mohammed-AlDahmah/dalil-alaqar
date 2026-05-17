@@ -6,53 +6,77 @@ use App\Models\Payment;
 
 class PaymentDTO extends BaseDTO
 {
-    public function __construct(
-        public readonly ?int $id,
-        public readonly ?int $office_id,
-        public readonly ?string $office_name,
-        public readonly ?int $subscription_id,
-        public readonly ?int $plan_id,
-        public readonly ?string $plan_name,
-        public readonly ?string $billing_period,
-        public readonly ?float $amount,
-        public readonly ?string $payment_method,
-        public readonly ?string $payment_proof,
-        public readonly ?string $payment_date,
-        public readonly ?string $payment_status,
-        public readonly ?int $confirmed_by,
-        public readonly ?string $confirmed_by_name,
-        public readonly ?string $confirmed_at,
-        public readonly ?string $rejection_reason,
-        public readonly ?int $created_by,
-        public readonly ?string $created_by_name,
-        public readonly ?string $created_at,
-        public readonly ?string $updated_at,
-    ) {}
+    public ?int $id;
+    public ?int $office_id;
+    public ?string $office_name;
+    public ?int $subscription_id;
+    public ?int $plan_id;
+    public ?string $plan_name;
+    public ?string $billing_period;
+    public ?float $amount;
+    public ?string $payment_method;
+    public ?string $payment_proof;
+    public ?string $payment_date;
+    public ?string $payment_status;
+    public ?int $confirmed_by;
+    public ?string $confirmed_by_name;
+    public ?string $confirmed_at;
+    public ?string $rejection_reason;
+    public ?int $created_by;
+    public ?string $created_by_name;
+    public ?string $created_at;
+    public ?string $updated_at;
 
-    public static function fromModel(Payment $payment): self
+    protected function fill(array $data): void
     {
-        return new self(
-            id: $payment->id,
-            office_id: $payment->office_id,
-            office_name: $payment->office?->name,
-            subscription_id: $payment->subscription_id,
-            plan_id: $payment->plan_id,
-            plan_name: $payment->plan?->name,
-            billing_period: $payment->billing_period,
-            amount: $payment->amount,
-            payment_method: $payment->payment_method,
-            payment_proof: $payment->payment_proof,
-            payment_date: $payment->payment_date?->format('Y-m-d'),
-            payment_status: $payment->payment_status,
-            confirmed_by: $payment->confirmed_by,
-            confirmed_by_name: $payment->confirmedBy?->name,
-            confirmed_at: $payment->confirmed_at?->format('Y-m-d H:i:s'),
-            rejection_reason: $payment->rejection_reason,
-            created_by: $payment->created_by,
-            created_by_name: $payment->creator?->name,
-            created_at: $payment->created_at?->format('Y-m-d H:i:s'),
-            updated_at: $payment->updated_at?->format('Y-m-d H:i:s'),
-        );
+        $this->id = $data['id'] ?? null;
+        $this->office_id = $data['office_id'] ?? null;
+        $this->office_name = $data['office_name'] ?? null;
+        $this->subscription_id = $data['subscription_id'] ?? null;
+        $this->plan_id = $data['plan_id'] ?? null;
+        $this->plan_name = $data['plan_name'] ?? null;
+        $this->billing_period = $data['billing_period'] ?? null;
+        $this->amount = $data['amount'] ?? null;
+        $this->payment_method = $data['payment_method'] ?? null;
+        $this->payment_proof = $data['payment_proof'] ?? null;
+        $this->payment_date = $data['payment_date'] ?? null;
+        $this->payment_status = $data['payment_status'] ?? null;
+        $this->confirmed_by = $data['confirmed_by'] ?? null;
+        $this->confirmed_by_name = $data['confirmed_by_name'] ?? null;
+        $this->confirmed_at = $data['confirmed_at'] ?? null;
+        $this->rejection_reason = $data['rejection_reason'] ?? null;
+        $this->created_by = $data['created_by'] ?? null;
+        $this->created_by_name = $data['created_by_name'] ?? null;
+        $this->created_at = $data['created_at'] ?? null;
+        $this->updated_at = $data['updated_at'] ?? null;
+    }
+
+    public static function fromModel($model): static
+    {
+        /** @var Payment $payment */
+        $payment = $model;
+        return new self([
+            'id' => $payment->id,
+            'office_id' => $payment->office_id,
+            'office_name' => $payment->office?->name,
+            'subscription_id' => $payment->subscription_id,
+            'plan_id' => $payment->plan_id,
+            'plan_name' => $payment->plan?->name,
+            'billing_period' => $payment->billing_period,
+            'amount' => $payment->amount,
+            'payment_method' => $payment->payment_method,
+            'payment_proof' => $payment->payment_proof,
+            'payment_date' => $payment->payment_date?->format('Y-m-d'),
+            'payment_status' => $payment->payment_status,
+            'confirmed_by' => $payment->confirmed_by,
+            'confirmed_by_name' => $payment->confirmedBy?->name,
+            'confirmed_at' => $payment->confirmed_at?->format('Y-m-d H:i:s'),
+            'rejection_reason' => $payment->rejection_reason,
+            'created_by' => $payment->created_by,
+            'created_by_name' => $payment->creator?->name,
+            'created_at' => $payment->created_at?->format('Y-m-d H:i:s'),
+            'updated_at' => $payment->updated_at?->format('Y-m-d H:i:s'),
+        ]);
     }
 
     public function toArray(): array

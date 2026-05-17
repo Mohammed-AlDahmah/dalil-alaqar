@@ -16,43 +16,36 @@ class ActivityLogDTO extends BaseDTO
     public $properties;
     public $created_at;
 
-    public function __construct(
-        $id,
-        $description,
-        $event,
-        $subject_type,
-        $subject_id,
-        $causer_id,
-        $causer_name,
-        $properties,
-        $created_at
-    ) {
-        $this->id = $id;
-        $this->description = $description;
-        $this->event = $event;
-        $this->subject_type = $subject_type;
-        $this->subject_id = $subject_id;
-        $this->causer_id = $causer_id;
-        $this->causer_name = $causer_name;
-        $this->properties = $properties;
-        $this->created_at = $created_at;
+    protected function fill(array $data): void
+    {
+        $this->id = $data['id'] ?? null;
+        $this->description = $data['description'] ?? null;
+        $this->event = $data['event'] ?? null;
+        $this->subject_type = $data['subject_type'] ?? null;
+        $this->subject_id = $data['subject_id'] ?? null;
+        $this->causer_id = $data['causer_id'] ?? null;
+        $this->causer_name = $data['causer_name'] ?? null;
+        $this->properties = $data['properties'] ?? null;
+        $this->created_at = $data['created_at'] ?? null;
     }
 
-    public static function fromModel(Activity $activity): self
+    public static function fromModel($model): static
     {
+        /** @var Activity $activity */
+        $activity = $model;
         $causerName = $activity->causer ? ($activity->causer->name ?? 'N/A') : null;
 
-        return new self(
-            $activity->id,
-            $activity->description,
-            $activity->event,
-            $activity->subject_type,
-            $activity->subject_id,
-            $activity->causer_id,
-            $causerName,
-            $activity->properties,
-            $activity->created_at
-        );
+        return new self([
+            'id' => $activity->id,
+            'description' => $activity->description,
+            'event' => $activity->event,
+            'subject_type' => $activity->subject_type,
+            'subject_id' => $activity->subject_id,
+            'causer_id' => $activity->causer_id,
+            'causer_name' => $causerName,
+            'properties' => $activity->properties,
+            'created_at' => $activity->created_at,
+        ]);
     }
 
     public function toArray(): array

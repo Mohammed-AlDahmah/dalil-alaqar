@@ -6,19 +6,42 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use App\Traits\HasMediaCollections;
 
 class Office extends BaseModel implements HasMedia
 {
-    use HasFactory, InteractsWithMedia;
+    use HasFactory, InteractsWithMedia, HasMediaCollections;
+
+    /**
+     * تسجيل مجموعات الوسائط
+     */
+    public function registerMediaCollections(): void
+    {
+        $this->registerDefaultMediaCollections();
+
+        $disk = config('media.disk', 'public');
+
+        $this->addMediaCollection('logo')
+            ->singleFile()
+            ->useDisk($disk)
+            ->useFallbackUrl('/images/default-office-logo.png');
+
+        $this->addMediaCollection('commercial_license')
+            ->singleFile()
+            ->useDisk($disk);
+    }
 
     protected $fillable = [
         'name',
+        'owner_name',
         'slug',
         'logo',
         'email',
         'phone',
+        'mobile_phone',
         'whatsapp_number',
         'commercial_license',
+        'license_number',
         'description',
         'website',
         'facebook',
@@ -122,17 +145,17 @@ class Office extends BaseModel implements HasMedia
     public function canAddProperty()
     {
         $activeSubscription = $this->subscription;
-        
+
         if (!$activeSubscription) {
             return false;
         }
 
         $plan = $activeSubscription->plan;
-        
+
         if ($plan->max_properties == 0) {
             return true; // unlimited
         }
-        
+
         return $this->total_properties < $plan->max_properties;
     }
 
@@ -152,14 +175,4 @@ class Office extends BaseModel implements HasMedia
         return $this->status === 'suspended';
     }
 
-    // Media Library Collections
-    public function registerMediaCollections(): void
-    {
-        $this->addMediaCollection('logo')
-             ->singleFile()
-             ->useFallbackUrl('/images/default-office-logo.png');
-
-        $this->addMediaCollection('commercial_license')
-             ->singleFile();
-    }
 }

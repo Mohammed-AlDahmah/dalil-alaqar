@@ -13,26 +13,28 @@ class GovernorateDTO extends BaseDTO
     public $created_by;
     public $updated_by;
 
-    public function __construct($id, $name_ar, $name_en, $is_active, $created_by, $updated_by)
+    protected function fill(array $data): void
     {
-        $this->id = $id;
-        $this->name_ar = $name_ar;
-        $this->name_en = $name_en;
-        $this->is_active = $is_active;
-        $this->created_by = $created_by;
-        $this->updated_by = $updated_by;
+        $this->id = $data['id'] ?? null;
+        $this->name_ar = $data['name_ar'] ?? null;
+        $this->name_en = $data['name_en'] ?? null;
+        $this->is_active = $data['is_active'] ?? null;
+        $this->created_by = $data['created_by'] ?? null;
+        $this->updated_by = $data['updated_by'] ?? null;
     }
 
-    public static function fromModel(Governorate $gov): self
+    public static function fromModel($model): static
     {
-        return new self(
-            $gov->id,
-            $gov->name_ar,
-            $gov->name_en,
-            $gov->is_active,
-            $gov->created_by,
-            $gov->updated_by
-        );
+        /** @var Governorate $gov */
+        $gov = $model;
+        return new self([
+            'id' => $gov->id,
+            'name_ar' => $gov->name_ar,
+            'name_en' => $gov->name_en,
+            'is_active' => $gov->is_active,
+            'created_by' => $gov->created_by,
+            'updated_by' => $gov->updated_by,
+        ]);
     }
 
     public function toArray(): array

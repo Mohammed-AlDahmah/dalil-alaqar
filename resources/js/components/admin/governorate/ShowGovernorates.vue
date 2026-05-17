@@ -343,30 +343,16 @@
 									<button
 										:disabled="!canView"
 										@click="handleViewClick(governorate.id)"
-										class="text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white/90 disabled:text-gray-400 disabled:dark:text-gray-500"
+										class="text-brand-500 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300 disabled:text-gray-400 disabled:dark:text-gray-500"
 									>
-										<svg
-											class="fill-current"
-											width="21"
-											height="20"
-											viewBox="0 0 21 20"
-											fill="none"
-											xmlns="http://www.w3.org/2000/svg"
-										>
-											<path
-												fill-rule="evenodd"
-												clip-rule="evenodd"
-												d="M10.8749 13.8619C8.10837 13.8619 5.74279 12.1372 4.79804 9.70241C5.74279 7.26761 8.10837 5.54297 10.8749 5.54297C13.6415 5.54297 16.0071 7.26762 16.9518 9.70243C16.0071 12.1372 13.6415 13.8619 10.8749 13.8619ZM10.8749 4.04297C7.35666 4.04297 4.36964 6.30917 3.29025 9.4593C3.23626 9.61687 3.23626 9.78794 3.29025 9.94552C4.36964 13.0957 7.35666 15.3619 10.8749 15.3619C14.3932 15.3619 17.3802 13.0957 18.4596 9.94555C18.5136 9.78797 18.5136 9.6169 18.4596 9.45932C17.3802 6.30919 14.3932 4.04297 10.8749 4.04297ZM10.8663 7.84413C9.84002 7.84413 9.00808 8.67606 9.00808 9.70231C9.00808 10.7286 9.84002 11.5605 10.8663 11.5605H10.8811C11.9074 11.5605 12.7393 10.7286 12.7393 9.70231C12.7393 8.67606 11.9074 7.84413 10.8811 7.84413H10.8663Z"
-												fill=""
-											/>
-										</svg>
+										<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.75" fill="currentColor"/></svg>
 									</button>
 								</Tooltip>
 								<Tooltip :text="t('messages.notAuthorized')" :show="!canEdit">
 									<button
 										:disabled="!canEdit"
 										@click="handleEditClick(governorate.id)"
-										class="text-gray-500 hover:text-blue-500 dark:text-gray-400 dark:hover:text-blue-300 disabled:text-gray-400 disabled:dark:text-gray-500"
+										class="text-brand-500 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300 disabled:text-gray-400 disabled:dark:text-gray-500"
 									>
 										<svg
 											class="fill-current"
@@ -389,7 +375,7 @@
 									<button
 										:disabled="!canDelete"
 										@click="handleDeleteClick(governorate.id)"
-										class="text-gray-500 hover:text-error-500 dark:text-gray-400 dark:hover:text-error-500 disabled:text-gray-400 disabled:dark:text-gray-500"
+										class="text-error-500 hover:text-error-600 dark:text-error-400 dark:hover:text-error-300 disabled:text-gray-400 disabled:dark:text-gray-500"
 									>
 										<svg
 											class="fill-current"

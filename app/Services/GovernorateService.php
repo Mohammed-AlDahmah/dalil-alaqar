@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\Repositories\GovernorateRepository;
+use App\Repositories\Contracts\GovernorateRepositoryInterface;
 
 class GovernorateService
 {
-    protected GovernorateRepository $governorates;
+    protected GovernorateRepositoryInterface $governorates;
 
-    public function __construct(GovernorateRepository $governorates)
+    public function __construct(GovernorateRepositoryInterface $governorates)
     {
         $this->governorates = $governorates;
     }

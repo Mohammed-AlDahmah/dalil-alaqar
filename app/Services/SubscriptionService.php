@@ -5,11 +5,16 @@ namespace App\Services;
 use App\Models\Subscription;
 use App\Models\Office;
 use App\Models\Plan;
+use App\Repositories\Contracts\SubscriptionRepositoryInterface;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class SubscriptionService
 {
+    public function __construct(
+        protected SubscriptionRepositoryInterface $subscriptionRepository
+    ) {}
+
     /**
      * إنشاء اشتراك جديد
      */
@@ -19,14 +24,14 @@ class SubscriptionService
         $endDate = $this->calculateEndDate($startDate, $billingPeriod);
         $trialEndsAt = $plan->trial_days > 0 ? now()->addDays($plan->trial_days) : null;
 
-        return Subscription::create([
+        return $this->subscriptionRepository->create([
             'office_id' => $office->id,
             'plan_id' => $plan->id,
             'billing_period' => $billingPeriod,
             'start_date' => $startDate,
             'end_date' => $endDate,
             'trial_ends_at' => $trialEndsAt,
-            'status' => 'pending', // سيتم تفعيله بعد تأكيد الدفع
+            'status' => 'pending',
             'created_by' => $createdBy,
         ]);
     }
@@ -46,13 +51,13 @@ class SubscriptionService
         $startDate = now();
         $endDate = $this->calculateEndDate($startDate, $billingPeriod);
 
-        return Subscription::create([
+        return $this->subscriptionRepository->create([
             'office_id' => $subscription->office_id,
             'plan_id' => $subscription->plan_id,
             'billing_period' => $billingPeriod,
             'start_date' => $startDate,
             'end_date' => $endDate,
-            'trial_ends_at' => null, // لا توجد فترة تجريبية للتجديد
+            'trial_ends_at' => null,
             'status' => 'pending',
             'created_by' => $createdBy,
         ]);
@@ -65,14 +70,11 @@ class SubscriptionService
     {
         return DB::transaction(function () use ($subscription, $updatedBy) {
             // إلغاء أي اشتراكات نشطة أخرى لنفس المكتب
-            Subscription::where('office_id', $subscription->office_id)
-                ->where('id', '!=', $subscription->id)
-                ->where('status', 'active')
-                ->update([
-                    'status' => 'cancelled',
-                    'cancelled_by' => $updatedBy,
-                    'cancelled_at' => now(),
-                ]);
+            $this->subscriptionRepository->cancelActiveForOffice(
+                $subscription->office_id,
+                $subscription->id,
+                $updatedBy
+            );
 
             // تفعيل الاشتراك الجديد
             $subscription->update([
@@ -125,20 +127,30 @@ class SubscriptionService
      */
     public function checkExpiredSubscriptions(): int
     {
-        $expiredCount = Subscription::where('status', 'active')
-            ->where('end_date', '<', now())
-            ->update(['status' => 'expired']);
+        return $this->subscriptionRepository->expireOverdue();
+    }
 
-        return $expiredCount;
+    /**
+     * تحديث اشتراك
+     */
+    public function updateSubscription(int $id, array $data): mixed
+    {
+        return $this->subscriptionRepository->update($id, $data);
+    }
+
+    /**
+     * حذف اشتراك
+     */
+    public function deleteSubscription(int $id): bool
+    {
+        return $this->subscriptionRepository->delete($id);
     }
 
     /**
      * الحصول على الاشتراكات القريبة من الانتهاء
      */
-    public function getExpiringSoon(int $days = 7)
+    public function getExpiringSoon(int $days = 7): \Illuminate\Database\Eloquent\Collection
     {
-        return Subscription::with(['office', 'plan'])
-            ->expiringSoon($days)
-            ->get();
+        return $this->subscriptionRepository->getExpiringSoon($days);
     }
 }

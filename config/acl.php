@@ -44,7 +44,7 @@ return [
     'permissions'  => ['view'],
     'profile'      => ['view'],
     'activitylogs'  => ['view'],
-    
+
     // Phase 1 - New resources
     'offices'       => ['view', 'create', 'update', 'delete', 'verify'],
     'subscriptions' => ['view', 'create', 'update', 'delete', 'activate', 'renew', 'cancel'],
@@ -54,6 +54,16 @@ return [
     'property-types'=> ['view', 'create', 'update', 'delete'],
     'offer-types'   => ['view', 'create', 'update', 'delete'],
     'reports'       => ['view'],
+
+    // Phase 2 - New resources
+    'currencies'     => ['view', 'create', 'update', 'delete'],
+    'advertisements' => ['view', 'create', 'update', 'delete'],
+    'promotions'     => ['view', 'create', 'update', 'delete'],
+
+    // Phase 3 - Reviews, Complaints, Conversations
+    'reviews'        => ['view', 'update'],
+    'complaints'     => ['view', 'update'],
+    'conversations'  => ['view', 'create'],
     ],
 
     /*
@@ -73,7 +83,7 @@ return [
     'permissions'  => ['en' => 'Permissions',   'ar' => 'الصلاحيات'],
     'profile'      => ['en' => 'Profile',            'ar' => 'الملف الشخصي'],
     'activitylogs'  => ['en' => 'Activity Logs',       'ar' => 'سجل التغييرات'],
-    
+
     // Phase 1 - New resources
     'offices'       => ['en' => 'Offices',           'ar' => 'المكاتب العقارية'],
     'subscriptions' => ['en' => 'Subscriptions',     'ar' => 'الاشتراكات'],
@@ -83,6 +93,16 @@ return [
     'property-types'=> ['en' => 'Property Types',    'ar' => 'أنواع العقارات'],
     'offer-types'   => ['en' => 'Offer Types',       'ar' => 'أنواع العروض'],
     'reports'       => ['en' => 'Reports',           'ar' => 'التقارير'],
+
+    // Phase 2 - New resources
+    'currencies'     => ['en' => 'Currencies',        'ar' => 'العملات'],
+    'advertisements' => ['en' => 'Advertisements',    'ar' => 'الإعلانات'],
+    'promotions'     => ['en' => 'Promotions',        'ar' => 'العروض الخاصة'],
+
+    // Phase 3 - Reviews, Complaints, Conversations
+    'reviews'        => ['en' => 'Reviews',           'ar' => 'التقييمات'],
+    'complaints'     => ['en' => 'Complaints',        'ar' => 'الشكاوى والمقترحات'],
+    'conversations'  => ['en' => 'Conversations',     'ar' => 'المحادثات'],
 
     ],
 

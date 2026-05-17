@@ -27,6 +27,7 @@ class StorePropertyRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
+            'currency_id' => ['nullable', 'exists:currencies,id'],
             'price_negotiable' => ['boolean'],
             'governorate_id' => ['required', 'exists:governorates,id'],
             'district_id' => ['nullable', 'exists:districts,id'],

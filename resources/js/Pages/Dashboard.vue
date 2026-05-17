@@ -227,6 +227,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatCurrency } from '@/utils/formatNumber'
 import { computed } from 'vue'
 import AdminLayout from '@/components/layout/AdminLayout.vue'
 import StatCard from '@/components/Dashboard/StatCard.vue'
@@ -382,7 +383,7 @@ const hasAlerts = computed(() => {
 })
 
 const formatCurrency = (value: number): string => {
-  return new Intl.NumberFormat('ar-YE', {
+  return new Intl.NumberFormat('en-US', {
     style: 'decimal',
     minimumFractionDigits: 0,
   }).format(value)

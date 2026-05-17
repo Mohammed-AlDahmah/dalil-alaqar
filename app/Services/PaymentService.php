@@ -6,19 +6,48 @@ use App\Models\Payment;
 use App\Models\Office;
 use App\Models\Plan;
 use App\Models\Subscription;
+use App\Repositories\Contracts\PaymentRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 
 class PaymentService
 {
-    protected SubscriptionService $subscriptionService;
-
-    public function __construct(SubscriptionService $subscriptionService)
-    {
-        $this->subscriptionService = $subscriptionService;
-    }
+    public function __construct(
+        protected SubscriptionService $subscriptionService,
+        protected PaymentRepositoryInterface $paymentRepository
+    ) {}
 
     /**
      * إنشاء دفعة جديدة
+     */
+    public function createPayment(array $data): Payment
+    {
+        return $this->paymentRepository->create($data);
+    }
+
+    /**
+     * تحديث دفعة معلقة
+     */
+    public function updatePayment(int $id, array $data, ?\Illuminate\Http\UploadedFile $receiptImage = null): Payment
+    {
+        $payment = $this->paymentRepository->findOrFail($id);
+
+        // رفع صورة الإيصال الجديدة إن وجدت
+        $receiptPath = $payment->payment_proof;
+        if ($receiptImage) {
+            // حذف الصورة القديمة
+            if ($receiptPath && \Storage::disk('public')->exists($receiptPath)) {
+                \Storage::disk('public')->delete($receiptPath);
+            }
+            $receiptPath = $receiptImage->store('payments/receipts', 'public');
+        }
+
+        $data['payment_proof'] = $receiptPath;
+
+        return $this->paymentRepository->update($id, $data);
+    }
+
+    /**
+     * إنشاء دفعة جديدة (legacy method)
      */
     public function create(
         Office $office,
@@ -31,7 +60,7 @@ class PaymentService
         ?Subscription $subscription = null,
         ?int $createdBy = null
     ): Payment {
-        return Payment::create([
+        return $this->paymentRepository->create([
             'office_id' => $office->id,
             'subscription_id' => $subscription?->id,
             'plan_id' => $plan->id,
@@ -99,10 +128,7 @@ class PaymentService
      */
     public function getPendingPayments()
     {
-        return Payment::with(['office', 'plan', 'subscription'])
-            ->pending()
-            ->orderBy('created_at', 'asc')
-            ->get();
+        return $this->paymentRepository->getPending();
     }
 
     /**

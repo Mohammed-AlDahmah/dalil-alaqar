@@ -3,9 +3,10 @@
 namespace App\Repositories;
 
 use App\Models\PropertyType;
+use App\Repositories\Contracts\PropertyTypeRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
 
-class PropertyTypeRepository extends BaseRepository
+class PropertyTypeRepository extends BaseRepository implements PropertyTypeRepositoryInterface
 {
     public function __construct(PropertyType $model)
     {

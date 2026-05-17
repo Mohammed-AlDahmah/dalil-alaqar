@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ChangePasswordRequest;
 use Illuminate\Http\Request;
 use App\Services\AuthService;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -27,7 +29,7 @@ class AuthController extends Controller
                 'password' => 'required|string',
             ]);
 
-            $result = $this->authService->loginApi($request->only('email', 'password'));
+            $result = $this->authService->loginApi($request->only('email', 'password'), $request->ip());
 
             return response()->json([
                 'success' => true,
@@ -109,14 +111,9 @@ class AuthController extends Controller
     /**
      * تغيير كلمة المرور
      */
-    public function changePassword(Request $request)
+    public function changePassword(ChangePasswordRequest $request)
     {
         try {
-            $request->validate([
-                'current_password' => 'required|string',
-                'new_password' => 'required|string|min:6|confirmed',
-            ]);
-
             $result = $this->authService->changePassword(
                 $request->user()->id,
                 $request->current_password,
@@ -135,12 +132,6 @@ class AuthController extends Controller
                 'message' => 'كلمة المرور الحالية غير صحيحة'
             ], 422);
 
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'خطأ في البيانات المدخلة',
-                'errors' => $e->errors()
-            ], 422);
         } catch (\Exception $e) {
             Log::error('Office API Change Password error: ' . $e->getMessage(), [
                 'user_id' => $request->user() ? $request->user()->id : null,
@@ -206,7 +197,12 @@ class AuthController extends Controller
             $request->validate([
                 'email' => 'required|email',
                 'token' => 'required|string',
-                'password' => 'required|string|min:6|confirmed',
+                'password' => ['required', 'string', 'confirmed', Password::min(8)->mixedCase()->numbers()],
+            ], [
+                'password.min' => 'كلمة المرور يجب أن تكون 8 أحرف على الأقل',
+                'password.confirmed' => 'تأكيد كلمة المرور غير متطابق',
+                'password.mixed' => 'كلمة المرور يجب أن تحتوي على حرف كبير وحرف صغير على الأقل',
+                'password.numbers' => 'كلمة المرور يجب أن تحتوي على رقم واحد على الأقل',
             ]);
 
             $result = $this->authService->resetPassword(

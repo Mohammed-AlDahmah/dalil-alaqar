@@ -16,33 +16,34 @@ class DistrictDTO extends BaseDTO
     public $created_by;
     public $updated_by;
 
-    public function __construct($id, $name_ar, $name_en, $is_active, $governorate_id, $created_by, $updated_by, $governorate_name_ar = null, $governorate_name_en = null)
+    protected function fill(array $data): void
     {
-        $this->id = $id;
-        $this->name_ar = $name_ar;
-        $this->name_en = $name_en;
-        $this->is_active = $is_active;
-        $this->governorate_id = $governorate_id;
-        $this->created_by = $created_by;
-        $this->updated_by = $updated_by;
-        $this->governorate_name_ar = $governorate_name_ar;
-        $this->governorate_name_en = $governorate_name_en;
+        $this->id = $data['id'] ?? null;
+        $this->name_ar = $data['name_ar'] ?? null;
+        $this->name_en = $data['name_en'] ?? null;
+        $this->is_active = $data['is_active'] ?? null;
+        $this->governorate_id = $data['governorate_id'] ?? null;
+        $this->created_by = $data['created_by'] ?? null;
+        $this->updated_by = $data['updated_by'] ?? null;
+        $this->governorate_name_ar = $data['governorate_name_ar'] ?? null;
+        $this->governorate_name_en = $data['governorate_name_en'] ?? null;
     }
 
-    public static function fromModel(District $district): self
+    public static function fromModel($model): static
     {
-        return new self(
-            $district->id,
-            $district->name_ar,
-            $district->name_en,
-            $district->is_active,
-            $district->governorate_id,
-            $district->created_by,
-            $district->updated_by,
-            // governorate names (if relation loaded)
-            $district->governorate?->name_ar ?? null,
-            $district->governorate?->name_en ?? null
-        );
+        /** @var District $district */
+        $district = $model;
+        return new self([
+            'id' => $district->id,
+            'name_ar' => $district->name_ar,
+            'name_en' => $district->name_en,
+            'is_active' => $district->is_active,
+            'governorate_id' => $district->governorate_id,
+            'created_by' => $district->created_by,
+            'updated_by' => $district->updated_by,
+            'governorate_name_ar' => $district->governorate?->name_ar ?? null,
+            'governorate_name_en' => $district->governorate?->name_en ?? null,
+        ]);
     }
 
     public function toArray(): array

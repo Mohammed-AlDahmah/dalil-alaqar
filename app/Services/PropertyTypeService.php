@@ -2,14 +2,14 @@
 
 namespace App\Services;
 
-use App\Repositories\PropertyTypeRepository;
+use App\Repositories\Contracts\PropertyTypeRepositoryInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class PropertyTypeService
 {
     public function __construct(
-        protected PropertyTypeRepository $propertyTypeRepository
+        protected PropertyTypeRepositoryInterface $propertyTypeRepository
     ) {}
 
     public function getAll()

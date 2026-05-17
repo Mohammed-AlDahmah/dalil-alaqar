@@ -519,14 +519,14 @@ const confirmDelete = () => {
 }
 
 const formatCurrency = (value: number): string => {
-  return new Intl.NumberFormat('ar-YE', {
+  return new Intl.NumberFormat('en-US', {
     style: 'decimal',
     minimumFractionDigits: 0,
   }).format(value)
 }
 
 const formatDate = (date: string): string => {
-  return new Date(date).toLocaleDateString('ar-YE', {
+  return new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

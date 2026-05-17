@@ -88,7 +88,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const formattedValue = computed(() => {
   if (props.format === 'currency') {
-    return new Intl.NumberFormat('ar-YE', {
+    return new Intl.NumberFormat('en-US', {
       style: 'decimal',
       minimumFractionDigits: 0,
     }).format(Number(props.value))

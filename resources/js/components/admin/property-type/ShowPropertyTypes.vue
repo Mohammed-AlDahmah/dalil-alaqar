@@ -75,16 +75,13 @@
             <td class="px-4 py-3 border border-gray-100 dark:border-gray-800">
               <div class="flex items-center gap-2">
                 <Tooltip :text="t('common.view')">
-                  <button @click="goToShow(propertyType.id)" class="text-gray-500 hover:text-brand-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path d="M2.5 10C2.5 10 5 4.16667 10 4.16667C15 4.16667 17.5 10 17.5 10C17.5 10 15 15.8333 10 15.8333C5 15.8333 2.5 10 2.5 10Z" stroke="currentColor" stroke-width="1.5"/>
-                      <path d="M10 12.5C11.3807 12.5 12.5 11.3807 12.5 10C12.5 8.61929 11.3807 7.5 10 7.5C8.61929 7.5 7.5 8.61929 7.5 10C7.5 11.3807 8.61929 12.5 10 12.5Z" stroke="currentColor" stroke-width="1.5"/>
-                    </svg>
+                  <button @click="goToShow(propertyType.id)" class="text-brand-500 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.75" fill="currentColor"/></svg>
                   </button>
                 </Tooltip>
 
                 <Tooltip :text="t('common.edit')" :show="!canUpdate">
-                  <button :disabled="!canUpdate" @click="goToEdit(propertyType.id)" class="text-gray-500 hover:text-blue-500 disabled:opacity-50">
+                  <button :disabled="!canUpdate" @click="goToEdit(propertyType.id)" class="text-brand-500 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300 disabled:opacity-50 disabled:cursor-not-allowed">
                     <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M17.0911 3.53206C16.2124 2.65338 14.7878 2.65338 13.9091 3.53206L5.6074 11.8337C5.29899 12.1421 5.08687 12.5335 4.99684 12.9603L4.26177 16.445C4.20943 16.6931 4.286 16.9508 4.46529 17.1301C4.64458 17.3094 4.90232 17.3859 5.15042 17.3336L8.63507 16.5985C9.06184 16.5085 9.45324 16.2964 9.76165 15.988L18.0633 7.68631C18.942 6.80763 18.942 5.38301 18.0633 4.50433L17.0911 3.53206Z" fill="currentColor"/>
                     </svg>
@@ -92,7 +89,7 @@
                 </Tooltip>
 
                 <Tooltip :text="t('common.delete')" :show="!canDelete">
-                  <button :disabled="!canDelete" @click="openDeleteModal(propertyType.id)" class="text-gray-500 hover:text-error-500 disabled:opacity-50">
+                  <button :disabled="!canDelete" @click="openDeleteModal(propertyType.id)" class="text-error-500 hover:text-error-600 dark:text-error-400 dark:hover:text-error-300 disabled:opacity-50 disabled:cursor-not-allowed">
                     <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M7.04142 4.29199C7.04142 3.04935 8.04878 2.04199 9.29142 2.04199H11.7081C12.9507 2.04199 13.9581 3.04935 13.9581 4.29199V4.54199H16.1252H17.166C17.5802 4.54199 17.916 4.87778 17.916 5.29199C17.916 5.70621 17.5802 6.04199 17.166 6.04199H16.8752V8.74687V13.7469V16.7087C16.8752 17.9513 15.8678 18.9587 14.6252 18.9587H6.37516C5.13252 18.9587 4.12516 17.9513 4.12516 16.7087V13.7469V8.74687V6.04199H3.8335C3.41928 6.04199 3.0835 5.70621 3.0835 5.29199C3.0835 4.87778 3.41928 4.54199 3.8335 4.54199H4.87516H7.04142V4.29199Z" fill="currentColor"/>
                     </svg>

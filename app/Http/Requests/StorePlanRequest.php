@@ -16,6 +16,7 @@ class StorePlanRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255', 'unique:plans,name'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'currency_id' => ['nullable', 'exists:currencies,id'],
             'price_monthly' => ['required', 'numeric', 'min:0'],
             'price_quarterly' => ['required', 'numeric', 'min:0'],
             'price_semi_annual' => ['required', 'numeric', 'min:0'],

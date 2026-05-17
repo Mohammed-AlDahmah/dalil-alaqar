@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Repositories\PaymentRepository;
+use App\Repositories\Contracts\PaymentRepositoryInterface;
+use App\Repositories\Contracts\OfficeRepositoryInterface;
+use App\Repositories\Contracts\SubscriptionRepositoryInterface;
 use App\Services\PaymentService;
 use App\DTOs\PaymentDTO;
 use Illuminate\Http\Request;
@@ -12,8 +14,10 @@ use Inertia\Inertia;
 class PaymentController extends Controller
 {
     public function __construct(
-        private PaymentRepository $paymentRepository,
-        private PaymentService $paymentService
+        private PaymentRepositoryInterface $paymentRepository,
+        private PaymentService $paymentService,
+        private OfficeRepositoryInterface $officeRepository,
+        private SubscriptionRepositoryInterface $subscriptionRepository
     ) {
         $this->middleware('permission:payments.view')->only(['index', 'pending', 'show']);
         $this->middleware('permission:payments.create')->only(['create', 'store']);
@@ -56,8 +60,7 @@ class PaymentController extends Controller
      */
     public function create(Request $request)
     {
-        // جلب المكاتب
-        $offices = \App\Models\Office::select('id', 'name')->orderBy('name')->get();
+        $offices = $this->officeRepository->getActiveList();
 
         return Inertia::render('Admin/Payment/Create', [
             'offices' => $offices,
@@ -73,10 +76,7 @@ class PaymentController extends Controller
      */
     public function getOfficeSubscriptions($office_id)
     {
-        $subscriptions = \App\Models\Subscription::with('plan')
-            ->where('office_id', $office_id)
-            ->where('status', 'pending')
-            ->get()
+        $subscriptions = $this->subscriptionRepository->getPendingForOffice($office_id)
             ->map(function ($subscription) {
                 return [
                     'id' => $subscription->id,
@@ -105,13 +105,13 @@ class PaymentController extends Controller
             'payment_method' => 'required|in:cash,bank_transfer',
             'payment_date' => 'required|date',
             'notes' => 'nullable|string|max:1000',
-            'receipt_image' => 'nullable|image|max:2048', // صورة إيصال الدفع
+            'receipt_image' => 'nullable|image|max:2048',
         ]);
 
         try {
             // جلب الاشتراك
-            $subscription = \App\Models\Subscription::with('plan')->findOrFail($validated['subscription_id']);
-            
+            $subscription = $this->subscriptionRepository->findOrFail($validated['subscription_id']);
+
             // التحقق من أن الاشتراك يخص المكتب المحدد
             if ($subscription->office_id != $validated['office_id']) {
                 return back()->with('error', 'الاشتراك لا يخص المكتب المحدد');
@@ -123,8 +123,8 @@ class PaymentController extends Controller
                 $receiptPath = $request->file('receipt_image')->store('payments/receipts', 'public');
             }
 
-            // إنشاء المدفوعة
-            $payment = \App\Models\Payment::create([
+            // إنشاء المدفوعة عبر الخدمة
+            $payment = $this->paymentService->createPayment([
                 'office_id' => $validated['office_id'],
                 'subscription_id' => $validated['subscription_id'],
                 'plan_id' => $subscription->plan_id,
@@ -136,8 +136,6 @@ class PaymentController extends Controller
                 'notes' => $validated['notes'] ?? null,
                 'payment_proof' => $receiptPath,
             ]);
-
-            // TODO: إرسال إشعار للمكتب بتفاصيل الدفع
 
             return redirect()
                 ->route('admin.payments.show', $payment->id)
@@ -195,24 +193,12 @@ class PaymentController extends Controller
         ]);
 
         try {
-            // رفع صورة الإيصال الجديدة إن وجدت
-            $receiptPath = $payment->payment_proof;
-            if ($request->hasFile('receipt_image')) {
-                // حذف الصورة القديمة
-                if ($receiptPath && \Storage::disk('public')->exists($receiptPath)) {
-                    \Storage::disk('public')->delete($receiptPath);
-                }
-                $receiptPath = $request->file('receipt_image')->store('payments/receipts', 'public');
-            }
-
-            // تحديث الدفعة
-            $payment->update([
+            $this->paymentService->updatePayment($id, [
                 'amount' => $validated['amount'],
                 'payment_method' => $validated['payment_method'],
                 'payment_date' => $validated['payment_date'],
                 'notes' => $validated['notes'] ?? null,
-                'payment_proof' => $receiptPath,
-            ]);
+            ], $request->file('receipt_image'));
 
             return redirect()
                 ->route('admin.payments.show', $payment->id)

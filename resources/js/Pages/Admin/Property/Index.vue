@@ -418,7 +418,7 @@ const resetFilters = () => {
 }
 
 const formatCurrency = (value: number): string => {
-  return new Intl.NumberFormat('ar-YE', {
+  return new Intl.NumberFormat('en-US', {
     style: 'decimal',
     minimumFractionDigits: 0,
   }).format(value)

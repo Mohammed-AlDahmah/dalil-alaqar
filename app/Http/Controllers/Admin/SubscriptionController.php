@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSubscriptionRequest;
 use App\Http\Requests\UpdateSubscriptionRequest;
 use App\Services\SubscriptionService;
-use App\Repositories\SubscriptionRepository;
-use App\Repositories\OfficeRepository;
-use App\Repositories\PlanRepository;
+use App\Repositories\Contracts\SubscriptionRepositoryInterface;
+use App\Repositories\Contracts\OfficeRepositoryInterface;
+use App\Repositories\Contracts\PlanRepositoryInterface;
 use App\DTOs\SubscriptionDTO;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -17,9 +17,9 @@ class SubscriptionController extends Controller
 {
     public function __construct(
         private SubscriptionService $subscriptionService,
-        private SubscriptionRepository $subscriptionRepository,
-        private OfficeRepository $officeRepository,
-        private PlanRepository $planRepository
+        private SubscriptionRepositoryInterface $subscriptionRepository,
+        private OfficeRepositoryInterface $officeRepository,
+        private PlanRepositoryInterface $planRepository
     ) {
         $this->middleware('permission:subscriptions.view')->only(['index', 'show']);
         $this->middleware('permission:subscriptions.create')->only(['create', 'store']);
@@ -157,7 +157,7 @@ class SubscriptionController extends Controller
     public function update(UpdateSubscriptionRequest $request, $id)
     {
         try {
-            $this->subscriptionRepository->update($id, $request->validated());
+            $this->subscriptionService->updateSubscription($id, $request->validated());
 
             return redirect()
                 ->route('admin.subscriptions.show', $id)
@@ -175,7 +175,7 @@ class SubscriptionController extends Controller
     public function destroy($id)
     {
         try {
-            $this->subscriptionRepository->delete($id);
+            $this->subscriptionService->deleteSubscription($id);
 
             return redirect()
                 ->route('admin.subscriptions.index')

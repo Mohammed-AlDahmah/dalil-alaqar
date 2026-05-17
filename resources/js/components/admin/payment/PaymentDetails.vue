@@ -140,6 +140,7 @@
 </template>
 
 <script setup>
+import { formatCurrency } from '@/utils/formatNumber'
 import { ref, computed } from 'vue'
 import { router } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
@@ -166,11 +167,7 @@ const rejectionReason = ref('')
 
 // Methods
 const formatPrice = (price) => {
-  return new Intl.NumberFormat('ar-YE', {
-    style: 'currency',
-    currency: 'YER',
-    minimumFractionDigits: 0,
-  }).format(price)
+  return formatCurrency(price)
 }
 
 const getStatusClass = (status) => {
