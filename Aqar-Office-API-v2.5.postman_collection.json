@@ -1,0 +1,2406 @@
+{
+    "info": {
+        "_postman_id": "aqar-office-api-2026",
+        "name": "Aqar Office API - v2.5 (With Public API)",
+        "description": "مجموعة كاملة لاختبار API المكاتب العقارية (48 endpoint)\n\nالإصدار: v2.3\nالتاريخ: 14 مايو 2026\n\n📌 الترتيب الصحيح للاستخدام:\n\n1️⃣ Authentication → سجل دخول واحصل على Token\n\n2️⃣ Properties → Basic Data (يحتاج Token)\n   - احصل على أنواع العقارات (Property Types)\n   - احصل على أنواع العروض (Offer Types)\n   - احصل على المحافظات والمديريات والمناطق\n\n3️⃣ Properties → Property Management (يحتاج Token)\n   - الآن يمكنك إنشاء عقار بالقيم الصحيحة\n   - إدارة العقارات (عرض، تعديل، حذف)\n\n4️⃣ Properties → Property Images (يحتاج Token)\n   - رفع صور للعقار\n   - إدارة الصور (ترتيب، حذف، تعيين رئيسية)\n\n5️⃣ Subscriptions & Payments (يحتاج Token) 🆕\n   - عرض الباقات المتاحة\n   - طلب تجديد الاشتراك\n   - متابعة المدفوعات\n\n6️⃣ باقي الأقسام (Employees, Office, Profile, إلخ)\n\n⚠️ ملاحظة مهمة:\n- معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من المكتب\n- لا ترسل contact_name, contact_phone, contact_whatsapp عند إنشاء عقار\n\nتحديثات v2.3:\n- إضافة نظام الاشتراكات والتجديد (9 endpoints جديدة)\n- إضافة قسم Plans (عرض الباقات)\n- إضافة قسم Subscription (طلب تجديد)\n- إضافة قسم Payments (سجل المدفوعات)\n\nتحديثات v2.2:\n- إعادة تنظيم Collection بشكل أفضل\n- نقل Public APIs داخل قسم Properties\n- Authentication في البداية\n- تنظيم Properties في 3 أقسام فرعية\n\nتحديثات v2.4:\n- إضافة قسم n8n Webhooks (7 endpoints)\n- إضافة قسم Chatbot (3 endpoints)\n- دعم الرسائل التفاعلية (أزرار، قوائم، ردود سريعة)\n- نقطة نهاية تحديث اسم الضيف\n- رسالة ترحيبية للمحادثات الجديدة\n\nتحديثات v2.5:\n- إضافة قسم Public API (12 endpoints)\n- واجهات عامة لا تحتاج مصادقة\n- عرض العقارات والمكاتب والإعلانات للعموم\n- بيانات أساسية (محافظات، أقضية، مناطق، أنواع)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Authentication",
+            "item": [
+                {
+                    "name": "2.1 Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.environment.set(\"token\", jsonData.data.token);",
+                                    "    console.log(\"Token saved: \" + jsonData.data.token);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"owner@test.com\",\n  \"password\": \"password\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "login"
+                            ]
+                        },
+                        "description": "تسجيل الدخول والحصول على Token"
+                    }
+                },
+                {
+                    "name": "2.2 Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "logout"
+                            ]
+                        },
+                        "description": "تسجيل الخروج"
+                    }
+                },
+                {
+                    "name": "2.3 Get Current User",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/user",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "user"
+                            ]
+                        },
+                        "description": "معلومات المستخدم الحالي"
+                    }
+                },
+                {
+                    "name": "2.4 Change Password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"current_password\": \"password\",\n  \"new_password\": \"newpassword123\",\n  \"new_password_confirmation\": \"newpassword123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/change-password",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "change-password"
+                            ]
+                        },
+                        "description": "تغيير كلمة المرور"
+                    }
+                },
+                {
+                    "name": "2.5 Forgot Password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"owner@test.com\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/forgot-password",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "forgot-password"
+                            ]
+                        },
+                        "description": "نسيت كلمة المرور"
+                    }
+                },
+                {
+                    "name": "2.6 Reset Password",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"owner@test.com\",\n  \"token\": \"TOKEN_FROM_LOG\",\n  \"password\": \"password\",\n  \"password_confirmation\": \"password\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/reset-password",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "reset-password"
+                            ]
+                        },
+                        "description": "إعادة تعيين كلمة المرور"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Properties",
+            "item": [
+                {
+                    "name": "📂 Basic Data (يحتاج Token)",
+                    "description": "البيانات الأساسية - يحتاج Token (للمكاتب المسجلة فقط)",
+                    "item": [
+                        {
+                            "name": "2.1 Get Property Types",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/data/property-types",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "data",
+                                        "property-types"
+                                    ]
+                                },
+                                "description": "عرض جميع أنواع العقارات"
+                            }
+                        },
+                        {
+                            "name": "2.2 Get Offer Types",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/data/offer-types",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "data",
+                                        "offer-types"
+                                    ]
+                                },
+                                "description": "عرض جميع أنواع العروض"
+                            }
+                        },
+                        {
+                            "name": "2.3 Get Governorates",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/data/governorates",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "data",
+                                        "governorates"
+                                    ]
+                                },
+                                "description": "عرض جميع المحافظات"
+                            }
+                        },
+                        {
+                            "name": "2.4 Get Districts by Governorate",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/data/governorates/1/districts",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "data",
+                                        "governorates",
+                                        "1",
+                                        "districts"
+                                    ]
+                                },
+                                "description": "عرض المديريات حسب المحافظة"
+                            }
+                        },
+                        {
+                            "name": "2.5 Get Areas by District",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/data/districts/1/areas",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "data",
+                                        "districts",
+                                        "1",
+                                        "areas"
+                                    ]
+                                },
+                                "description": "عرض المناطق حسب المديرية"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "📂 Property Management (يحتاج Token)",
+                    "description": "إدارة العقارات - إنشاء، عرض، تعديل، حذف",
+                    "item": [
+                        {
+                            "name": "2.6 Get Properties",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties?per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "property_type_id",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "status",
+                                            "value": "",
+                                            "disabled": true
+                                        }
+                                    ]
+                                },
+                                "description": "عرض قائمة العقارات"
+                            }
+                        },
+                        {
+                            "name": "2.7 Create Property",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"property_type_id\": 1,\n  \"offer_type_id\": 1,\n  \"title\": \"شقة للبيع في صنعاء\",\n  \"description\": \"شقة دور ثاني، 150 متر، 3 غرف نوم، 2 حمام، صالة، مطبخ\",\n  \"price\": 50000000,\n  \"price_negotiable\": true,\n  \"governorate_id\": 1,\n  \"district_id\": 1,\n  \"status\": \"available\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties"
+                                    ]
+                                },
+                                "description": "إضافة عقار جديد\n\n⚠️ مهم: قبل إنشاء العقار، يجب الحصول على القيم من:\n1. أنواع العقارات: استخدم endpoint \"1.4 Get Property Types\"\n2. أنواع العروض: استخدم endpoint \"1.5 Get Offer Types\"\n3. المحافظات: استخدم endpoint \"1.1 Get Governorates\"\n4. المديريات: استخدم endpoint \"1.2 Get Districts by Governorate\"\n5. المناطق: استخدم endpoint \"1.3 Get Areas by District\"\n\nملاحظة: معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من معلومات المكتب\n\nالحقول المطلوبة:\n- property_type_id: نوع العقار (احصل عليه من 1.4)\n- offer_type_id: نوع العرض (احصل عليه من 1.5)\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- governorate_id: المحافظة (احصل عليه من 1.1)\n\nالحقول الاختيارية:\n- price_negotiable: قابل للتفاوض (true/false)\n- district_id: المديرية (احصل عليه من 1.2)\n- area_id: المنطقة (احصل عليه من 1.3)\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة (available, reserved, sold, rented)\n\nخطوات الاستخدام:\n1. نفذ \"1.4 Get Property Types\" واختر property_type_id\n2. نفذ \"1.5 Get Offer Types\" واختر offer_type_id\n3. نفذ \"1.1 Get Governorates\" واختر governorate_id\n4. (اختياري) نفذ \"1.2 Get Districts\" واختر district_id\n5. (اختياري) نفذ \"1.3 Get Areas\" واختر area_id\n6. الآن يمكنك إنشاء العقار بالقيم الصحيحة"
+                            }
+                        },
+                        {
+                            "name": "2.8 Create Property (Full Example)",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"property_type_id\": 2,\n  \"offer_type_id\": 2,\n  \"title\": \"فيلا فاخرة للإيجار في حدة\",\n  \"description\": \"فيلا دورين، 300 متر، 5 غرف نوم، 4 حمامات، صالتين، مطبخ كبير، حديقة، موقف سيارات\",\n  \"price\": 200000,\n  \"price_negotiable\": false,\n  \"governorate_id\": 1,\n  \"district_id\": 2,\n  \"area_id\": 3,\n  \"address\": \"شارع الستين، حدة، صنعاء\",\n  \"latitude\": 15.3694,\n  \"longitude\": 44.1910,\n  \"status\": \"available\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties"
+                                    ]
+                                },
+                                "description": "مثال كامل لإضافة عقار مع جميع الحقول الاختيارية\n\n⚠️ تنبيه: القيم المستخدمة في هذا المثال:\n- property_type_id: 2 (مثال: فيلا - تحقق من القيمة الفعلية عبر 1.4)\n- offer_type_id: 2 (مثال: للإيجار - تحقق من القيمة الفعلية عبر 1.5)\n- governorate_id: 1 (مثال: صنعاء - تحقق من القيمة الفعلية عبر 1.1)\n- district_id: 2 (مثال: حدة - تحقق من القيمة الفعلية عبر 1.2)\n- area_id: 3 (مثال: شارع الستين - تحقق من القيمة الفعلية عبر 1.3)\n\nملاحظة: معلومات الاتصال تأتي من المكتب:\n- اسم المكتب\n- رقم هاتف المكتب\n- رقم واتساب المكتب\n\nنصيحة: استخدم Public APIs أولاً للحصول على القيم الصحيحة قبل إنشاء العقار"
+                            }
+                        },
+                        {
+                            "name": "2.9 Get Property Stats",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/stats",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "stats"
+                                    ]
+                                },
+                                "description": "إحصائيات العقارات"
+                            }
+                        },
+                        {
+                            "name": "2.10 Get Property Details",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1"
+                                    ]
+                                },
+                                "description": "تفاصيل عقار"
+                            }
+                        },
+                        {
+                            "name": "2.11 Update Property",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"title\": \"شقة للبيع في صنعاء - محدث\",\n  \"price\": 55000000\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1"
+                                    ]
+                                },
+                                "description": "تحديث عقار\n\nملاحظة: جميع الحقول اختيارية، يمكنك إرسال الحقول التي تريد تحديثها فقط\n\nمعلومات الاتصال تأتي تلقائياً من معلومات المكتب ولا يمكن تعديلها من هنا\n\nالحقول القابلة للتحديث:\n- property_type_id: نوع العقار\n- offer_type_id: نوع العرض\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- price_negotiable: قابل للتفاوض\n- governorate_id: المحافظة\n- district_id: المديرية\n- area_id: المنطقة\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة"
+                            }
+                        },
+                        {
+                            "name": "2.12 Delete Property",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1"
+                                    ]
+                                },
+                                "description": "حذف عقار"
+                            }
+                        },
+                        {
+                            "name": "2.13 Update Property Status",
+                            "request": {
+                                "method": "PATCH",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"status\": \"sold\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1/status",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1",
+                                        "status"
+                                    ]
+                                },
+                                "description": "تحديث حالة عقار"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "📂 Property Images (يحتاج Token)",
+                    "description": "إدارة صور العقارات",
+                    "item": [
+                        {
+                            "name": "2.14 Get Property Images",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1/images",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1",
+                                        "images"
+                                    ]
+                                },
+                                "description": "عرض صور عقار"
+                            }
+                        },
+                        {
+                            "name": "2.15 Upload Single Image",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "image",
+                                            "type": "file",
+                                            "src": []
+                                        },
+                                        {
+                                            "key": "is_primary",
+                                            "value": "false",
+                                            "type": "text"
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1/images",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1",
+                                        "images"
+                                    ]
+                                },
+                                "description": "رفع صورة واحدة"
+                            }
+                        },
+                        {
+                            "name": "2.16 Upload Multiple Images",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "images[]",
+                                            "type": "file",
+                                            "src": []
+                                        },
+                                        {
+                                            "key": "images[]",
+                                            "type": "file",
+                                            "src": []
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1/images/multiple",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1",
+                                        "images",
+                                        "multiple"
+                                    ]
+                                },
+                                "description": "رفع عدة صور (حد أقصى 10)"
+                            }
+                        },
+                        {
+                            "name": "2.17 Set Primary Image",
+                            "request": {
+                                "method": "PATCH",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1/images/1/primary",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1",
+                                        "images",
+                                        "1",
+                                        "primary"
+                                    ]
+                                },
+                                "description": "تعيين صورة كرئيسية"
+                            }
+                        },
+                        {
+                            "name": "2.18 Delete Image",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1/images/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1",
+                                        "images",
+                                        "1"
+                                    ]
+                                },
+                                "description": "حذف صورة"
+                            }
+                        },
+                        {
+                            "name": "2.19 Reorder Images",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"image_ids\": [3, 1, 2, 5, 4]\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/properties/1/images/reorder",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "properties",
+                                        "1",
+                                        "images",
+                                        "reorder"
+                                    ]
+                                },
+                                "description": "إعادة ترتيب الصور"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "3. Employees",
+            "item": [
+                {
+                    "name": "7.1 Get Employees",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees?per_page=15",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees"
+                            ],
+                            "query": [
+                                {
+                                    "key": "per_page",
+                                    "value": "15"
+                                }
+                            ]
+                        },
+                        "description": "عرض قائمة الموظفين"
+                    }
+                },
+                {
+                    "name": "7.2 Create Employee",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"موظف جديد\",\n  \"email\": \"employee@test.com\",\n  \"password\": \"password\",\n  \"phone_number\": \"777555444\",\n  \"whatsapp_number\": \"777555444\",\n  \"role\": \"employee\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees"
+                            ]
+                        },
+                        "description": "إضافة موظف جديد (فقط صاحب المكتب)\n\nالحقول المطلوبة:\n- name: اسم الموظف (مطلوب)\n- email: البريد الإلكتروني (مطلوب، فريد)\n- password: كلمة المرور (مطلوب، 6 أحرف على الأقل)\n- phone_number: رقم الهاتف (مطلوب)\n- role: الدور (مطلوب) - القيم المسموحة: manager, employee, viewer\n\nالحقول الاختيارية:\n- whatsapp_number: رقم الواتساب\n- address: العنوان\n- avatar: الصورة الشخصية (ملف صورة)\n\nأمثلة:\n1. موظف عادي: {\"role\": \"employee\"}\n2. مدير: {\"role\": \"manager\"}\n3. عرض فقط: {\"role\": \"viewer\"}"
+                    }
+                },
+                {
+                    "name": "7.2b Create Manager",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"مدير المكتب\",\n  \"email\": \"manager@test.com\",\n  \"password\": \"password\",\n  \"phone_number\": \"777666555\",\n  \"whatsapp_number\": \"777666555\",\n  \"address\": \"صنعاء، اليمن\",\n  \"role\": \"manager\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees"
+                            ]
+                        },
+                        "description": "إضافة مدير جديد (فقط صاحب المكتب)\n\nالمدير لديه صلاحيات:\n- إدارة العقارات (إنشاء، تعديل، حذف)\n- إدارة الموظفين\n- رفع الصور\n- عرض الإحصائيات"
+                    }
+                },
+                {
+                    "name": "7.3 Get Employee Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees/stats",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees",
+                                "stats"
+                            ]
+                        },
+                        "description": "إحصائيات الموظفين"
+                    }
+                },
+                {
+                    "name": "7.4 Get Employee Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees",
+                                "1"
+                            ]
+                        },
+                        "description": "تفاصيل موظف"
+                    }
+                },
+                {
+                    "name": "7.5 Update Employee",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"موظف محدث\",\n  \"phone_number\": \"777666555\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees",
+                                "1"
+                            ]
+                        },
+                        "description": "تحديث موظف (فقط صاحب المكتب)"
+                    }
+                },
+                {
+                    "name": "7.6 Delete Employee",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees",
+                                "1"
+                            ]
+                        },
+                        "description": "حذف موظف (فقط صاحب المكتب)"
+                    }
+                },
+                {
+                    "name": "7.7 Toggle Employee Status",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/employees/1/toggle-status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "employees",
+                                "1",
+                                "toggle-status"
+                            ]
+                        },
+                        "description": "تفعيل/تعطيل موظف (فقط صاحب المكتب)"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. Office Info",
+            "item": [
+                {
+                    "name": "5.1 Get Office Info",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/office",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "office"
+                            ]
+                        },
+                        "description": "عرض معلومات المكتب الحالي\n\nيعرض:\n- المعلومات الأساسية (الاسم، البريد، الهاتف)\n- معلومات التواصل (واتساب، موقع، سوشيال ميديا)\n- الوصف والعنوان\n- الشعار (logo)\n- الحالة (status)\n- تاريخ الإنشاء والتحديث"
+                    }
+                },
+                {
+                    "name": "5.2 Update Office Info",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"phone\": \"777111222\",\n  \"whatsapp_number\": \"777111222\",\n  \"email\": \"newemail@office.com\",\n  \"website\": \"https://example.com\",\n  \"facebook\": \"https://facebook.com/office\",\n  \"instagram\": \"https://instagram.com/office\",\n  \"twitter\": \"https://twitter.com/office\",\n  \"description\": \"مكتب عقاري متخصص في بيع وإيجار العقارات\",\n  \"address\": \"شارع الزبيري، صنعاء\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/office",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "office"
+                            ]
+                        },
+                        "description": "تحديث معلومات المكتب (فقط صاحب المكتب)\n\nالحقول الاختيارية:\n- phone: رقم الهاتف\n- whatsapp_number: رقم الواتساب\n- email: البريد الإلكتروني (فريد)\n- website: الموقع الإلكتروني\n- facebook: رابط فيسبوك\n- instagram: رابط انستقرام\n- twitter: رابط تويتر\n- description: وصف المكتب\n- address: العنوان\n\nملاحظة: جميع الحقول اختيارية، يمكنك إرسال الحقول التي تريد تحديثها فقط"
+                    }
+                },
+                {
+                    "name": "5.3 Upload Office Logo",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "logo",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/office/logo",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "office",
+                                "logo"
+                            ]
+                        },
+                        "description": "رفع شعار المكتب (فقط صاحب المكتب)\n\nالمتطلبات:\n- نوع الملف: صورة (jpeg, png, jpg)\n- الحد الأقصى: 2MB\n\nملاحظة: سيتم حذف الشعار القديم تلقائياً عند رفع شعار جديد"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "5. Profile",
+            "item": [
+                {
+                    "name": "4.1 Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"أحمد محمد المحدث\",\n  \"phone_number\": \"777999888\",\n  \"whatsapp_number\": \"777999888\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "profile"
+                            ]
+                        },
+                        "description": "تحديث الملف الشخصي"
+                    }
+                },
+                {
+                    "name": "4.2 Upload Avatar",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "avatar",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/office/profile/avatar",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "profile",
+                                "avatar"
+                            ]
+                        },
+                        "description": "رفع صورة شخصية"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "6. Subscriptions & Payments",
+            "description": "إدارة الاشتراكات والمدفوعات - عرض الباقات، طلب تجديد، متابعة المدفوعات",
+            "item": [
+                {
+                    "name": "📂 Plans (الباقات)",
+                    "description": "عرض الباقات المتاحة للاشتراك",
+                    "item": [
+                        {
+                            "name": "6.1 Get All Plans",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/plans",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "plans"
+                                    ]
+                                },
+                                "description": "عرض جميع الباقات المتاحة للاشتراك\n\nيعرض:\n- معلومات الباقة (الاسم، الوصف)\n- الأسعار (شهري، ربع سنوي، نصف سنوي، سنوي)\n- الحدود (عدد العقارات، عدد الموظفين)\n- الميزات\n- مستوى الأولوية\n- فترة التجربة\n\nملاحظة: يعرض فقط الباقات النشطة والمرئية"
+                            }
+                        },
+                        {
+                            "name": "6.2 Get Plan Details",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/plans/2",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "plans",
+                                        "2"
+                                    ]
+                                },
+                                "description": "عرض تفاصيل باقة محددة\n\nيعرض نفس المعلومات في Get All Plans لكن لباقة واحدة فقط"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "📂 Subscription (الاشتراك)",
+                    "description": "إدارة الاشتراك - عرض الحالي، طلب تجديد",
+                    "item": [
+                        {
+                            "name": "6.3 Get Current Subscription",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/subscription",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "subscription"
+                                    ]
+                                },
+                                "description": "عرض تفاصيل الاشتراك الحالي\n\nيعرض:\n- معلومات الاشتراك (الباقة، فترة الفوترة، الحالة)\n- التواريخ (البداية، النهاية، الأيام المتبقية)\n- معلومات الباقة (الاسم، الوصف، الميزات)\n- الحدود والاستخدام (العقارات، الموظفين)\n- معلومات المكتب\n\nملاحظة: إذا لم يكن هناك اشتراك نشط، سيعرض null"
+                            }
+                        },
+                        {
+                            "name": "6.4 Request Renewal (طلب تجديد)",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "plan_id",
+                                            "value": "2",
+                                            "description": "رقم الباقة (مطلوب) - احصل عليه من 6.1 Get All Plans",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "billing_period",
+                                            "value": "monthly",
+                                            "description": "فترة الفوترة (مطلوب) - القيم: monthly, quarterly, semi_annual, annual",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "payment_method",
+                                            "value": "bank_transfer",
+                                            "description": "طريقة الدفع (مطلوب) - القيم: cash, bank_transfer",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "payment_proof",
+                                            "description": "إيصال الدفع (مطلوب) - صورة أو PDF (max 5MB)",
+                                            "type": "file",
+                                            "src": []
+                                        },
+                                        {
+                                            "key": "notes",
+                                            "value": "تجديد الاشتراك الشهري",
+                                            "description": "ملاحظات (اختياري) - max 500 حرف",
+                                            "type": "text",
+                                            "disabled": true
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/subscription/renew",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "subscription",
+                                        "renew"
+                                    ]
+                                },
+                                "description": "طلب تجديد الاشتراك أو اشتراك جديد (فقط صاحب المكتب)\n\n📋 الحقول المطلوبة:\n• plan_id: رقم الباقة (احصل عليه من 6.1)\n• billing_period: فترة الفوترة\n  - monthly: شهري\n  - quarterly: ربع سنوي (3 أشهر)\n  - semi_annual: نصف سنوي (6 أشهر)\n  - annual: سنوي (12 شهر)\n• payment_method: طريقة الدفع\n  - cash: نقدي\n  - bank_transfer: تحويل بنكي\n• payment_proof: إيصال الدفع (صورة أو PDF، max 5MB)\n\n📋 الحقول الاختيارية:\n• notes: ملاحظات إضافية (max 500 حرف)\n\n🔄 كيف يعمل النظام؟\n\n1️⃣ التجديد المبكر:\n   - إذا لديك اشتراك نشط (مثلاً ينتهي في 31 مايو)\n   - وتجدد في 14 مايو\n   - الاشتراك الجديد سيبدأ من 1 يونيو ✅\n   - لا تضيع أيام من اشتراكك الحالي!\n\n2️⃣ اشتراك جديد:\n   - إذا لم يكن لديك اشتراك نشط\n   - الاشتراك الجديد سيبدأ فوراً بعد موافقة الإدارة\n\n⚠️ ملاحظات مهمة:\n• فقط صاحب المكتب يستطيع طلب التجديد\n• لا يمكن إرسال طلب جديد إذا يوجد طلب معلق\n• الاشتراك يبقى pending حتى توافق الإدارة\n• سيتم إرسال إشعار للإدارة تلقائياً\n\n📱 خطوات الاستخدام:\n1. نفذ \"6.1 Get All Plans\" واختر الباقة المناسبة\n2. اختر فترة الفوترة (شهري، ربع سنوي، إلخ)\n3. اختر طريقة الدفع\n4. ارفع إيصال الدفع\n5. أرسل الطلب\n6. انتظر موافقة الإدارة"
+                            }
+                        },
+                        {
+                            "name": "6.4b Request Renewal (Example - Quarterly)",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "plan_id",
+                                            "value": "3",
+                                            "description": "باقة احترافي",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "billing_period",
+                                            "value": "quarterly",
+                                            "description": "ربع سنوي (3 أشهر)",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "payment_method",
+                                            "value": "bank_transfer",
+                                            "description": "تحويل بنكي",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "payment_proof",
+                                            "description": "إيصال التحويل البنكي",
+                                            "type": "file",
+                                            "src": []
+                                        },
+                                        {
+                                            "key": "notes",
+                                            "value": "تجديد الاشتراك الربع سنوي - تم الدفع عبر البنك الأهلي",
+                                            "description": "ملاحظات",
+                                            "type": "text"
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/subscription/renew",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "subscription",
+                                        "renew"
+                                    ]
+                                },
+                                "description": "مثال: طلب تجديد ربع سنوي (3 أشهر)\n\nهذا المثال يوضح:\n- اختيار باقة احترافي (plan_id: 3)\n- فترة فوترة ربع سنوية (quarterly)\n- دفع عبر تحويل بنكي\n- إضافة ملاحظات توضيحية"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "📂 Payments (المدفوعات)",
+                    "description": "عرض سجل المدفوعات ومتابعة حالة الطلبات",
+                    "item": [
+                        {
+                            "name": "6.5 Get All Payments",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/payments?per_page=15&page=1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "payments"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "per_page",
+                                            "value": "15",
+                                            "description": "عدد العناصر في الصفحة (اختياري، default: 15)"
+                                        },
+                                        {
+                                            "key": "page",
+                                            "value": "1",
+                                            "description": "رقم الصفحة (اختياري، default: 1)"
+                                        },
+                                        {
+                                            "key": "status",
+                                            "value": "",
+                                            "description": "فلترة حسب الحالة: pending, confirmed, rejected (اختياري)",
+                                            "disabled": true
+                                        }
+                                    ]
+                                },
+                                "description": "عرض سجل جميع المدفوعات\n\nيعرض:\n- معلومات الدفعة (المبلغ، طريقة الدفع، الحالة)\n- معلومات الباقة (الاسم، فترة الفوترة)\n- التواريخ (تاريخ الدفع، تاريخ التأكيد)\n- إيصال الدفع (رابط)\n- سبب الرفض (إن وجد)\n\nالفلترة:\n- يمكنك فلترة المدفوعات حسب الحالة:\n  • pending: معلقة (في انتظار الموافقة)\n  • confirmed: مؤكدة (تمت الموافقة)\n  • rejected: مرفوضة\n\nPagination:\n- يدعم الترقيم (pagination)\n- يمكنك تحديد عدد العناصر في الصفحة (per_page)\n- يمكنك الانتقال بين الصفحات (page)"
+                            }
+                        },
+                        {
+                            "name": "6.6 Get Pending Payments",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/payments?status=pending",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "payments"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "status",
+                                            "value": "pending",
+                                            "description": "فلترة: المدفوعات المعلقة فقط"
+                                        }
+                                    ]
+                                },
+                                "description": "عرض المدفوعات المعلقة فقط (في انتظار موافقة الإدارة)\n\nمفيد لـ:\n- متابعة حالة الطلبات الجديدة\n- معرفة الطلبات التي لم تتم الموافقة عليها بعد"
+                            }
+                        },
+                        {
+                            "name": "6.7 Get Confirmed Payments",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/payments?status=confirmed",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "payments"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "status",
+                                            "value": "confirmed",
+                                            "description": "فلترة: المدفوعات المؤكدة فقط"
+                                        }
+                                    ]
+                                },
+                                "description": "عرض المدفوعات المؤكدة فقط (تمت الموافقة عليها)\n\nمفيد لـ:\n- عرض سجل المدفوعات الناجحة\n- حساب إجمالي المبالغ المدفوعة"
+                            }
+                        },
+                        {
+                            "name": "6.8 Get Payment Details",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/payments/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "payments",
+                                        "1"
+                                    ]
+                                },
+                                "description": "عرض تفاصيل دفعة محددة\n\nيعرض:\n- معلومات الدفعة الكاملة\n- معلومات الباقة\n- معلومات الاشتراك المرتبط\n- من أكد الدفعة (إن وجد)\n- تاريخ التأكيد\n- سبب الرفض (إن وجد)\n- إيصال الدفع (رابط كامل)"
+                            }
+                        },
+                        {
+                            "name": "6.9 Get Payment Stats",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/office/payments/stats",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "office",
+                                        "payments",
+                                        "stats"
+                                    ]
+                                },
+                                "description": "إحصائيات المدفوعات\n\nيعرض:\n- إجمالي عدد المدفوعات\n- عدد المدفوعات المعلقة\n- عدد المدفوعات المؤكدة\n- عدد المدفوعات المرفوضة\n- إجمالي المبالغ المدفوعة (المؤكدة فقط)\n\nمفيد لـ:\n- عرض ملخص سريع\n- Dashboard المكتب"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "6. Subscription",
+            "item": [
+                {
+                    "name": "3.1 Get Subscription Info",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/subscription",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "subscription"
+                            ]
+                        },
+                        "description": "عرض معلومات الاشتراك الحالي"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "7. Dashboard",
+            "item": [
+                {
+                    "name": "6.1 Get Dashboard Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/office/dashboard",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "office",
+                                "dashboard"
+                            ]
+                        },
+                        "description": "عرض إحصائيات Dashboard الشاملة"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "8. n8n Webhooks",
+            "description": "نقاط نهاية Webhooks لتكامل n8n مع واتساب والشات بوت\n\n⚠️ المصادقة: X-N8N-API-Key header (ليس Bearer Token)\n\nهذه الـ APIs مخصصة لسير عمل n8n وليست لتطبيق الموبايل",
+            "item": [
+                {
+                    "name": "8.1 WhatsApp Incoming Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"from\": \"+9647701234567\",\n  \"sender_name\": \"أحمد محمد\",\n  \"body\": \"مرحباً، أبحث عن شقة للإيجار في بغداد\",\n  \"office_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/whatsapp/incoming",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "whatsapp",
+                                "incoming"
+                            ]
+                        },
+                        "description": "استقبال رسالة واتساب واردة\n\nالحقول المطلوبة:\n- from: رقم المرسل (صيغة دولية)\n- sender_name: اسم المرسل\n- body: نص الرسالة\n- office_id: معرف المكتب\n\nالاستجابة تتضمن:\n- conversation_id: معرف المحادثة\n- message_id: معرف الرسالة\n- is_new_conversation: هل هذه محادثة جديدة؟\n- welcome_message: رسالة الترحيب (null إذا كانت محادثة قائمة)"
+                    }
+                },
+                {
+                    "name": "8.2 Reply - Text Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"conversation_id\": 1,\n  \"body\": \"مرحباً! نعم لدينا شقق متاحة للإيجار. هل تريد أن أعرض لك الخيارات؟\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/reply",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "reply"
+                            ]
+                        },
+                        "description": "إرسال رد نصي عادي\n\nالحقول المطلوبة:\n- conversation_id: معرف المحادثة\n- body: نص الرد (1-5000 حرف)\n\nملاحظة: عند عدم إرسال message_type يتم التعامل مع الرسالة كنص عادي (backward compatible)"
+                    }
+                },
+                {
+                    "name": "8.3 Reply - Interactive Buttons",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"conversation_id\": 1,\n  \"message_type\": \"interactive\",\n  \"body\": {\n    \"type\": \"button\",\n    \"text\": \"اختر نوع العقار المطلوب:\",\n    \"buttons\": [\n      {\n        \"id\": \"apt\",\n        \"title\": \"شقة\"\n      },\n      {\n        \"id\": \"house\",\n        \"title\": \"منزل\"\n      },\n      {\n        \"id\": \"land\",\n        \"title\": \"أرض\"\n      }\n    ]\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/reply",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "reply"
+                            ]
+                        },
+                        "description": "إرسال رسالة تفاعلية بأزرار\n\nالحقول المطلوبة:\n- conversation_id: معرف المحادثة\n- message_type: \"interactive\"\n- body.type: \"button\"\n- body.text: نص الرسالة\n- body.buttons: مصفوفة أزرار (1-3 أزرار)\n  - id: معرف الزر\n  - title: عنوان الزر"
+                    }
+                },
+                {
+                    "name": "8.4 Reply - Interactive List",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"conversation_id\": 1,\n  \"message_type\": \"interactive\",\n  \"body\": {\n    \"type\": \"list\",\n    \"text\": \"اختر المنطقة التي تبحث فيها:\",\n    \"button_text\": \"عرض المناطق\",\n    \"sections\": [\n      {\n        \"title\": \"بغداد\",\n        \"rows\": [\n          {\n            \"id\": \"karkh\",\n            \"title\": \"الكرخ\"\n          },\n          {\n            \"id\": \"rusafa\",\n            \"title\": \"الرصافة\"\n          }\n        ]\n      },\n      {\n        \"title\": \"البصرة\",\n        \"rows\": [\n          {\n            \"id\": \"basra_center\",\n            \"title\": \"مركز البصرة\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/reply",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "reply"
+                            ]
+                        },
+                        "description": "إرسال رسالة تفاعلية بقائمة\n\nالحقول المطلوبة:\n- conversation_id: معرف المحادثة\n- message_type: \"interactive\"\n- body.type: \"list\"\n- body.text: نص الرسالة\n- body.button_text: نص زر فتح القائمة\n- body.sections: مصفوفة أقسام (كل قسم يحتوي title و rows)"
+                    }
+                },
+                {
+                    "name": "8.5 Reply - Quick Reply",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"conversation_id\": 1,\n  \"message_type\": \"interactive\",\n  \"body\": {\n    \"type\": \"quick_reply\",\n    \"text\": \"هل تريد البحث عن عقارات أخرى؟\",\n    \"options\": [\n      {\n        \"id\": \"yes\",\n        \"title\": \"نعم\"\n      },\n      {\n        \"id\": \"no\",\n        \"title\": \"لا، شكراً\"\n      },\n      {\n        \"id\": \"contact\",\n        \"title\": \"تواصل مع المكتب\"\n      }\n    ]\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/reply",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "reply"
+                            ]
+                        },
+                        "description": "إرسال رسالة رد سريع\n\nالحقول المطلوبة:\n- conversation_id: معرف المحادثة\n- message_type: \"interactive\"\n- body.type: \"quick_reply\"\n- body.text: نص الرسالة\n- body.options: مصفوفة خيارات (1-10 خيارات)\n  - id: معرف الخيار\n  - title: عنوان الخيار"
+                    }
+                },
+                {
+                    "name": "8.6 In-App Incoming Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"conversation_id\": 1,\n  \"body\": \"شكراً لتواصلك معنا! سيتم الرد عليك قريباً.\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/in-app/incoming",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "in-app",
+                                "incoming"
+                            ]
+                        },
+                        "description": "استقبال رد البوت للمحادثات الداخلية (in-app chat)\n\nالحقول المطلوبة:\n- conversation_id: معرف المحادثة (يجب أن يكون موجوداً)\n- body: نص الرد (1-5000 حرف)"
+                    }
+                },
+                {
+                    "name": "8.7 Update Conversation Name",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"أحمد محمد علي\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/conversations/1/name",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "conversations",
+                                "1",
+                                "name"
+                            ]
+                        },
+                        "description": "تحديث اسم الضيف في المحادثة\n\nيُستخدم في تدفق جمع الاسم بعد أن يسأل البوت المستخدم عن اسمه\n\nالحقول المطلوبة:\n- name: اسم الضيف (1-100 حرف)\n\nالاستجابة:\n- id: معرف المحادثة\n- guest_name: الاسم المحدث\n- guest_phone: رقم الهاتف"
+                    }
+                },
+                {
+                    "name": "8.8 Get Properties (for Bot)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/properties?governorate_id=1&offer_type_id=2",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "properties"
+                            ],
+                            "query": [
+                                {
+                                    "key": "governorate_id",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "offer_type_id",
+                                    "value": "2"
+                                },
+                                {
+                                    "key": "property_type_id",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "district_id",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "area_id",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "min_price",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "max_price",
+                                    "value": "",
+                                    "disabled": true
+                                }
+                            ]
+                        },
+                        "description": "جلب العقارات المتاحة مع فلترة\n\nمعاملات الفلترة (جميعها اختيارية):\n- property_type_id: نوع العقار (integer)\n- offer_type_id: نوع العرض (integer)\n- governorate_id: المحافظة (integer)\n- district_id: القضاء (integer)\n- area_id: المنطقة (integer)\n- min_price: الحد الأدنى للسعر (numeric)\n- max_price: الحد الأقصى للسعر (numeric)\n\nالنتائج مرقمة (paginated) - 20 عقار لكل صفحة"
+                    }
+                },
+                {
+                    "name": "8.9 Get Property Details (for Bot)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/properties/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "properties",
+                                "1"
+                            ]
+                        },
+                        "description": "جلب تفاصيل عقار محدد\n\nيعرض جميع معلومات العقار بما في ذلك:\n- المعلومات الأساسية (العنوان، الوصف، السعر)\n- الصور\n- الموقع (المحافظة، القضاء، المنطقة)\n- معلومات المكتب"
+                    }
+                },
+                {
+                    "name": "8.10 Get Office Info (for Bot)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "X-N8N-API-Key",
+                                "value": "{{n8n_api_key}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/n8n/offices/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "n8n",
+                                "offices",
+                                "1"
+                            ]
+                        },
+                        "description": "جلب معلومات مكتب عقاري\n\nيعرض:\n- الاسم\n- الهاتف\n- الواتساب\n- العنوان\n- الموقع الجغرافي (latitude, longitude)\n- التقييم"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "9. Chatbot (Public)",
+            "description": "نقاط نهاية الشات بوت الداخلي (بدون مصادقة)\n\n⚠️ لا تحتاج Token أو API Key\n⚠️ محدودة بـ Rate Limiting (throttle:chatbot)",
+            "item": [
+                {
+                    "name": "9.1 Send Chat Message",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"session_id\": \"sess_abc123def456\",\n  \"guest_name\": \"أحمد محمد\",\n  \"guest_phone\": \"+9647701234567\",\n  \"body\": \"مرحباً، أبحث عن شقة للإيجار\",\n  \"office_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/chatbot/send-message",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "chatbot",
+                                "send-message"
+                            ]
+                        },
+                        "description": "إرسال رسالة من الشات الداخلي في الموقع\n\nالحقول المطلوبة:\n- session_id: معرف الجلسة (string, max:64)\n- guest_name: اسم الزائر (2-50 حرف)\n- guest_phone: رقم الهاتف (صيغة دولية)\n- body: نص الرسالة (1-2000 حرف)\n\nالحقول الاختيارية:\n- office_id: معرف المكتب (integer)"
+                    }
+                },
+                {
+                    "name": "9.2 Get Messages",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/chatbot/messages/1?after=2026-01-01T00:00:00",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "chatbot",
+                                "messages",
+                                "1"
+                            ],
+                            "query": [
+                                {
+                                    "key": "after",
+                                    "value": "2026-01-01T00:00:00",
+                                    "description": "جلب الرسائل بعد هذا التاريخ فقط (اختياري)"
+                                }
+                            ]
+                        },
+                        "description": "جلب رسائل محادثة معينة (Polling)\n\nURL Parameters:\n- conversationId: معرف المحادثة\n\nQuery Parameters (اختيارية):\n- after: جلب الرسائل بعد تاريخ معين فقط (ISO 8601 format)\n\nيُستخدم للاستعلام الدوري عن الرسائل الجديدة"
+                    }
+                },
+                {
+                    "name": "9.3 Check Chatbot Status",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/chatbot/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "chatbot",
+                                "status"
+                            ]
+                        },
+                        "description": "التحقق من حالة تفعيل الشات بوت\n\nيُستخدم لإظهار/إخفاء أيقونة الشات في الموقع\n\nالاستجابة:\n- enabled: true/false"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "10. Public API (No Auth)",
+            "description": "واجهات عامة لا تحتاج أي مصادقة (Token). محددة بـ 60 طلب/دقيقة لكل IP.\n\nهذه الـ APIs مخصصة للموقع العام وتطبيقات الموبايل للزوار.",
+            "item": [
+                {
+                    "name": "10.1 List Properties",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/properties?page=1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "properties"
+                            ],
+                            "query": [
+                                {
+                                    "key": "property_type_id",
+                                    "value": "",
+                                    "description": "فلتر نوع العقار (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "offer_type_id",
+                                    "value": "",
+                                    "description": "فلتر نوع العرض (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "governorate_id",
+                                    "value": "",
+                                    "description": "فلتر المحافظة (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "district_id",
+                                    "value": "",
+                                    "description": "فلتر القضاء (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "area_id",
+                                    "value": "",
+                                    "description": "فلتر المنطقة (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "min_price",
+                                    "value": "",
+                                    "description": "الحد الأدنى للسعر (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "max_price",
+                                    "value": "",
+                                    "description": "الحد الأعلى للسعر (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "description": "بحث في العنوان والوصف (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "رقم الصفحة"
+                                }
+                            ]
+                        },
+                        "description": "عرض العقارات المتاحة مع فلاتر متعددة (20 عقار/صفحة)\n\n⚠️ لا يحتاج مصادقة\n\nFilters:\n- property_type_id: فلتر نوع العقار\n- offer_type_id: فلتر نوع العرض\n- governorate_id: فلتر المحافظة\n- district_id: فلتر القضاء\n- area_id: فلتر المنطقة\n- min_price: الحد الأدنى للسعر\n- max_price: الحد الأعلى للسعر\n- search: بحث في العنوان والوصف"
+                    }
+                },
+                {
+                    "name": "10.2 Show Property",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/properties/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "properties",
+                                "1"
+                            ]
+                        },
+                        "description": "تفاصيل عقار محدد مع جميع الصور ومعلومات المكتب\n\n⚠️ لا يحتاج مصادقة\n\nيتضمن: الصور، معلومات المكتب (الاسم، الهاتف، الواتساب)، نوع العقار، نوع العرض، الموقع الجغرافي، العملة"
+                    }
+                },
+                {
+                    "name": "10.3 List Offices",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/offices?page=1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "offices"
+                            ],
+                            "query": [
+                                {
+                                    "key": "governorate_id",
+                                    "value": "",
+                                    "description": "فلتر المحافظة (اختياري)",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "رقم الصفحة"
+                                }
+                            ]
+                        },
+                        "description": "قائمة المكاتب النشطة والموثقة مع معلومات الاشتراك\n\n⚠️ لا يحتاج مصادقة\n\nيعرض فقط المكاتب بحالة active و is_verified=true"
+                    }
+                },
+                {
+                    "name": "10.4 Show Office",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/offices/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "offices",
+                                "1"
+                            ]
+                        },
+                        "description": "تفاصيل مكتب مع آخر 10 عقارات منشورة\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                },
+                {
+                    "name": "10.5 Advertisements",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/advertisements",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "advertisements"
+                            ]
+                        },
+                        "description": "الإعلانات النشطة حالياً (is_active=true, status=active, ضمن فترة العرض)\n\n⚠️ لا يحتاج مصادقة\n\nيتم زيادة عداد المشاهدات تلقائياً"
+                    }
+                },
+                {
+                    "name": "10.6 Promotions",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/promotions",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "promotions"
+                            ]
+                        },
+                        "description": "العروض الترويجية النشطة (is_active=true, status=active, ضمن فترة العرض)\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                },
+                {
+                    "name": "10.7 Governorates",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/data/governorates",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "data",
+                                "governorates"
+                            ]
+                        },
+                        "description": "جميع المحافظات مع عدد الأقضية (districts_count)\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                },
+                {
+                    "name": "10.8 Districts by Governorate",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/data/governorates/1/districts",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "data",
+                                "governorates",
+                                "1",
+                                "districts"
+                            ]
+                        },
+                        "description": "أقضية محافظة معينة مع عدد المناطق (areas_count)\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                },
+                {
+                    "name": "10.9 Areas by District",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/data/districts/1/areas",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "data",
+                                "districts",
+                                "1",
+                                "areas"
+                            ]
+                        },
+                        "description": "مناطق قضاء معين\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                },
+                {
+                    "name": "10.10 Property Types",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/data/property-types",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "data",
+                                "property-types"
+                            ]
+                        },
+                        "description": "جميع أنواع العقارات\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                },
+                {
+                    "name": "10.11 Offer Types",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/data/offer-types",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "data",
+                                "offer-types"
+                            ]
+                        },
+                        "description": "جميع أنواع العروض\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                },
+                {
+                    "name": "10.12 Currencies",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/public/data/currencies",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "public",
+                                "data",
+                                "currencies"
+                            ]
+                        },
+                        "description": "جميع العملات النشطة\n\n⚠️ لا يحتاج مصادقة"
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "n8n_api_key",
+            "value": "your-n8n-api-key-here",
+            "type": "string"
+        }
+    ]
+}

@@ -47,6 +47,10 @@ class ComprehensiveTestDataSeeder extends Seeder
         $this->command->info('🏢 إنشاء المكاتب العقارية...');
         $offices = $this->createOffices($locations, $plans);
 
+        // 5.5 مستخدمي المكاتب (Office Users)
+        $this->command->info('👥 إنشاء مستخدمي المكاتب...');
+        $this->createOfficeUsers($offices);
+
         // 6. الاشتراكات (Subscriptions)
         $this->command->info('📝 إنشاء الاشتراكات...');
         $subscriptions = $this->createSubscriptions($offices, $plans);
@@ -647,6 +651,66 @@ class ComprehensiveTestDataSeeder extends Seeder
     }
 
     /**
+     * إنشاء مستخدمي المكاتب (مالك + موظفين)
+     */
+    private function createOfficeUsers(array $offices): void
+    {
+        $totalUsers = 0;
+
+        foreach ($offices as $office) {
+            if ($office->status !== 'active') {
+                continue;
+            }
+
+            $slug = $office->slug;
+
+            // إنشاء مالك المكتب
+            User::create([
+                'name' => $office->owner_name,
+                'email' => "owner-{$slug}@dalilaqar.iq",
+                'password' => bcrypt('password'),
+                'user_type' => 'office_owner',
+                'role' => 'owner',
+                'office_id' => $office->id,
+                'is_active' => true,
+                'phone_number' => $office->phone,
+            ]);
+            $totalUsers++;
+
+            // إنشاء 1-2 موظفين لبعض المكاتب (أول 10 مكاتب)
+            if ($office->id <= 10) {
+                // موظف أول (مدير)
+                User::create([
+                    'name' => 'مدير - ' . $office->name,
+                    'email' => "employee1-{$slug}@dalilaqar.iq",
+                    'password' => bcrypt('password'),
+                    'user_type' => 'office_employee',
+                    'role' => 'manager',
+                    'office_id' => $office->id,
+                    'is_active' => true,
+                ]);
+                $totalUsers++;
+
+                // موظف ثاني (موظف عادي) لأول 5 مكاتب فقط
+                if ($office->id <= 5) {
+                    User::create([
+                        'name' => 'موظف - ' . $office->name,
+                        'email' => "employee2-{$slug}@dalilaqar.iq",
+                        'password' => bcrypt('password'),
+                        'user_type' => 'office_employee',
+                        'role' => 'employee',
+                        'office_id' => $office->id,
+                        'is_active' => true,
+                    ]);
+                    $totalUsers++;
+                }
+            }
+        }
+
+        $this->command->info("   تم إنشاء {$totalUsers} مستخدم للمكاتب");
+    }
+
+    /**
      * طباعة ملخص البيانات المُنشأة
      */
     private function printSummary(): void
@@ -659,13 +723,24 @@ class ComprehensiveTestDataSeeder extends Seeder
         $this->command->info('📍 المناطق: ' . Area::count());
         $this->command->info('📦 الباقات: ' . Plan::count());
         $this->command->info('🏢 المكاتب: ' . Office::count());
-        $this->command->info('📝 الاشتراكات: ' . Subscription::count());
+        $this->command->info('� مستخدمي المكاتب: ' . User::whereIn('user_type', ['office_owner', 'office_employee'])->count());
+        $this->command->info('�📝 الاشتراكات: ' . Subscription::count());
         $this->command->info('💰 المدفوعات: ' . Payment::count());
         $this->command->info('🏠 أنواع العقارات: ' . PropertyType::count());
         $this->command->info('💼 أنواع العروض: ' . OfferType::count());
         $this->command->info('🏘️ العقارات: ' . Property::count());
         $this->command->info('🖼️ صور العقارات: ' . PropertyImage::count());
         $this->command->info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+
+        // طباعة بيانات أول مالك مكتب
+        $firstOwner = User::where('user_type', 'office_owner')->first();
+        if ($firstOwner) {
+            $this->command->info('');
+            $this->command->info('🔐 بيانات دخول أول مالك مكتب:');
+            $this->command->info("   Email: {$firstOwner->email}");
+            $this->command->info('   Password: password');
+        }
+
         $this->command->info('');
     }
 }

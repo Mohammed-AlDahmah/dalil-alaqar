@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\OfficeProfileController;
 use App\Http\Controllers\Api\OfficeDashboardController;
 use App\Http\Controllers\Api\N8nWebhookController;
 use App\Http\Controllers\Api\ChatbotController;
+use App\Http\Controllers\Api\PublicApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -139,4 +140,34 @@ Route::prefix('chatbot')->middleware('throttle:chatbot')->group(function () {
     Route::post('/send-message', [ChatbotController::class, 'sendMessage']);
     Route::get('/messages/{conversationId}', [ChatbotController::class, 'getMessages']);
     Route::get('/status', [ChatbotController::class, 'status']);
+});
+
+// ========================================
+// Public API Routes (no auth, rate limited)
+// للاستخدام العام في الموقع والتطبيقات بدون مصادقة
+// ========================================
+Route::prefix('public')->middleware('throttle:60,1')->group(function () {
+    // العقارات
+    Route::get('/properties', [PublicApiController::class, 'properties']);
+    Route::get('/properties/{id}', [PublicApiController::class, 'showProperty']);
+
+    // المكاتب
+    Route::get('/offices', [PublicApiController::class, 'offices']);
+    Route::get('/offices/{id}', [PublicApiController::class, 'showOffice']);
+
+    // الإعلانات
+    Route::get('/advertisements', [PublicApiController::class, 'advertisements']);
+
+    // العروض الترويجية
+    Route::get('/promotions', [PublicApiController::class, 'promotions']);
+
+    // البيانات الأساسية (Lookups)
+    Route::prefix('data')->group(function () {
+        Route::get('/governorates', [PublicApiController::class, 'governorates']);
+        Route::get('/governorates/{id}/districts', [PublicApiController::class, 'districts']);
+        Route::get('/districts/{id}/areas', [PublicApiController::class, 'areas']);
+        Route::get('/property-types', [PublicApiController::class, 'propertyTypes']);
+        Route::get('/offer-types', [PublicApiController::class, 'offerTypes']);
+        Route::get('/currencies', [PublicApiController::class, 'currencies']);
+    });
 });
