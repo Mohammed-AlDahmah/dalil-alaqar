@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\OfferTypeController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ComplaintController;
 use App\Http\Controllers\Admin\ConversationController;
+use App\Http\Controllers\Admin\N8nSettingsController;
 use App\Support\RoutePermissions;
 use App\Http\Controllers\LocaleController;
 
@@ -268,6 +269,11 @@ Route::middleware(['auth', 'check.admin.user'])->group(function () {
     Route::resource('conversations', ConversationController::class)->only(['index', 'show'])->names('admin.conversations');
     Route::post('conversations/{id}/reply', [ConversationController::class, 'reply'])->name('admin.conversations.reply');
     Route::patch('conversations/{id}/close', [ConversationController::class, 'close'])->name('admin.conversations.close');
+
+    // N8n Settings (إعدادات الشات بوت)
+    Route::get('n8n-settings', [N8nSettingsController::class, 'index'])->name('admin.n8n-settings.index');
+    Route::post('n8n-settings', [N8nSettingsController::class, 'store'])->name('admin.n8n-settings.store');
+    Route::post('n8n-settings/test-connection', [N8nSettingsController::class, 'testConnection'])->name('admin.n8n-settings.test-connection');
 });
 
 // روابط مصادقة لوحة التحكم (بدون حماية)

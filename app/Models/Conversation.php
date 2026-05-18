@@ -16,6 +16,7 @@ class Conversation extends BaseModel
         'guest_name',
         'guest_phone',
         'guest_email',
+        'session_id',
         'status',
         'last_message_at',
     ];
@@ -45,5 +46,25 @@ class Conversation extends BaseModel
     public function scopeOpen($q)
     {
         return $q->where('status', 'open');
+    }
+
+    public function scopeWhatsapp($q)
+    {
+        return $q->where('type', 'whatsapp');
+    }
+
+    public function scopeInAppChat($q)
+    {
+        return $q->where('type', 'in_app_chat');
+    }
+
+    public function scopeChatbot($q)
+    {
+        return $q->whereIn('type', ['whatsapp', 'in_app_chat']);
+    }
+
+    public function scopeByPhone($q, $phone, $officeId)
+    {
+        return $q->where('guest_phone', $phone)->where('office_id', $officeId);
     }
 }

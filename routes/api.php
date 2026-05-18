@@ -10,6 +10,8 @@ use App\Http\Controllers\Api\PublicDataController;
 use App\Http\Controllers\Api\OfficeSubscriptionController;
 use App\Http\Controllers\Api\OfficeProfileController;
 use App\Http\Controllers\Api\OfficeDashboardController;
+use App\Http\Controllers\Api\N8nWebhookController;
+use App\Http\Controllers\Api\ChatbotController;
 
 /*
 |--------------------------------------------------------------------------
@@ -115,4 +117,26 @@ Route::prefix('office')->name('office.')->group(function () {
             });
         });
     });
+});
+
+// ========================================
+// n8n Webhook Routes (API key auth + rate limiting)
+// ========================================
+Route::prefix('webhooks/n8n')->middleware(['throttle:n8n-webhook', 'verify.n8n.api.key'])->group(function () {
+    Route::post('/whatsapp/incoming', [N8nWebhookController::class, 'whatsappIncoming']);
+    Route::post('/reply', [N8nWebhookController::class, 'reply']);
+    Route::post('/in-app/incoming', [N8nWebhookController::class, 'inAppIncoming']);
+    Route::get('/properties', [N8nWebhookController::class, 'properties']);
+    Route::get('/properties/{id}', [N8nWebhookController::class, 'showProperty']);
+    Route::get('/offices/{id}', [N8nWebhookController::class, 'showOffice']);
+    Route::patch('/conversations/{id}/name', [N8nWebhookController::class, 'updateConversationName']);
+});
+
+// ========================================
+// Chatbot Public Routes (no auth, rate limited)
+// ========================================
+Route::prefix('chatbot')->middleware('throttle:chatbot')->group(function () {
+    Route::post('/send-message', [ChatbotController::class, 'sendMessage']);
+    Route::get('/messages/{conversationId}', [ChatbotController::class, 'getMessages']);
+    Route::get('/status', [ChatbotController::class, 'status']);
 });

@@ -49,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Configure rate limiters for authentication endpoints.
+     * Configure rate limiters for authentication and API endpoints.
      */
     protected function configureRateLimiting(): void
     {
@@ -59,6 +59,14 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('forgot-password', function (Request $request) {
             return Limit::perMinute(3)->by($request->input('email', $request->ip()));
+        });
+
+        RateLimiter::for('n8n-webhook', function (Request $request) {
+            return Limit::perMinute(60)->by($request->ip());
+        });
+
+        RateLimiter::for('chatbot', function (Request $request) {
+            return Limit::perMinute(30)->by($request->ip());
         });
     }
 }

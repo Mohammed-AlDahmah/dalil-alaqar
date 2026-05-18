@@ -265,5 +265,26 @@
     "showing": "Showing {start} to {end} of {total} entries",
     "previous": "Previous",
     "next": "Next"
+  },
+  "chatbot": {
+    "title": "Smart Assistant",
+    "openChat": "Open chat",
+    "closeChat": "Close chat",
+    "chatWindow": "Chat window",
+    "welcomeMessage": "Welcome! Enter your details to start chatting",
+    "guestName": "Name",
+    "guestNamePlaceholder": "Enter your name",
+    "guestPhone": "Phone number",
+    "guestPhonePlaceholder": "e.g. 777123456",
+    "startChat": "Start Chat",
+    "messagePlaceholder": "Type your message...",
+    "send": "Send",
+    "noMessages": "No messages yet. Start the conversation!",
+    "nameMinError": "Name must be at least 2 characters",
+    "nameMaxError": "Name must not exceed 50 characters",
+    "phoneError": "Phone number must be between 7 and 15 digits",
+    "messageTooLong": "Message exceeds the maximum allowed length (2000 characters)",
+    "serviceUnavailable": "Service is currently unavailable. Please try again later.",
+    "processingMessage": "Response is being processed, please wait..."
   }
 }

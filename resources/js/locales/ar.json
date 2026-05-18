@@ -694,6 +694,27 @@
     "close": "إغلاق",
     "sendMessage": "إرسال رسالة",
     "lastMessage": "آخر رسالة"
+  },
+  "chatbot": {
+    "title": "المساعد الذكي",
+    "openChat": "فتح المحادثة",
+    "closeChat": "إغلاق المحادثة",
+    "chatWindow": "نافذة المحادثة",
+    "welcomeMessage": "مرحباً! أدخل بياناتك لبدء المحادثة",
+    "guestName": "الاسم",
+    "guestNamePlaceholder": "أدخل اسمك",
+    "guestPhone": "رقم الهاتف",
+    "guestPhonePlaceholder": "مثال: 777123456",
+    "startChat": "بدء المحادثة",
+    "messagePlaceholder": "اكتب رسالتك...",
+    "send": "إرسال",
+    "noMessages": "لا توجد رسائل بعد. ابدأ المحادثة!",
+    "nameMinError": "الاسم يجب أن يكون حرفين على الأقل",
+    "nameMaxError": "الاسم يجب ألا يتجاوز 50 حرفاً",
+    "phoneError": "رقم الهاتف يجب أن يكون بين 7 و 15 رقماً",
+    "messageTooLong": "الرسالة تتجاوز الحد الأقصى المسموح (2000 حرف)",
+    "serviceUnavailable": "الخدمة غير متاحة حالياً. يرجى المحاولة لاحقاً.",
+    "processingMessage": "الرد قيد المعالجة، يرجى الانتظار..."
   }
 }
 

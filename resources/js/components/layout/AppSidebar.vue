@@ -281,6 +281,7 @@ import {
     FolderIcon,
     ChatIcon,
     FlagIcon,
+    PlugInIcon,
 } from "../../icons";
 import { useSidebar } from "@/composables/useSidebar";
 import { usePermissions } from "@/composables/usePermissions";
@@ -419,6 +420,14 @@ const menuGroups = computed(() =>
                     name: t("conversations.conversations"),
                     path: route("admin.conversations.index"),
                     permission: "conversations.view",
+                },
+
+                // === الشات بوت ===
+                {
+                    icon: PlugInIcon,
+                    name: "إعدادات الشات بوت",
+                    path: route("admin.n8n-settings.index"),
+                    permission: "n8n_settings.view",
                 },
 
                 // === الإعدادات ===
