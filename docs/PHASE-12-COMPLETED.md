@@ -10,7 +10,7 @@
 ### 1. ✅ API البيانات العامة (5 endpoints)
 - [x] GET /api/public/governorates - عرض جميع المحافظات
 - [x] GET /api/public/governorates/{id}/districts - عرض المديريات
-- [x] GET /api/public/districts/{id}/areas - عرض المناطق
+- [x] GET /api/public/districts/{id}/neighborhoods - عرض الأحياء
 - [x] GET /api/public/property-types - عرض أنواع العقارات
 - [x] GET /api/public/offer-types - عرض أنواع العروض
 
@@ -166,7 +166,7 @@ routes/
 البيانات العامة (5) - بدون مصادقة:
 ├── GET    /api/public/governorates
 ├── GET    /api/public/governorates/{id}/districts
-├── GET    /api/public/districts/{id}/areas
+├── GET    /api/public/districts/{id}/neighborhoods
 ├── GET    /api/public/property-types
 └── GET    /api/public/offer-types
 

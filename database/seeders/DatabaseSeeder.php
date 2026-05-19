@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\Governorate;
 use App\Models\District;
-use App\Models\Area;
+use App\Models\Neighborhood;
 use App\Models\Plan;
 use App\Models\Office;
 use App\Models\Subscription;
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
      * هذا الـ Seeder يقوم بإنشاء بيانات تجريبية كاملة ومترابطة للنظام:
      * - الأدوار والصلاحيات (Roles & Permissions)
      * - المستخدمين الإداريين (Admin Users)
-     * - المواقع الجغرافية (Governorates, Districts, Areas)
+     * - المواقع الجغرافية (Governorates, Districts, Neighborhoods)
      * - الباقات (Plans)
      * - أنواع العقارات والعروض (Property Types, Offer Types)
      * - المكاتب العقارية (Offices)
@@ -175,7 +175,7 @@ class DatabaseSeeder extends Seeder
         $this->command->info('  📍 المواقع الجغرافية:');
         $this->command->info('     • المحافظات: ' . Governorate::count());
         $this->command->info('     • المديريات: ' . District::count());
-        $this->command->info('     • المناطق: ' . Area::count());
+        $this->command->info('     • الأحياء: ' . Neighborhood::count());
 
         // الباقات والأنواع
         $this->command->info('  📦 الباقات والأنواع:');

@@ -16,7 +16,7 @@ GET /api/public/property-types
 GET /api/public/offer-types
 GET /api/public/governorates
 GET /api/public/governorates/1/districts
-GET /api/public/districts/1/areas
+GET /api/public/districts/1/neighborhoods
 ```
 
 **المشكلة:**
@@ -43,7 +43,7 @@ Authorization: Bearer {{token}}
 GET /api/office/data/governorates/1/districts
 Authorization: Bearer {{token}}
 
-GET /api/office/data/districts/1/areas
+GET /api/office/data/districts/1/neighborhoods
 Authorization: Bearer {{token}}
 ```
 

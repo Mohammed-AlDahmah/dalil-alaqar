@@ -27,7 +27,7 @@ Starting Laravel development server: http://127.0.0.1:8000
 # تشغيل Seeders (إذا لم تكن موجودة):
 php artisan db:seed --class=GovernorateSeeder
 php artisan db:seed --class=DistrictSeeder
-php artisan db:seed --class=AreaSeeder
+php artisan db:seed --class=NeighborhoodSeeder
 php artisan db:seed --class=PropertyTypeSeeder
 php artisan db:seed --class=OfferTypeSeeder
 php artisan db:seed --class=PlanSeeder
@@ -166,15 +166,15 @@ curl -X GET http://127.0.0.1:8000/api/public/governorates/1/districts
 
 ---
 
-### 1.3 عرض المناطق
+### 1.3 عرض الأحياء
 
 **Postman:**
 ```
 Method: GET
-URL: http://127.0.0.1:8000/api/public/districts/1/areas
+URL: http://127.0.0.1:8000/api/public/districts/1/neighborhoods
 ```
 
-✅ **اختبار ناجح إذا:** رأيت قائمة المناطق
+✅ **اختبار ناجح إذا:** رأيت قائمة الأحياء
 
 ---
 
@@ -673,7 +673,7 @@ Body:
 ### APIs البيانات العامة (5):
 - [ ] ✅ عرض المحافظات
 - [ ] ✅ عرض المديريات
-- [ ] ✅ عرض المناطق
+- [ ] ✅ عرض الأحياء
 - [ ] ✅ عرض أنواع العقارات
 - [ ] ✅ عرض أنواع العروض
 

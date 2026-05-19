@@ -54,7 +54,7 @@
 ```
 ✅ GET    /api/public/governorates                      - جميع المحافظات
 ✅ GET    /api/public/governorates/{id}/districts       - المديريات
-✅ GET    /api/public/districts/{id}/areas              - المناطق
+✅ GET    /api/public/districts/{id}/neighborhoods              - الأحياء
 ✅ GET    /api/public/property-types                    - أنواع العقارات
 ✅ GET    /api/public/offer-types                       - أنواع العروض
 ```
@@ -98,7 +98,7 @@
 - `status` - الحالة (available, reserved, sold, rented)
 - `governorate_id` - المحافظة
 - `district_id` - المديرية
-- `area_id` - المنطقة
+- `neighborhood_id` - الحي
 - `price_min` - السعر الأدنى
 - `price_max` - السعر الأعلى
 

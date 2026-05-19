@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Repositories\Contracts\GovernorateRepositoryInterface;
 use App\Repositories\Contracts\DistrictRepositoryInterface;
-use App\Repositories\Contracts\AreaRepositoryInterface;
+use App\Repositories\Contracts\NeighborhoodRepositoryInterface;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -15,7 +15,7 @@ class LocationController extends Controller
     public function __construct(
         protected GovernorateRepositoryInterface $governorateRepository,
         protected DistrictRepositoryInterface $districtRepository,
-        protected AreaRepositoryInterface $areaRepository,
+        protected NeighborhoodRepositoryInterface $neighborhoodRepository,
     ) {}
 
     /**
@@ -28,7 +28,7 @@ class LocationController extends Controller
         return Inertia::render('Admin/Location/Index', [
             'governorates' => $this->governorateRepository->paginate($perPage),
             'districts' => $this->districtRepository->paginate($perPage, ['governorate']),
-            'areas' => $this->areaRepository->paginate($perPage, ['district']),
+            'neighborhoods' => $this->neighborhoodRepository->paginate($perPage, ['district']),
             'activeTab' => $request->input('tab', 'governorates'),
         ]);
     }

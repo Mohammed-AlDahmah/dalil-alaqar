@@ -199,8 +199,8 @@ class PropertyService
             $data['district_name'] = $property->district->name_ar;
         }
 
-        if ($property->area) {
-            $data['area_name'] = $property->area->name_ar;
+        if ($property->neighborhood) {
+            $data['neighborhood_name'] = $property->neighborhood->name_ar;
         }
 
         if ($property->creator) {

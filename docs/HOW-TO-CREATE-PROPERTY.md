@@ -168,11 +168,11 @@ GET {{base_url}}/api/public/governorates/1/districts
 
 ---
 
-### الخطوة 5️⃣: الحصول على المناطق (اختياري)
+### الخطوة 5️⃣: الحصول على الأحياء (اختياري)
 
 **Endpoint:**
 ```http
-GET {{base_url}}/api/public/districts/1/areas
+GET {{base_url}}/api/public/districts/1/neighborhoods
 ```
 
 **ملاحظة:** استبدل `1` برقم المديرية التي اخترتها
@@ -199,8 +199,8 @@ GET {{base_url}}/api/public/districts/1/areas
 ```
 
 **اختر:**
-- إذا العقار في شارع الزبيري → `area_id: 1`
-- إذا العقار في شارع الستين → `area_id: 2`
+- إذا العقار في شارع الزبيري → `neighborhood_id: 1`
+- إذا العقار في شارع الستين → `neighborhood_id: 2`
 
 ---
 
@@ -224,7 +224,7 @@ Content-Type: application/json
   "price_negotiable": true,
   "governorate_id": 1,
   "district_id": 1,
-  "area_id": 1,
+  "neighborhood_id": 1,
   "address": "شارع الزبيري، الصافية، صنعاء",
   "status": "available"
 }
@@ -246,7 +246,7 @@ Content-Type: application/json
     "price": 50000000,
     "governorate_name": "صنعاء",
     "district_name": "الصافية",
-    "area_name": "شارع الزبيري",
+    "neighborhood_name": "شارع الزبيري",
     "status": "available",
     "created_at": "2026-05-13 15:30:00"
   }
@@ -274,8 +274,8 @@ Content-Type: application/json
 4. Public APIs → 1.2 Get Districts by Governorate
    ↓ احفظ district_id (اختياري)
    
-5. Public APIs → 1.3 Get Areas by District
-   ↓ احفظ area_id (اختياري)
+5. Public APIs → 1.3 Get Neighborhoods by District
+   ↓ احفظ neighborhood_id (اختياري)
    
 6. Properties → 8.2 Create Property
    ↓ استخدم القيم المحفوظة
@@ -292,7 +292,7 @@ Content-Type: application/json
   "price": 50000,
   "governorate_id": 1,         // من الخطوة 3
   "district_id": 1,            // من الخطوة 4
-  "area_id": 1                 // من الخطوة 5
+  "neighborhood_id": 1                 // من الخطوة 5
 }
 ```
 
@@ -317,7 +317,7 @@ Content-Type: application/json
 |------|------|-------|
 | `price_negotiable` | boolean | قابل للتفاوض (true/false) |
 | `district_id` | integer | المديرية (من 1.2) |
-| `area_id` | integer | المنطقة (من 1.3) |
+| `neighborhood_id` | integer | الحي (من 1.3) |
 | `address` | string | العنوان التفصيلي |
 | `latitude` | decimal | خط العرض (GPS) |
 | `longitude` | decimal | خط الطول (GPS) |
@@ -445,7 +445,7 @@ const response = await fetch('/api/office/properties', {
 2. ✅ Get Offer Types
 3. ✅ Get Governorates
 4. ✅ (اختياري) Get Districts
-5. ✅ (اختياري) Get Areas
+5. ✅ (اختياري) Get Neighborhoods
 6. ✅ Create Property مع القيم الصحيحة
 
 **لا تنسى:**

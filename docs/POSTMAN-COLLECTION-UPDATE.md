@@ -66,7 +66,7 @@ v2.1
   "price_negotiable": false,
   "governorate_id": 1,
   "district_id": 2,
-  "area_id": 3,
+  "neighborhood_id": 3,
   "address": "شارع الستين، حدة، صنعاء",
   "latitude": 15.3694,
   "longitude": 44.1910,

@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\AreaController;
+use App\Http\Controllers\Admin\NeighborhoodController;
 use App\Http\Controllers\Admin\DistrictController;
 use App\Http\Controllers\Admin\GovernorateController;
 use App\Http\Controllers\Admin\UserController;
@@ -69,15 +69,15 @@ Route::middleware(['auth', 'check.admin.user'])->group(function () {
     Route::patch('districts/{id}/deactivate', [DistrictController::class, 'deactivate'])
         ->name('admin.districts.deactivate');
 
-    // Areas (controller has constructor-based middleware)
-    Route::resource('areas', AreaController::class)
-        ->names('admin.areas');
+    // Neighborhoods (controller has constructor-based middleware)
+    Route::resource('neighborhoods', NeighborhoodController::class)
+        ->names('admin.neighborhoods');
 
-    Route::patch('areas/{id}/activate', [AreaController::class, 'activate'])
-        ->name('admin.areas.activate');
+    Route::patch('neighborhoods/{id}/activate', [NeighborhoodController::class, 'activate'])
+        ->name('admin.neighborhoods.activate');
 
-    Route::patch('areas/{id}/deactivate', [AreaController::class, 'deactivate'])
-        ->name('admin.areas.deactivate');
+    Route::patch('neighborhoods/{id}/deactivate', [NeighborhoodController::class, 'deactivate'])
+        ->name('admin.neighborhoods.deactivate');
 
     // Users (controller has constructor-based middleware)
     Route::resource('users', UserController::class)

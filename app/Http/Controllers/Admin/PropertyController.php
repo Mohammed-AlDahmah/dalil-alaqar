@@ -44,7 +44,7 @@ class PropertyController extends Controller
             'status',
             'governorate_id',
             'district_id',
-            'area_id',
+            'neighborhood_id',
             'price_min',
             'price_max',
             'published_from',

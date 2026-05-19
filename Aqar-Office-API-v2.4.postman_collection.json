@@ -2,7 +2,7 @@
     "info": {
         "_postman_id": "aqar-office-api-2026",
         "name": "Aqar Office API - v2.5 (With Public API)",
-        "description": "مجموعة كاملة لاختبار API المكاتب العقارية (48 endpoint)\n\nالإصدار: v2.3\nالتاريخ: 14 مايو 2026\n\n📌 الترتيب الصحيح للاستخدام:\n\n1️⃣ Authentication → سجل دخول واحصل على Token\n\n2️⃣ Properties → Basic Data (يحتاج Token)\n   - احصل على أنواع العقارات (Property Types)\n   - احصل على أنواع العروض (Offer Types)\n   - احصل على المحافظات والمديريات والمناطق\n\n3️⃣ Properties → Property Management (يحتاج Token)\n   - الآن يمكنك إنشاء عقار بالقيم الصحيحة\n   - إدارة العقارات (عرض، تعديل، حذف)\n\n4️⃣ Properties → Property Images (يحتاج Token)\n   - رفع صور للعقار\n   - إدارة الصور (ترتيب، حذف، تعيين رئيسية)\n\n5️⃣ Subscriptions & Payments (يحتاج Token) 🆕\n   - عرض الباقات المتاحة\n   - طلب تجديد الاشتراك\n   - متابعة المدفوعات\n\n6️⃣ باقي الأقسام (Employees, Office, Profile, إلخ)\n\n⚠️ ملاحظة مهمة:\n- معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من المكتب\n- لا ترسل contact_name, contact_phone, contact_whatsapp عند إنشاء عقار\n\nتحديثات v2.3:\n- إضافة نظام الاشتراكات والتجديد (9 endpoints جديدة)\n- إضافة قسم Plans (عرض الباقات)\n- إضافة قسم Subscription (طلب تجديد)\n- إضافة قسم Payments (سجل المدفوعات)\n\nتحديثات v2.2:\n- إعادة تنظيم Collection بشكل أفضل\n- نقل Public APIs داخل قسم Properties\n- Authentication في البداية\n- تنظيم Properties في 3 أقسام فرعية\n\nتحديثات v2.4:\n- إضافة قسم n8n Webhooks (7 endpoints)\n- إضافة قسم Chatbot (3 endpoints)\n- دعم الرسائل التفاعلية (أزرار، قوائم، ردود سريعة)\n- نقطة نهاية تحديث اسم الضيف\n- رسالة ترحيبية للمحادثات الجديدة\n\nتحديثات v2.5:\n- إضافة قسم Public API (12 endpoints)\n- واجهات عامة لا تحتاج مصادقة\n- عرض العقارات والمكاتب والإعلانات للعموم\n- بيانات أساسية (محافظات، أقضية، مناطق، أنواع)",
+        "description": "مجموعة كاملة لاختبار API المكاتب العقارية (48 endpoint)\n\nالإصدار: v2.3\nالتاريخ: 14 مايو 2026\n\n📌 الترتيب الصحيح للاستخدام:\n\n1️⃣ Authentication → سجل دخول واحصل على Token\n\n2️⃣ Properties → Basic Data (يحتاج Token)\n   - احصل على أنواع العقارات (Property Types)\n   - احصل على أنواع العروض (Offer Types)\n   - احصل على المحافظات والمديريات والأحياء\n\n3️⃣ Properties → Property Management (يحتاج Token)\n   - الآن يمكنك إنشاء عقار بالقيم الصحيحة\n   - إدارة العقارات (عرض، تعديل، حذف)\n\n4️⃣ Properties → Property Images (يحتاج Token)\n   - رفع صور للعقار\n   - إدارة الصور (ترتيب، حذف، تعيين رئيسية)\n\n5️⃣ Subscriptions & Payments (يحتاج Token) 🆕\n   - عرض الباقات المتاحة\n   - طلب تجديد الاشتراك\n   - متابعة المدفوعات\n\n6️⃣ باقي الأقسام (Employees, Office, Profile, إلخ)\n\n⚠️ ملاحظة مهمة:\n- معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من المكتب\n- لا ترسل contact_name, contact_phone, contact_whatsapp عند إنشاء عقار\n\nتحديثات v2.3:\n- إضافة نظام الاشتراكات والتجديد (9 endpoints جديدة)\n- إضافة قسم Plans (عرض الباقات)\n- إضافة قسم Subscription (طلب تجديد)\n- إضافة قسم Payments (سجل المدفوعات)\n\nتحديثات v2.2:\n- إعادة تنظيم Collection بشكل أفضل\n- نقل Public APIs داخل قسم Properties\n- Authentication في البداية\n- تنظيم Properties في 3 أقسام فرعية\n\nتحديثات v2.4:\n- إضافة قسم n8n Webhooks (7 endpoints)\n- إضافة قسم Chatbot (3 endpoints)\n- دعم الرسائل التفاعلية (أزرار، قوائم، ردود سريعة)\n- نقطة نهاية تحديث اسم الضيف\n- رسالة ترحيبية للمحادثات الجديدة\n\nتحديثات v2.5:\n- إضافة قسم Public API (12 endpoints)\n- واجهات عامة لا تحتاج مصادقة\n- عرض العقارات والمكاتب والإعلانات للعموم\n- بيانات أساسية (محافظات، مديريات، أحياء، أنواع)",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     },
     "item": [
@@ -315,7 +315,7 @@
                                     }
                                 ],
                                 "url": {
-                                    "raw": "{{base_url}}/api/office/data/districts/1/areas",
+                                    "raw": "{{base_url}}/api/office/data/districts/1/neighborhoods",
                                     "host": [
                                         "{{base_url}}"
                                     ],
@@ -325,10 +325,10 @@
                                         "data",
                                         "districts",
                                         "1",
-                                        "areas"
+                                        "neighborhoods"
                                     ]
                                 },
-                                "description": "عرض المناطق حسب المديرية"
+                                "description": "عرض الأحياء حسب المديرية"
                             }
                         }
                     ]
@@ -411,7 +411,7 @@
                                         "properties"
                                     ]
                                 },
-                                "description": "إضافة عقار جديد\n\n⚠️ مهم: قبل إنشاء العقار، يجب الحصول على القيم من:\n1. أنواع العقارات: استخدم endpoint \"1.4 Get Property Types\"\n2. أنواع العروض: استخدم endpoint \"1.5 Get Offer Types\"\n3. المحافظات: استخدم endpoint \"1.1 Get Governorates\"\n4. المديريات: استخدم endpoint \"1.2 Get Districts by Governorate\"\n5. المناطق: استخدم endpoint \"1.3 Get Areas by District\"\n\nملاحظة: معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من معلومات المكتب\n\nالحقول المطلوبة:\n- property_type_id: نوع العقار (احصل عليه من 1.4)\n- offer_type_id: نوع العرض (احصل عليه من 1.5)\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- governorate_id: المحافظة (احصل عليه من 1.1)\n\nالحقول الاختيارية:\n- price_negotiable: قابل للتفاوض (true/false)\n- district_id: المديرية (احصل عليه من 1.2)\n- area_id: المنطقة (احصل عليه من 1.3)\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة (available, reserved, sold, rented)\n\nخطوات الاستخدام:\n1. نفذ \"1.4 Get Property Types\" واختر property_type_id\n2. نفذ \"1.5 Get Offer Types\" واختر offer_type_id\n3. نفذ \"1.1 Get Governorates\" واختر governorate_id\n4. (اختياري) نفذ \"1.2 Get Districts\" واختر district_id\n5. (اختياري) نفذ \"1.3 Get Areas\" واختر area_id\n6. الآن يمكنك إنشاء العقار بالقيم الصحيحة"
+                                "description": "إضافة عقار جديد\n\n⚠️ مهم: قبل إنشاء العقار، يجب الحصول على القيم من:\n1. أنواع العقارات: استخدم endpoint \"1.4 Get Property Types\"\n2. أنواع العروض: استخدم endpoint \"1.5 Get Offer Types\"\n3. المحافظات: استخدم endpoint \"1.1 Get Governorates\"\n4. المديريات: استخدم endpoint \"1.2 Get Districts by Governorate\"\n5. الأحياء: استخدم endpoint \"1.3 Get Areas by District\"\n\nملاحظة: معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من معلومات المكتب\n\nالحقول المطلوبة:\n- property_type_id: نوع العقار (احصل عليه من 1.4)\n- offer_type_id: نوع العرض (احصل عليه من 1.5)\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- governorate_id: المحافظة (احصل عليه من 1.1)\n\nالحقول الاختيارية:\n- price_negotiable: قابل للتفاوض (true/false)\n- district_id: المديرية (احصل عليه من 1.2)\n- area_id: الحي (احصل عليه من 1.3)\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة (available, reserved, sold, rented)\n\nخطوات الاستخدام:\n1. نفذ \"1.4 Get Property Types\" واختر property_type_id\n2. نفذ \"1.5 Get Offer Types\" واختر offer_type_id\n3. نفذ \"1.1 Get Governorates\" واختر governorate_id\n4. (اختياري) نفذ \"1.2 Get Districts\" واختر district_id\n5. (اختياري) نفذ \"1.3 Get Areas\" واختر area_id\n6. الآن يمكنك إنشاء العقار بالقيم الصحيحة"
                             }
                         },
                         {
@@ -526,7 +526,7 @@
                                         "1"
                                     ]
                                 },
-                                "description": "تحديث عقار\n\nملاحظة: جميع الحقول اختيارية، يمكنك إرسال الحقول التي تريد تحديثها فقط\n\nمعلومات الاتصال تأتي تلقائياً من معلومات المكتب ولا يمكن تعديلها من هنا\n\nالحقول القابلة للتحديث:\n- property_type_id: نوع العقار\n- offer_type_id: نوع العرض\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- price_negotiable: قابل للتفاوض\n- governorate_id: المحافظة\n- district_id: المديرية\n- area_id: المنطقة\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة"
+                                "description": "تحديث عقار\n\nملاحظة: جميع الحقول اختيارية، يمكنك إرسال الحقول التي تريد تحديثها فقط\n\nمعلومات الاتصال تأتي تلقائياً من معلومات المكتب ولا يمكن تعديلها من هنا\n\nالحقول القابلة للتحديث:\n- property_type_id: نوع العقار\n- offer_type_id: نوع العرض\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- price_negotiable: قابل للتفاوض\n- governorate_id: المحافظة\n- district_id: المديرية\n- area_id: الحي\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة"
                             }
                         },
                         {
@@ -1758,7 +1758,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n  \"conversation_id\": 1,\n  \"message_type\": \"interactive\",\n  \"body\": {\n    \"type\": \"list\",\n    \"text\": \"اختر المنطقة التي تبحث فيها:\",\n    \"button_text\": \"عرض المناطق\",\n    \"sections\": [\n      {\n        \"title\": \"بغداد\",\n        \"rows\": [\n          {\n            \"id\": \"karkh\",\n            \"title\": \"الكرخ\"\n          },\n          {\n            \"id\": \"rusafa\",\n            \"title\": \"الرصافة\"\n          }\n        ]\n      },\n      {\n        \"title\": \"البصرة\",\n        \"rows\": [\n          {\n            \"id\": \"basra_center\",\n            \"title\": \"مركز البصرة\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+                            "raw": "{\n  \"conversation_id\": 1,\n  \"message_type\": \"interactive\",\n  \"body\": {\n    \"type\": \"list\",\n    \"text\": \"اختر الحي التي تبحث فيها:\",\n    \"button_text\": \"عرض الأحياء\",\n    \"sections\": [\n      {\n        \"title\": \"بغداد\",\n        \"rows\": [\n          {\n            \"id\": \"karkh\",\n            \"title\": \"الكرخ\"\n          },\n          {\n            \"id\": \"rusafa\",\n            \"title\": \"الرصافة\"\n          }\n        ]\n      },\n      {\n        \"title\": \"البصرة\",\n        \"rows\": [\n          {\n            \"id\": \"basra_center\",\n            \"title\": \"مركز البصرة\"\n          }\n        ]\n      }\n    ]\n  }\n}"
                         },
                         "url": {
                             "raw": "{{base_url}}/api/webhooks/n8n/reply",
@@ -1918,7 +1918,7 @@
                                     "disabled": true
                                 },
                                 {
-                                    "key": "area_id",
+                                    "key": "neighborhood_id",
                                     "value": "",
                                     "disabled": true
                                 },
@@ -1934,7 +1934,7 @@
                                 }
                             ]
                         },
-                        "description": "جلب العقارات المتاحة مع فلترة\n\nمعاملات الفلترة (جميعها اختيارية):\n- property_type_id: نوع العقار (integer)\n- offer_type_id: نوع العرض (integer)\n- governorate_id: المحافظة (integer)\n- district_id: القضاء (integer)\n- area_id: المنطقة (integer)\n- min_price: الحد الأدنى للسعر (numeric)\n- max_price: الحد الأقصى للسعر (numeric)\n\nالنتائج مرقمة (paginated) - 20 عقار لكل صفحة"
+                        "description": "جلب العقارات المتاحة مع فلترة\n\nمعاملات الفلترة (جميعها اختيارية):\n- property_type_id: نوع العقار (integer)\n- offer_type_id: نوع العرض (integer)\n- governorate_id: المحافظة (integer)\n- district_id: المديرية (integer)\n- area_id: الحي (integer)\n- min_price: الحد الأدنى للسعر (numeric)\n- max_price: الحد الأقصى للسعر (numeric)\n\nالنتائج مرقمة (paginated) - 20 عقار لكل صفحة"
                     }
                 },
                 {
@@ -1960,7 +1960,7 @@
                                 "1"
                             ]
                         },
-                        "description": "جلب تفاصيل عقار محدد\n\nيعرض جميع معلومات العقار بما في ذلك:\n- المعلومات الأساسية (العنوان، الوصف، السعر)\n- الصور\n- الموقع (المحافظة، القضاء، المنطقة)\n- معلومات المكتب"
+                        "description": "جلب تفاصيل عقار محدد\n\nيعرض جميع معلومات العقار بما في ذلك:\n- المعلومات الأساسية (العنوان، الوصف، السعر)\n- الصور\n- الموقع (المحافظة، المديرية، الحي)\n- معلومات المكتب"
                     }
                 },
                 {
@@ -2112,13 +2112,13 @@
                                 {
                                     "key": "district_id",
                                     "value": "",
-                                    "description": "فلتر القضاء (اختياري)",
+                                    "description": "فلتر المديرية (اختياري)",
                                     "disabled": true
                                 },
                                 {
-                                    "key": "area_id",
+                                    "key": "neighborhood_id",
                                     "value": "",
-                                    "description": "فلتر المنطقة (اختياري)",
+                                    "description": "فلتر الحي (اختياري)",
                                     "disabled": true
                                 },
                                 {
@@ -2146,7 +2146,7 @@
                                 }
                             ]
                         },
-                        "description": "عرض العقارات المتاحة مع فلاتر متعددة (20 عقار/صفحة)\n\n⚠️ لا يحتاج مصادقة\n\nFilters:\n- property_type_id: فلتر نوع العقار\n- offer_type_id: فلتر نوع العرض\n- governorate_id: فلتر المحافظة\n- district_id: فلتر القضاء\n- area_id: فلتر المنطقة\n- min_price: الحد الأدنى للسعر\n- max_price: الحد الأعلى للسعر\n- search: بحث في العنوان والوصف"
+                        "description": "عرض العقارات المتاحة مع فلاتر متعددة (20 عقار/صفحة)\n\n⚠️ لا يحتاج مصادقة\n\nFilters:\n- property_type_id: فلتر نوع العقار\n- offer_type_id: فلتر نوع العرض\n- governorate_id: فلتر المحافظة\n- district_id: فلتر المديرية\n- area_id: فلتر الحي\n- min_price: الحد الأدنى للسعر\n- max_price: الحد الأعلى للسعر\n- search: بحث في العنوان والوصف"
                     }
                 },
                 {
@@ -2276,7 +2276,7 @@
                                 "governorates"
                             ]
                         },
-                        "description": "جميع المحافظات مع عدد الأقضية (districts_count)\n\n⚠️ لا يحتاج مصادقة"
+                        "description": "جميع المحافظات مع عدد المديريات (districts_count)\n\n⚠️ لا يحتاج مصادقة"
                     }
                 },
                 {
@@ -2298,7 +2298,7 @@
                                 "districts"
                             ]
                         },
-                        "description": "أقضية محافظة معينة مع عدد المناطق (areas_count)\n\n⚠️ لا يحتاج مصادقة"
+                        "description": "مديريات محافظة معينة مع عدد الأحياء (areas_count)\n\n⚠️ لا يحتاج مصادقة"
                     }
                 },
                 {
@@ -2307,7 +2307,7 @@
                         "method": "GET",
                         "header": [],
                         "url": {
-                            "raw": "{{base_url}}/api/public/data/districts/1/areas",
+                            "raw": "{{base_url}}/api/public/data/districts/1/neighborhoods",
                             "host": [
                                 "{{base_url}}"
                             ],
@@ -2317,10 +2317,10 @@
                                 "data",
                                 "districts",
                                 "1",
-                                "areas"
+                                "neighborhoods"
                             ]
                         },
-                        "description": "مناطق قضاء معين\n\n⚠️ لا يحتاج مصادقة"
+                        "description": "أحياء مديرية معين\n\n⚠️ لا يحتاج مصادقة"
                     }
                 },
                 {

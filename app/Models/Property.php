@@ -32,7 +32,7 @@ class Property extends BaseModel implements HasMedia
         'price_negotiable',
         'governorate_id',
         'district_id',
-        'area_id',
+        'neighborhood_id',
         'address',
         'latitude',
         'longitude',
@@ -79,9 +79,9 @@ class Property extends BaseModel implements HasMedia
         return $this->belongsTo(District::class);
     }
 
-    public function area()
+    public function neighborhood()
     {
-        return $this->belongsTo(Area::class);
+        return $this->belongsTo(Neighborhood::class);
     }
 
     public function currency()
@@ -134,9 +134,9 @@ class Property extends BaseModel implements HasMedia
         return $query->where('district_id', $districtId);
     }
 
-    public function scopeInArea($query, $areaId)
+    public function scopeInNeighborhood($query, $neighborhoodId)
     {
-        return $query->where('area_id', $areaId);
+        return $query->where('neighborhood_id', $neighborhoodId);
     }
 
     public function scopePriceBetween($query, $min, $max)

@@ -6,7 +6,7 @@
 1. Public APIs (بدون مصادقة)
    ├─ 1.1 Get Governorates
    ├─ 1.2 Get Districts
-   ├─ 1.3 Get Areas
+   ├─ 1.3 Get Neighborhoods
    ├─ 1.4 Get Property Types
    └─ 1.5 Get Offer Types
 
@@ -44,7 +44,7 @@
    │  ├─ 2.2 Get Offer Types
    │  ├─ 2.3 Get Governorates
    │  ├─ 2.4 Get Districts by Governorate
-   │  └─ 2.5 Get Areas by District
+   │  └─ 2.5 Get Neighborhoods by District
    │
    ├─ 📂 Property Management (يحتاج مصادقة)
    │  ├─ 2.6 Get Properties
@@ -107,7 +107,7 @@ Authentication → Properties (Public → Management → Images) → Others
 2️⃣ Properties → Public Data (بدون مصادقة)
    - احصل على أنواع العقارات (Property Types)
    - احصل على أنواع العروض (Offer Types)
-   - احصل على المحافظات والمديريات والمناطق
+   - احصل على المحافظات والمديريات والأحياء
 
 3️⃣ Properties → Property Management (يحتاج Token)
    - الآن يمكنك إنشاء عقار بالقيم الصحيحة

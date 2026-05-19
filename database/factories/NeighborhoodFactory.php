@@ -1,12 +1,12 @@
 <?php
 namespace Database\Factories;
 
-use App\Models\Area;
+use App\Models\Neighborhood;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class AreaFactory extends Factory
+class NeighborhoodFactory extends Factory
 {
-    protected $model = Area::class;
+    protected $model = Neighborhood::class;
 
     public function definition()
     {

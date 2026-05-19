@@ -125,7 +125,7 @@ class N8nWebhookController extends Controller
     {
         $query = Property::available()
             ->published()
-            ->with(['propertyType', 'offerType', 'area.district.governorate', 'currency', 'primaryImage', 'office']);
+            ->with(['propertyType', 'offerType', 'neighborhood.district.governorate', 'currency', 'primaryImage', 'office']);
 
         if ($request->filled('property_type_id')) {
             $query->where('property_type_id', $request->input('property_type_id'));
@@ -143,8 +143,8 @@ class N8nWebhookController extends Controller
             $query->where('district_id', $request->input('district_id'));
         }
 
-        if ($request->filled('area_id')) {
-            $query->where('area_id', $request->input('area_id'));
+        if ($request->filled('neighborhood_id')) {
+            $query->where('neighborhood_id', $request->input('neighborhood_id'));
         }
 
         if ($request->filled('min_price')) {
@@ -171,7 +171,7 @@ class N8nWebhookController extends Controller
             'office',
             'propertyType',
             'offerType',
-            'area.district.governorate',
+            'neighborhood.district.governorate',
             'currency',
         ])->find($id);
 

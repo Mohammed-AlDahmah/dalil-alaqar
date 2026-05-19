@@ -4,7 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
 
-class Area extends BaseModel
+class Neighborhood extends BaseModel
 {
     use HasFactory;
     protected $fillable = [

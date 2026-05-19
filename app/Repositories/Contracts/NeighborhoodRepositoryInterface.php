@@ -4,7 +4,7 @@ namespace App\Repositories\Contracts;
 
 use Illuminate\Database\Eloquent\Collection;
 
-interface AreaRepositoryInterface extends BaseRepositoryInterface
+interface NeighborhoodRepositoryInterface extends BaseRepositoryInterface
 {
     public function getSelectList(): Collection;
 }

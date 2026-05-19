@@ -20,9 +20,9 @@ class District extends BaseModel
         return $this->belongsTo(Governorate::class);
     }
 
-    public function areas()
+    public function neighborhoods()
     {
-        return $this->hasMany(Area::class);
+        return $this->hasMany(Neighborhood::class);
     }
 
 }

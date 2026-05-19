@@ -2,9 +2,9 @@
 
 namespace App\DTOs;
 
-use App\Models\Area;
+use App\Models\Neighborhood;
 
-class AreaDTO extends BaseDTO
+class NeighborhoodDTO extends BaseDTO
 {
     public $id;
     public $name_ar;
@@ -31,18 +31,18 @@ class AreaDTO extends BaseDTO
 
     public static function fromModel($model): static
     {
-        /** @var Area $area */
-        $area = $model;
+        /** @var Neighborhood $neighborhood */
+        $neighborhood = $model;
         return new self([
-            'id' => $area->id,
-            'name_ar' => $area->name_ar,
-            'name_en' => $area->name_en,
-            'is_active' => $area->is_active,
-            'district_id' => $area->district_id,
-            'created_by' => $area->created_by,
-            'updated_by' => $area->updated_by,
-            'district_name_ar' => $area->district ? $area->district->name_ar : null,
-            'district_name_en' => $area->district ? $area->district->name_en : null,
+            'id' => $neighborhood->id,
+            'name_ar' => $neighborhood->name_ar,
+            'name_en' => $neighborhood->name_en,
+            'is_active' => $neighborhood->is_active,
+            'district_id' => $neighborhood->district_id,
+            'created_by' => $neighborhood->created_by,
+            'updated_by' => $neighborhood->updated_by,
+            'district_name_ar' => $neighborhood->district ? $neighborhood->district->name_ar : null,
+            'district_name_en' => $neighborhood->district ? $neighborhood->district->name_en : null,
         ]);
     }
 

@@ -38,10 +38,10 @@
                         </span>
                     </button>
                     <button
-                        @click="activeTab = 'areas'"
+                        @click="activeTab = 'neighborhoods'"
                         :class="[
                             'px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 transition-colors',
-                            activeTab === 'areas'
+                            activeTab === 'neighborhoods'
                                 ? 'border-brand-500 text-brand-600 dark:text-brand-400'
                                 : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300',
                         ]"
@@ -50,7 +50,7 @@
                         <span
                             class="mr-2 inline-flex items-center justify-center rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400"
                         >
-                            {{ areas?.total || 0 }}
+                            {{ neighborhoods?.total || 0 }}
                         </span>
                     </button>
                 </nav>
@@ -65,7 +65,10 @@
                 v-else-if="activeTab === 'districts'"
                 :districts="districts"
             />
-            <ShowAreas v-else-if="activeTab === 'areas'" :areas="areas" />
+            <ShowNeighborhoods
+                v-else-if="activeTab === 'neighborhoods'"
+                :neighborhoods="neighborhoods"
+            />
         </ComponentCard>
     </AdminLayout>
 </template>
@@ -79,14 +82,14 @@ import AdminLayout from "@/components/layout/AdminLayout.vue";
 import ComponentCard from "@/components/common/ComponentCard.vue";
 import ShowGovernorates from "@/components/admin/governorate/ShowGovernorates.vue";
 import ShowDistricts from "@/components/admin/district/ShowDistricts.vue";
-import ShowAreas from "@/components/admin/area/ShowAreas.vue";
+import ShowNeighborhoods from "@/components/admin/neighborhood/ShowNeighborhoods.vue";
 
 const { t } = useI18n();
 
 const props = defineProps({
     governorates: Object,
     districts: Object,
-    areas: Object,
+    neighborhoods: Object,
     activeTab: {
         type: String,
         default: "governorates",

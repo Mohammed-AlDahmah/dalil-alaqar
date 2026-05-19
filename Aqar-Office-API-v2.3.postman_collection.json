@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "aqar-office-api-2026",
 		"name": "Aqar Office API - v2.3 (With Subscriptions)",
-		"description": "مجموعة كاملة لاختبار API المكاتب العقارية (48 endpoint)\n\nالإصدار: v2.3\nالتاريخ: 14 مايو 2026\n\n📌 الترتيب الصحيح للاستخدام:\n\n1️⃣ Authentication → سجل دخول واحصل على Token\n\n2️⃣ Properties → Basic Data (يحتاج Token)\n   - احصل على أنواع العقارات (Property Types)\n   - احصل على أنواع العروض (Offer Types)\n   - احصل على المحافظات والمديريات والمناطق\n\n3️⃣ Properties → Property Management (يحتاج Token)\n   - الآن يمكنك إنشاء عقار بالقيم الصحيحة\n   - إدارة العقارات (عرض، تعديل، حذف)\n\n4️⃣ Properties → Property Images (يحتاج Token)\n   - رفع صور للعقار\n   - إدارة الصور (ترتيب، حذف، تعيين رئيسية)\n\n5️⃣ Subscriptions & Payments (يحتاج Token) 🆕\n   - عرض الباقات المتاحة\n   - طلب تجديد الاشتراك\n   - متابعة المدفوعات\n\n6️⃣ باقي الأقسام (Employees, Office, Profile, إلخ)\n\n⚠️ ملاحظة مهمة:\n- معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من المكتب\n- لا ترسل contact_name, contact_phone, contact_whatsapp عند إنشاء عقار\n\nتحديثات v2.3:\n- إضافة نظام الاشتراكات والتجديد (9 endpoints جديدة)\n- إضافة قسم Plans (عرض الباقات)\n- إضافة قسم Subscription (طلب تجديد)\n- إضافة قسم Payments (سجل المدفوعات)\n\nتحديثات v2.2:\n- إعادة تنظيم Collection بشكل أفضل\n- نقل Public APIs داخل قسم Properties\n- Authentication في البداية\n- تنظيم Properties في 3 أقسام فرعية",
+		"description": "مجموعة كاملة لاختبار API المكاتب العقارية (48 endpoint)\n\nالإصدار: v2.3\nالتاريخ: 14 مايو 2026\n\n📌 الترتيب الصحيح للاستخدام:\n\n1️⃣ Authentication → سجل دخول واحصل على Token\n\n2️⃣ Properties → Basic Data (يحتاج Token)\n   - احصل على أنواع العقارات (Property Types)\n   - احصل على أنواع العروض (Offer Types)\n   - احصل على المحافظات والمديريات والأحياء\n\n3️⃣ Properties → Property Management (يحتاج Token)\n   - الآن يمكنك إنشاء عقار بالقيم الصحيحة\n   - إدارة العقارات (عرض، تعديل، حذف)\n\n4️⃣ Properties → Property Images (يحتاج Token)\n   - رفع صور للعقار\n   - إدارة الصور (ترتيب، حذف، تعيين رئيسية)\n\n5️⃣ Subscriptions & Payments (يحتاج Token) 🆕\n   - عرض الباقات المتاحة\n   - طلب تجديد الاشتراك\n   - متابعة المدفوعات\n\n6️⃣ باقي الأقسام (Employees, Office, Profile, إلخ)\n\n⚠️ ملاحظة مهمة:\n- معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من المكتب\n- لا ترسل contact_name, contact_phone, contact_whatsapp عند إنشاء عقار\n\nتحديثات v2.3:\n- إضافة نظام الاشتراكات والتجديد (9 endpoints جديدة)\n- إضافة قسم Plans (عرض الباقات)\n- إضافة قسم Subscription (طلب تجديد)\n- إضافة قسم Payments (سجل المدفوعات)\n\nتحديثات v2.2:\n- إعادة تنظيم Collection بشكل أفضل\n- نقل Public APIs داخل قسم Properties\n- Authentication في البداية\n- تنظيم Properties في 3 أقسام فرعية",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -315,7 +315,7 @@
 									}
 								],
 								"url": {
-									"raw": "{{base_url}}/api/office/data/districts/1/areas",
+									"raw": "{{base_url}}/api/office/data/districts/1/neighborhoods",
 									"host": [
 										"{{base_url}}"
 									],
@@ -325,10 +325,10 @@
 										"data",
 										"districts",
 										"1",
-										"areas"
+										"neighborhoods"
 									]
 								},
-								"description": "عرض المناطق حسب المديرية"
+								"description": "عرض الأحياء حسب المديرية"
 							}
 						}
 					]
@@ -411,7 +411,7 @@
 										"properties"
 									]
 								},
-								"description": "إضافة عقار جديد\n\n⚠️ مهم: قبل إنشاء العقار، يجب الحصول على القيم من:\n1. أنواع العقارات: استخدم endpoint \"1.4 Get Property Types\"\n2. أنواع العروض: استخدم endpoint \"1.5 Get Offer Types\"\n3. المحافظات: استخدم endpoint \"1.1 Get Governorates\"\n4. المديريات: استخدم endpoint \"1.2 Get Districts by Governorate\"\n5. المناطق: استخدم endpoint \"1.3 Get Areas by District\"\n\nملاحظة: معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من معلومات المكتب\n\nالحقول المطلوبة:\n- property_type_id: نوع العقار (احصل عليه من 1.4)\n- offer_type_id: نوع العرض (احصل عليه من 1.5)\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- governorate_id: المحافظة (احصل عليه من 1.1)\n\nالحقول الاختيارية:\n- price_negotiable: قابل للتفاوض (true/false)\n- district_id: المديرية (احصل عليه من 1.2)\n- area_id: المنطقة (احصل عليه من 1.3)\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة (available, reserved, sold, rented)\n\nخطوات الاستخدام:\n1. نفذ \"1.4 Get Property Types\" واختر property_type_id\n2. نفذ \"1.5 Get Offer Types\" واختر offer_type_id\n3. نفذ \"1.1 Get Governorates\" واختر governorate_id\n4. (اختياري) نفذ \"1.2 Get Districts\" واختر district_id\n5. (اختياري) نفذ \"1.3 Get Areas\" واختر area_id\n6. الآن يمكنك إنشاء العقار بالقيم الصحيحة"
+								"description": "إضافة عقار جديد\n\n⚠️ مهم: قبل إنشاء العقار، يجب الحصول على القيم من:\n1. أنواع العقارات: استخدم endpoint \"1.4 Get Property Types\"\n2. أنواع العروض: استخدم endpoint \"1.5 Get Offer Types\"\n3. المحافظات: استخدم endpoint \"1.1 Get Governorates\"\n4. المديريات: استخدم endpoint \"1.2 Get Districts by Governorate\"\n5. الأحياء: استخدم endpoint \"1.3 Get Areas by District\"\n\nملاحظة: معلومات الاتصال (الاسم، الهاتف، الواتساب) تأتي تلقائياً من معلومات المكتب\n\nالحقول المطلوبة:\n- property_type_id: نوع العقار (احصل عليه من 1.4)\n- offer_type_id: نوع العرض (احصل عليه من 1.5)\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- governorate_id: المحافظة (احصل عليه من 1.1)\n\nالحقول الاختيارية:\n- price_negotiable: قابل للتفاوض (true/false)\n- district_id: المديرية (احصل عليه من 1.2)\n- area_id: الحي (احصل عليه من 1.3)\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة (available, reserved, sold, rented)\n\nخطوات الاستخدام:\n1. نفذ \"1.4 Get Property Types\" واختر property_type_id\n2. نفذ \"1.5 Get Offer Types\" واختر offer_type_id\n3. نفذ \"1.1 Get Governorates\" واختر governorate_id\n4. (اختياري) نفذ \"1.2 Get Districts\" واختر district_id\n5. (اختياري) نفذ \"1.3 Get Areas\" واختر area_id\n6. الآن يمكنك إنشاء العقار بالقيم الصحيحة"
 							}
 						},
 						{
@@ -526,7 +526,7 @@
 										"1"
 									]
 								},
-								"description": "تحديث عقار\n\nملاحظة: جميع الحقول اختيارية، يمكنك إرسال الحقول التي تريد تحديثها فقط\n\nمعلومات الاتصال تأتي تلقائياً من معلومات المكتب ولا يمكن تعديلها من هنا\n\nالحقول القابلة للتحديث:\n- property_type_id: نوع العقار\n- offer_type_id: نوع العرض\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- price_negotiable: قابل للتفاوض\n- governorate_id: المحافظة\n- district_id: المديرية\n- area_id: المنطقة\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة"
+								"description": "تحديث عقار\n\nملاحظة: جميع الحقول اختيارية، يمكنك إرسال الحقول التي تريد تحديثها فقط\n\nمعلومات الاتصال تأتي تلقائياً من معلومات المكتب ولا يمكن تعديلها من هنا\n\nالحقول القابلة للتحديث:\n- property_type_id: نوع العقار\n- offer_type_id: نوع العرض\n- title: عنوان العقار\n- description: وصف العقار\n- price: السعر\n- price_negotiable: قابل للتفاوض\n- governorate_id: المحافظة\n- district_id: المديرية\n- area_id: الحي\n- address: العنوان التفصيلي\n- latitude: خط العرض\n- longitude: خط الطول\n- status: الحالة"
 							}
 						},
 						{

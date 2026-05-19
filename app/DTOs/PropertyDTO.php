@@ -22,8 +22,8 @@ class PropertyDTO extends BaseDTO
     public ?string $governorate_name;
     public ?int $district_id;
     public ?string $district_name;
-    public ?int $area_id;
-    public ?string $area_name;
+    public ?int $neighborhood_id;
+    public ?string $neighborhood_name;
     public ?string $address;
     public ?float $latitude;
     public ?float $longitude;
@@ -60,8 +60,8 @@ class PropertyDTO extends BaseDTO
         $this->governorate_name = $data['governorate_name'] ?? $data['governorate']['name_ar'] ?? null;
         $this->district_id = $data['district_id'] ?? null;
         $this->district_name = $data['district_name'] ?? $data['district']['name_ar'] ?? null;
-        $this->area_id = $data['area_id'] ?? null;
-        $this->area_name = $data['area_name'] ?? $data['area']['name_ar'] ?? null;
+        $this->neighborhood_id = $data['neighborhood_id'] ?? null;
+        $this->neighborhood_name = $data['neighborhood_name'] ?? $data['neighborhood']['name_ar'] ?? null;
         $this->address = $data['address'] ?? null;
         $this->latitude = isset($data['latitude']) ? (float) $data['latitude'] : null;
         $this->longitude = isset($data['longitude']) ? (float) $data['longitude'] : null;
@@ -104,8 +104,8 @@ class PropertyDTO extends BaseDTO
             'governorate_name' => $this->governorate_name,
             'district_id' => $this->district_id,
             'district_name' => $this->district_name,
-            'area_id' => $this->area_id,
-            'area_name' => $this->area_name,
+            'neighborhood_id' => $this->neighborhood_id,
+            'neighborhood_name' => $this->neighborhood_name,
             'address' => $this->address,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,

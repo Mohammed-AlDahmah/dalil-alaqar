@@ -28,7 +28,7 @@ class PropertyRepository extends BaseRepository implements PropertyRepositoryInt
             'offerType:id,name',
             'governorate:id,name_ar',
             'district:id,name_ar',
-            'area:id,name_ar',
+            'neighborhood:id,name_ar',
             'primaryImage:id,property_id,image_path',
             'creator:id,name',
             'updater:id,name',
@@ -54,7 +54,7 @@ class PropertyRepository extends BaseRepository implements PropertyRepositoryInt
             'offerType:id,name',
             'governorate:id,name_ar',
             'district:id,name_ar',
-            'area:id,name_ar',
+            'neighborhood:id,name_ar',
             'images',
             'primaryImage',
             'creator:id,name',
@@ -107,9 +107,9 @@ class PropertyRepository extends BaseRepository implements PropertyRepositoryInt
             $query->where('district_id', $filters['district_id']);
         }
 
-        // فلتر حسب المنطقة
-        if (!empty($filters['area_id'])) {
-            $query->where('area_id', $filters['area_id']);
+        // فلتر حسب الحي
+        if (!empty($filters['neighborhood_id'])) {
+            $query->where('neighborhood_id', $filters['neighborhood_id']);
         }
 
         // فلتر حسب نطاق السعر
@@ -205,7 +205,7 @@ class PropertyRepository extends BaseRepository implements PropertyRepositoryInt
             'offerType:id,name',
             'governorate:id,name_ar',
             'district:id,name_ar',
-            'area:id,name_ar',
+            'neighborhood:id,name_ar',
             'primaryImage:id,property_id,image_path',
             'images',
         ])
@@ -230,7 +230,7 @@ class PropertyRepository extends BaseRepository implements PropertyRepositoryInt
             'offerType:id,name',
             'governorate:id,name_ar',
             'district:id,name_ar',
-            'area:id,name_ar',
+            'neighborhood:id,name_ar',
             'images',
             'primaryImage',
         ])

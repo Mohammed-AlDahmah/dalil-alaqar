@@ -12,7 +12,7 @@ use App\Repositories\Contracts\PaymentRepositoryInterface;
 use App\Repositories\Contracts\UserRepositoryInterface;
 use App\Repositories\Contracts\GovernorateRepositoryInterface;
 use App\Repositories\Contracts\DistrictRepositoryInterface;
-use App\Repositories\Contracts\AreaRepositoryInterface;
+use App\Repositories\Contracts\NeighborhoodRepositoryInterface;
 use App\Repositories\Contracts\PropertyTypeRepositoryInterface;
 use App\Repositories\Contracts\OfferTypeRepositoryInterface;
 use App\Repositories\Contracts\AdvertisementRepositoryInterface;
@@ -34,7 +34,7 @@ use App\Repositories\PaymentRepository;
 use App\Repositories\UserRepository;
 use App\Repositories\GovernorateRepository;
 use App\Repositories\DistrictRepository;
-use App\Repositories\AreaRepository;
+use App\Repositories\NeighborhoodRepository;
 use App\Repositories\PropertyTypeRepository;
 use App\Repositories\OfferTypeRepository;
 use App\Repositories\AdvertisementRepository;
@@ -61,7 +61,7 @@ class RepositoryServiceProvider extends ServiceProvider
         UserRepositoryInterface::class => UserRepository::class,
         GovernorateRepositoryInterface::class => GovernorateRepository::class,
         DistrictRepositoryInterface::class => DistrictRepository::class,
-        AreaRepositoryInterface::class => AreaRepository::class,
+        NeighborhoodRepositoryInterface::class => NeighborhoodRepository::class,
         PropertyTypeRepositoryInterface::class => PropertyTypeRepository::class,
         OfferTypeRepositoryInterface::class => OfferTypeRepository::class,
         AdvertisementRepositoryInterface::class => AdvertisementRepository::class,

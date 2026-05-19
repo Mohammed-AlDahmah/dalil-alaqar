@@ -103,7 +103,7 @@
 ### المواقع الجغرافية:
 - `governorates` - المحافظات
 - `districts` - المديريات
-- `areas` - المناطق
+- `neighborhoods` - الأحياء
 
 ### أنواع العقارات:
 - `property_types` - أنواع العقارات (شقة، فيلا، إلخ)
@@ -306,7 +306,7 @@ PATCH  /api/office/properties/{id}/images/{image_id}/primary - تعيين صور
 ```
 GET    /api/governorates                    - المحافظات
 GET    /api/governorates/{id}/districts     - المديريات
-GET    /api/districts/{id}/areas            - المناطق
+GET    /api/districts/{id}/neighborhoods            - الأحياء
 GET    /api/property-types                  - أنواع العقارات
 GET    /api/offer-types                     - أنواع العروض
 ```

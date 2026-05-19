@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Traits\ApiResponse;
 use App\Repositories\DistrictRepository;
-use App\Repositories\AreaRepository;
+use App\Repositories\NeighborhoodRepository;
 use App\Services\CacheService;
 use Illuminate\Http\JsonResponse;
 
@@ -14,16 +14,16 @@ class PublicDataController extends Controller
     use ApiResponse;
 
     protected DistrictRepository $districtRepository;
-    protected AreaRepository $areaRepository;
+    protected NeighborhoodRepository $neighborhoodRepository;
     protected CacheService $cacheService;
 
     public function __construct(
         DistrictRepository $districtRepository,
-        AreaRepository $areaRepository,
+        NeighborhoodRepository $neighborhoodRepository,
         CacheService $cacheService
     ) {
         $this->districtRepository = $districtRepository;
-        $this->areaRepository = $areaRepository;
+        $this->neighborhoodRepository = $neighborhoodRepository;
         $this->cacheService = $cacheService;
     }
 
@@ -61,18 +61,18 @@ class PublicDataController extends Controller
     }
 
     /**
-     * عرض المناطق حسب المديرية
+     * عرض الأحياء حسب المديرية
      */
-    public function areas($districtId): JsonResponse
+    public function neighborhoods($districtId): JsonResponse
     {
-        $areas = $this->areaRepository->getByDistrict($districtId);
+        $neighborhoods = $this->neighborhoodRepository->getByDistrict($districtId);
 
-        return $this->successResponse($areas->map(function ($area) {
+        return $this->successResponse($neighborhoods->map(function ($neighborhood) {
             return [
-                'id' => $area->id,
-                'district_id' => $area->district_id,
-                'name_ar' => $area->name_ar,
-                'name_en' => $area->name_en,
+                'id' => $neighborhood->id,
+                'district_id' => $neighborhood->district_id,
+                'name_ar' => $neighborhood->name_ar,
+                'name_en' => $neighborhood->name_en,
             ];
         }));
     }

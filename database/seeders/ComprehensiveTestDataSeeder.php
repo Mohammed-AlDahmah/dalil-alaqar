@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\Governorate;
 use App\Models\District;
-use App\Models\Area;
+use App\Models\Neighborhood;
 use App\Models\Plan;
 use App\Models\Office;
 use App\Models\Subscription;
@@ -28,7 +28,7 @@ class ComprehensiveTestDataSeeder extends Seeder
         $this->command->info('🚀 بدء إنشاء البيانات التجريبية المترابطة...');
 
         // 1. المواقع الجغرافية (Locations)
-        $this->command->info('📍 إنشاء المواقع الجغرافية العراقية...');
+        $this->command->info('📍 إنشاء المواقع الجغرافية اليمنية...');
         $locations = $this->createLocations();
 
         // 2. الباقات (Plans)
@@ -69,93 +69,235 @@ class ComprehensiveTestDataSeeder extends Seeder
     }
 
     /**
-     * إنشاء المواقع الجغرافية العراقية (محافظات > أقضية > مناطق)
+     * إنشاء المواقع الجغرافية اليمنية (محافظات > مديريات > أحياء)
      */
     private function createLocations(): array
     {
         $locations = [];
         $governorates = [];
 
-        $iraqData = [
-            'بغداد' => [
-                'en' => 'Baghdad',
-                'lat' => 33.3152,
-                'lng' => 44.3661,
+        $yemenData = [
+            'شبوة' => [
+                'en' => 'Shabwah',
+                'lat' => 15.3547,
+                'lng' => 47.0137,
                 'districts' => [
-                    ['name_ar' => 'الكرخ', 'name_en' => 'Al-Karkh', 'areas' => ['المنصور', 'الحارثية', 'العامرية', 'الكاظمية', 'الشعلة']],
-                    ['name_ar' => 'الرصافة', 'name_en' => 'Al-Rusafa', 'areas' => ['الكرادة', 'زيونة', 'بغداد الجديدة', 'الأعظمية', 'الشعب']],
-                    ['name_ar' => 'الأعظمية', 'name_en' => 'Al-Adhamiyah', 'areas' => ['الوزيرية', 'الصليخ', 'الشماسية', 'راغبة خاتون']],
-                    ['name_ar' => 'المنصور', 'name_en' => 'Al-Mansour', 'areas' => ['اليرموك', 'حي الجامعة', 'الخضراء', 'حي العدل']],
-                    ['name_ar' => 'الكاظمية', 'name_en' => 'Al-Kadhimiya', 'areas' => ['العطيفية', 'الفيحاء', 'حي الشهداء']],
+                    ['name_ar' => 'عتق', 'name_en' => 'Ataq', 'neighborhoods' => ['حي الروضة', 'حي النصر', 'حي الوحدة', 'حي السلام', 'حي الزهراء', 'حي المطار', 'حي الثورة', 'حي الجمهورية', 'حي التحرير', 'حي الشهيد']],
+                    ['name_ar' => 'بيحان', 'name_en' => 'Bayhan', 'neighborhoods' => ['حي المركز', 'حي الجمهورية']],
+                    ['name_ar' => 'عزان', 'name_en' => 'Azzan', 'neighborhoods' => ['حي المركز', 'حي الوحدة']],
+                    ['name_ar' => 'حبان', 'name_en' => 'Habban', 'neighborhoods' => ['حي المركز', 'حي السلام']],
+                    ['name_ar' => 'ميفعة', 'name_en' => 'Mayfaah', 'neighborhoods' => ['حي المركز', 'حي الشروق']],
+                    ['name_ar' => 'رضوم', 'name_en' => 'Rudum', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'الصعيد', 'name_en' => 'Al-Saeed', 'neighborhoods' => ['حي المركز', 'حي النور']],
+                    ['name_ar' => 'جردان', 'name_en' => 'Jardan', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'عرماء', 'name_en' => 'Arma', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'نصاب', 'name_en' => 'Nisab', 'neighborhoods' => ['حي المركز', 'حي الوحدة']],
+                    ['name_ar' => 'الطلح', 'name_en' => 'Al-Talh', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'مرخة العليا', 'name_en' => 'Markha Al-Ulya', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'مرخة السفلى', 'name_en' => 'Markha Al-Sufla', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'الروضة', 'name_en' => 'Al-Rawdah', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'حطيب', 'name_en' => 'Hatib', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'دهر', 'name_en' => 'Dahr', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'العلياء', 'name_en' => 'Al-Alya', 'neighborhoods' => ['حي المركز']],
                 ],
             ],
-            'البصرة' => [
-                'en' => 'Basra',
-                'lat' => 30.5085,
-                'lng' => 47.7804,
+            'صنعاء' => [
+                'en' => 'Sanaa',
+                'lat' => 15.3694,
+                'lng' => 44.1910,
                 'districts' => [
-                    ['name_ar' => 'البصرة المركز', 'name_en' => 'Basra Center', 'areas' => ['العشار', 'الجزائر', 'الجمهورية', 'حي الحسين']],
-                    ['name_ar' => 'أبو الخصيب', 'name_en' => 'Abu Al-Khasib', 'areas' => ['المهيجران', 'السيبة', 'أبو الخصيب المركز']],
-                    ['name_ar' => 'الزبير', 'name_en' => 'Al-Zubair', 'areas' => ['الزبير المركز', 'صفوان', 'أم قصر']],
+                    ['name_ar' => 'معين', 'name_en' => 'Maeen', 'neighborhoods' => ['حي الأصبحي', 'حي بيت بوس', 'حي المطار']],
+                    ['name_ar' => 'شعوب', 'name_en' => 'Shuaub', 'neighborhoods' => ['حي شعوب', 'حي الحصبة', 'حي الجراف']],
+                    ['name_ar' => 'الصافية', 'name_en' => 'Al-Safiyah', 'neighborhoods' => ['حي الصافية', 'حي باب اليمن']],
+                    ['name_ar' => 'التحرير', 'name_en' => 'Al-Tahrir', 'neighborhoods' => ['حي التحرير', 'حي الزبيري', 'حي القيادة']],
+                    ['name_ar' => 'السبعين', 'name_en' => 'Al-Sabaeen', 'neighborhoods' => ['حي السبعين', 'حي الحي السياسي']],
+                    ['name_ar' => 'بني الحارث', 'name_en' => 'Bani Al-Harith', 'neighborhoods' => ['حي سعوان', 'حي بيت عذران']],
                 ],
             ],
-            'أربيل' => [
-                'en' => 'Erbil',
-                'lat' => 36.1901,
-                'lng' => 44.0091,
+            'عدن' => [
+                'en' => 'Aden',
+                'lat' => 12.7855,
+                'lng' => 45.0187,
                 'districts' => [
-                    ['name_ar' => 'أربيل المركز', 'name_en' => 'Erbil Center', 'areas' => ['عينكاوا', 'شورش', 'إسكان', 'حي النفط', 'المصيف']],
-                    ['name_ar' => 'شقلاوة', 'name_en' => 'Shaqlawa', 'areas' => ['شقلاوة المركز', 'حرير', 'صلاح الدين']],
+                    ['name_ar' => 'كريتر', 'name_en' => 'Crater', 'neighborhoods' => ['حي العيدروس', 'حي الطويلة', 'حي القلوعة']],
+                    ['name_ar' => 'المعلا', 'name_en' => 'Al-Mualla', 'neighborhoods' => ['حي الشيخ عثمان', 'حي المعلا']],
+                    ['name_ar' => 'التواهي', 'name_en' => 'Al-Tawahi', 'neighborhoods' => ['حي صيرة', 'حي الميناء']],
+                    ['name_ar' => 'خور مكسر', 'name_en' => 'Khor Maksar', 'neighborhoods' => ['حي المطار', 'حي الممدارة']],
+                    ['name_ar' => 'المنصورة', 'name_en' => 'Al-Mansoura', 'neighborhoods' => ['حي المنصورة', 'حي الشعب']],
+                    ['name_ar' => 'الشيخ عثمان', 'name_en' => 'Sheikh Othman', 'neighborhoods' => ['حي الممدارة', 'حي المحاريق']],
+                    ['name_ar' => 'دار سعد', 'name_en' => 'Dar Saad', 'neighborhoods' => ['حي البساتين', 'حي دار سعد']],
+                    ['name_ar' => 'البريقة', 'name_en' => 'Al-Buraiqa', 'neighborhoods' => ['حي المصافي', 'حي البريقة']],
                 ],
             ],
-            'النجف' => [
-                'en' => 'Najaf',
-                'lat' => 32.0000,
-                'lng' => 44.3360,
+            'تعز' => [
+                'en' => 'Taiz',
+                'lat' => 13.5789,
+                'lng' => 44.0219,
                 'districts' => [
-                    ['name_ar' => 'النجف المركز', 'name_en' => 'Najaf Center', 'areas' => ['حي السعد', 'حي الأمير', 'حي العلماء', 'المدينة القديمة']],
-                    ['name_ar' => 'الكوفة', 'name_en' => 'Kufa', 'areas' => ['الكوفة المركز', 'حي الزهراء', 'الجديدة']],
+                    ['name_ar' => 'القاهرة', 'name_en' => 'Al-Qahirah', 'neighborhoods' => ['حي الجمهورية', 'حي النور', 'حي الثورة']],
+                    ['name_ar' => 'المظفر', 'name_en' => 'Al-Mudhaffar', 'neighborhoods' => ['حي الحوبان', 'حي صالة']],
+                    ['name_ar' => 'صالة', 'name_en' => 'Salah', 'neighborhoods' => ['حي صالة', 'حي الضبوعة']],
+                    ['name_ar' => 'التربة', 'name_en' => 'Al-Turbah', 'neighborhoods' => ['حي المركز', 'حي السوق']],
                 ],
             ],
-            'كربلاء' => [
-                'en' => 'Karbala',
-                'lat' => 32.6160,
-                'lng' => 44.0249,
+            'حضرموت' => [
+                'en' => 'Hadramaut',
+                'lat' => 15.9541,
+                'lng' => 48.9937,
                 'districts' => [
-                    ['name_ar' => 'كربلاء المركز', 'name_en' => 'Karbala Center', 'areas' => ['حي العباس', 'حي الحسين', 'حي المعلمين', 'الحر']],
-                    ['name_ar' => 'الهندية', 'name_en' => 'Al-Hindiya', 'areas' => ['الهندية المركز', 'الخيرات', 'جدول الغربي']],
+                    ['name_ar' => 'المكلا', 'name_en' => 'Al-Mukalla', 'neighborhoods' => ['حي الديس', 'حي فوة', 'حي الشرج', 'حي بويش']],
+                    ['name_ar' => 'سيئون', 'name_en' => 'Sayun', 'neighborhoods' => ['حي المركز', 'حي الحوطة', 'حي السلام']],
+                    ['name_ar' => 'تريم', 'name_en' => 'Tarim', 'neighborhoods' => ['حي المركز', 'حي العيدروس']],
+                    ['name_ar' => 'شبام', 'name_en' => 'Shibam', 'neighborhoods' => ['حي المركز', 'حي القديمة']],
+                    ['name_ar' => 'الشحر', 'name_en' => 'Al-Shihr', 'neighborhoods' => ['حي المركز', 'حي الميناء']],
                 ],
             ],
-            'الموصل' => [
-                'en' => 'Mosul',
-                'lat' => 36.3350,
-                'lng' => 43.1189,
+            'إب' => [
+                'en' => 'Ibb',
+                'lat' => 13.9667,
+                'lng' => 44.1667,
                 'districts' => [
-                    ['name_ar' => 'الموصل المركز', 'name_en' => 'Mosul Center', 'areas' => ['الدواسة', 'المجموعة', 'الزهور', 'النبي يونس']],
-                    ['name_ar' => 'تلعفر', 'name_en' => 'Tal Afar', 'areas' => ['تلعفر المركز', 'ربيعة', 'زمار']],
+                    ['name_ar' => 'إب المدينة', 'name_en' => 'Ibb City', 'neighborhoods' => ['حي الثورة', 'حي الوحدة', 'حي المطار']],
+                    ['name_ar' => 'جبلة', 'name_en' => 'Jiblah', 'neighborhoods' => ['حي المركز', 'حي القلعة']],
+                    ['name_ar' => 'يريم', 'name_en' => 'Yarim', 'neighborhoods' => ['حي المركز', 'حي السوق']],
                 ],
             ],
-            'السليمانية' => [
-                'en' => 'Sulaymaniyah',
-                'lat' => 35.5568,
-                'lng' => 45.4351,
+            'الحديدة' => [
+                'en' => 'Al-Hudaydah',
+                'lat' => 14.7979,
+                'lng' => 42.9540,
                 'districts' => [
-                    ['name_ar' => 'السليمانية المركز', 'name_en' => 'Sulaymaniyah Center', 'areas' => ['باخ تياري', 'رابرين', 'سالم', 'حي الضباط']],
-                    ['name_ar' => 'حلبجة', 'name_en' => 'Halabja', 'areas' => ['حلبجة المركز', 'خورمال', 'بيارة']],
+                    ['name_ar' => 'الحديدة المدينة', 'name_en' => 'Al-Hudaydah City', 'neighborhoods' => ['حي الميناء', 'حي الثورة', 'حي السبعين']],
+                    ['name_ar' => 'بيت الفقيه', 'name_en' => 'Bayt Al-Faqih', 'neighborhoods' => ['حي المركز', 'حي السوق']],
+                    ['name_ar' => 'زبيد', 'name_en' => 'Zabid', 'neighborhoods' => ['حي المركز', 'حي القلعة']],
                 ],
             ],
-            'ذي قار' => [
-                'en' => 'Dhi Qar',
-                'lat' => 31.0440,
-                'lng' => 46.2581,
+            'ذمار' => [
+                'en' => 'Dhamar',
+                'lat' => 14.5427,
+                'lng' => 44.4050,
                 'districts' => [
-                    ['name_ar' => 'الناصرية', 'name_en' => 'Nasiriyah', 'areas' => ['حي الحسين', 'حي المعلمين', 'السكك', 'الإسكان']],
-                    ['name_ar' => 'الشطرة', 'name_en' => 'Al-Shatra', 'areas' => ['الشطرة المركز', 'الغراف', 'الدواية']],
+                    ['name_ar' => 'ذمار المدينة', 'name_en' => 'Dhamar City', 'neighborhoods' => ['حي الجامعة', 'حي الثورة', 'حي السلام']],
+                    ['name_ar' => 'عنس', 'name_en' => 'Ans', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'المهرة' => [
+                'en' => 'Al-Mahrah',
+                'lat' => 16.5200,
+                'lng' => 52.1770,
+                'districts' => [
+                    ['name_ar' => 'الغيضة', 'name_en' => 'Al-Ghaydah', 'neighborhoods' => ['حي المركز', 'حي الميناء', 'حي السلام']],
+                    ['name_ar' => 'قشن', 'name_en' => 'Qishn', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'سيحوت', 'name_en' => 'Sayhut', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'مأرب' => [
+                'en' => 'Marib',
+                'lat' => 15.4542,
+                'lng' => 45.3269,
+                'districts' => [
+                    ['name_ar' => 'مأرب المدينة', 'name_en' => 'Marib City', 'neighborhoods' => ['حي الروضة', 'حي الجامعة', 'حي النصر']],
+                    ['name_ar' => 'صرواح', 'name_en' => 'Sirwah', 'neighborhoods' => ['حي المركز']],
+                    ['name_ar' => 'مأرب الوادي', 'name_en' => 'Marib Al-Wadi', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'لحج' => [
+                'en' => 'Lahij',
+                'lat' => 13.0579,
+                'lng' => 44.8831,
+                'districts' => [
+                    ['name_ar' => 'الحوطة', 'name_en' => 'Al-Hawtah', 'neighborhoods' => ['حي المركز', 'حي الوحدة', 'حي السلام']],
+                    ['name_ar' => 'تبن', 'name_en' => 'Tuban', 'neighborhoods' => ['حي المركز', 'حي المنطقة الحرة']],
+                ],
+            ],
+            'أبين' => [
+                'en' => 'Abyan',
+                'lat' => 13.5833,
+                'lng' => 45.3667,
+                'districts' => [
+                    ['name_ar' => 'زنجبار', 'name_en' => 'Zinjibar', 'neighborhoods' => ['حي المركز', 'حي الوحدة']],
+                    ['name_ar' => 'خنفر', 'name_en' => 'Khanfar', 'neighborhoods' => ['حي المركز', 'حي جعار']],
+                ],
+            ],
+            'الضالع' => [
+                'en' => 'Al-Dhale',
+                'lat' => 13.6947,
+                'lng' => 44.7300,
+                'districts' => [
+                    ['name_ar' => 'الضالع المدينة', 'name_en' => 'Al-Dhale City', 'neighborhoods' => ['حي المركز', 'حي الثورة']],
+                    ['name_ar' => 'قعطبة', 'name_en' => 'Qaatabah', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'البيضاء' => [
+                'en' => 'Al-Bayda',
+                'lat' => 13.9833,
+                'lng' => 45.5667,
+                'districts' => [
+                    ['name_ar' => 'البيضاء المدينة', 'name_en' => 'Al-Bayda City', 'neighborhoods' => ['حي المركز', 'حي الوحدة']],
+                    ['name_ar' => 'رداع', 'name_en' => 'Radaa', 'neighborhoods' => ['حي المركز', 'حي القلعة']],
+                ],
+            ],
+            'عمران' => [
+                'en' => 'Amran',
+                'lat' => 15.6594,
+                'lng' => 43.9439,
+                'districts' => [
+                    ['name_ar' => 'عمران المدينة', 'name_en' => 'Amran City', 'neighborhoods' => ['حي المركز', 'حي الثورة']],
+                    ['name_ar' => 'حجة', 'name_en' => 'Hajjah', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'صعدة' => [
+                'en' => 'Saada',
+                'lat' => 16.9400,
+                'lng' => 43.7600,
+                'districts' => [
+                    ['name_ar' => 'صعدة المدينة', 'name_en' => 'Saada City', 'neighborhoods' => ['حي المركز', 'حي الوحدة']],
+                ],
+            ],
+            'الجوف' => [
+                'en' => 'Al-Jawf',
+                'lat' => 16.0500,
+                'lng' => 45.2833,
+                'districts' => [
+                    ['name_ar' => 'الحزم', 'name_en' => 'Al-Hazm', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'حجة' => [
+                'en' => 'Hajjah',
+                'lat' => 15.6917,
+                'lng' => 43.6028,
+                'districts' => [
+                    ['name_ar' => 'حجة المدينة', 'name_en' => 'Hajjah City', 'neighborhoods' => ['حي المركز', 'حي الثورة']],
+                    ['name_ar' => 'حرض', 'name_en' => 'Haradh', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'المحويت' => [
+                'en' => 'Al-Mahwit',
+                'lat' => 15.4700,
+                'lng' => 43.5450,
+                'districts' => [
+                    ['name_ar' => 'المحويت المدينة', 'name_en' => 'Al-Mahwit City', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'ريمة' => [
+                'en' => 'Raymah',
+                'lat' => 14.6500,
+                'lng' => 43.7167,
+                'districts' => [
+                    ['name_ar' => 'الجبين', 'name_en' => 'Al-Jabin', 'neighborhoods' => ['حي المركز']],
+                ],
+            ],
+            'سقطرى' => [
+                'en' => 'Socotra',
+                'lat' => 12.4634,
+                'lng' => 53.8237,
+                'districts' => [
+                    ['name_ar' => 'حديبو', 'name_en' => 'Hadibo', 'neighborhoods' => ['حي المركز', 'حي الساحل']],
                 ],
             ],
         ];
 
-        foreach ($iraqData as $govNameAr => $govData) {
+        foreach ($yemenData as $govNameAr => $govData) {
             $governorate = Governorate::create([
                 'name_ar' => $govNameAr,
                 'name_en' => $govData['en'],
@@ -173,10 +315,10 @@ class ComprehensiveTestDataSeeder extends Seeder
 
                 $locations[$governorate->id]['districts'][] = $district;
 
-                foreach ($districtData['areas'] as $areaName) {
-                    Area::create([
-                        'name_ar' => $areaName,
-                        'name_en' => Str::slug($areaName),
+                foreach ($districtData['neighborhoods'] as $neighborhoodName) {
+                    Neighborhood::create([
+                        'name_ar' => $neighborhoodName,
+                        'name_en' => Str::slug($neighborhoodName),
                         'district_id' => $district->id,
                     ]);
                 }
@@ -574,7 +716,7 @@ class ComprehensiveTestDataSeeder extends Seeder
                 $governorate = $governorates[rand(0, count($governorates) - 1)];
                 $districtsList = $locations[$governorate->id]['districts'];
                 $district = $districtsList[rand(0, count($districtsList) - 1)];
-                $area = Area::where('district_id', $district->id)->inRandomOrder()->first();
+                $neighborhood = Neighborhood::where('district_id', $district->id)->inRandomOrder()->first();
 
                 $propertyType = $propertyTypes[rand(0, count($propertyTypes) - 1)];
                 $offerType = $offerTypes[rand(0, count($offerTypes) - 1)];
@@ -606,21 +748,21 @@ class ComprehensiveTestDataSeeder extends Seeder
                 }
 
                 $descKey = $propertyType->name;
-                $descOptions = $descriptions[$descKey] ?? ["عقار مميز {$offerType->name} في منطقة {$area->name_ar}"];
+                $descOptions = $descriptions[$descKey] ?? ["عقار مميز {$offerType->name} في حي {$neighborhood->name_ar}"];
                 $description = $descOptions[rand(0, count($descOptions) - 1)];
 
                 $property = Property::create([
                     'office_id' => $office->id,
                     'property_type_id' => $propertyType->id,
                     'offer_type_id' => $offerType->id,
-                    'title' => "{$propertyType->name} {$offerType->name} في {$area->name_ar} - {$governorate->name_ar}",
-                    'description' => $description . ". الموقع: {$area->name_ar}، {$district->name_ar}، {$governorate->name_ar}",
+                    'title' => "{$propertyType->name} {$offerType->name} في {$neighborhood->name_ar} - {$governorate->name_ar}",
+                    'description' => $description . ". الموقع: {$neighborhood->name_ar}، {$district->name_ar}، {$governorate->name_ar}",
                     'price' => $price,
                     'price_negotiable' => rand(0, 1),
                     'governorate_id' => $governorate->id,
                     'district_id' => $district->id,
-                    'area_id' => $area->id,
-                    'address' => "شارع " . ['الرئيسي', 'الفرعي', 'التجاري', 'السكني'][rand(0, 3)] . "، {$area->name_ar}",
+                    'neighborhood_id' => $neighborhood->id,
+                    'address' => "شارع " . ['الرئيسي', 'الفرعي', 'التجاري', 'السكني'][rand(0, 3)] . "، {$neighborhood->name_ar}",
                     'latitude' => 33.3 + (rand(-300, 300) / 100),
                     'longitude' => 44.3 + (rand(-300, 300) / 100),
                     'status' => ['available', 'available', 'available', 'reserved', 'sold'][rand(0, 4)],
@@ -719,8 +861,8 @@ class ComprehensiveTestDataSeeder extends Seeder
         $this->command->info('📊 ملخص البيانات المُنشأة:');
         $this->command->info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
         $this->command->info('📍 المحافظات: ' . Governorate::count());
-        $this->command->info('📍 الأقضية: ' . District::count());
-        $this->command->info('📍 المناطق: ' . Area::count());
+        $this->command->info('📍 المديريات: ' . District::count());
+        $this->command->info('📍 الأحياء: ' . Neighborhood::count());
         $this->command->info('📦 الباقات: ' . Plan::count());
         $this->command->info('🏢 المكاتب: ' . Office::count());
         $this->command->info('� مستخدمي المكاتب: ' . User::whereIn('user_type', ['office_owner', 'office_employee'])->count());

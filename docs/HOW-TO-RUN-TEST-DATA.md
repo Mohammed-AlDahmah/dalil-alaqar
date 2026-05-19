@@ -73,7 +73,7 @@ php artisan db:seed --class=ComprehensiveTestDataSeeder
 **هذا سينشئ:**
 - 📍 3 محافظات (صنعاء، عدن، تعز)
 - 📍 7 مديريات
-- 📍 21 منطقة
+- 📍 21 حي
 - 📦 4 باقات (Basic, Professional, Enterprise, VIP)
 - 🏢 8 مكاتب عقارية
 - 📝 8 اشتراكات (6 نشطة، 1 معلقة، 1 نشطة)
@@ -94,7 +94,7 @@ php artisan db:seed --class=ComprehensiveTestDataSeeder
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📍 المحافظات: 3
 📍 المديريات: 7
-📍 المناطق: 21
+📍 الأحياء: 21
 📦 الباقات: 4
 🏢 المكاتب: 8
 📝 الاشتراكات: 8
@@ -128,7 +128,7 @@ php artisan db:seed --class=ComprehensiveTestDataSeeder
 2. ✅ `/admin/roles` - الأدوار
 3. ✅ `/admin/governorates` - المحافظات
 4. ✅ `/admin/districts` - المديريات
-5. ✅ `/admin/areas` - المناطق
+5. ✅ `/admin/neighborhoods` - الأحياء
 6. ✅ `/admin/plans` - الباقات
 7. ✅ `/admin/offices` - المكاتب
 8. ✅ `/admin/subscriptions` - الاشتراكات
@@ -195,7 +195,7 @@ php artisan db:seed --class=ComprehensiveTestDataSeeder
 ### **6. العقارات:**
 - كل مكتب نشط له 5-20 عقار (حسب الباقة)
 - كل عقار له 2-5 صور
-- العقارات موزعة على جميع المحافظات والمديريات والمناطق
+- العقارات موزعة على جميع المحافظات والمديريات والأحياء
 
 ---
 

@@ -155,7 +155,7 @@
 ## المرحلة 4: جداول المواقع الجغرافية
 
 **✅ ملاحظة:** الجداول موجودة مسبقاً في المشروع بالبنية التالية:
-- `governorates` (محافظات) → `districts` (مديريات) → `areas` (مناطق)
+- `governorates` (محافظات) → `districts` (مديريات) → `neighborhoods` (أحياء)
 - تم الاحتفاظ بالبنية الحالية للمرونة المستقبلية
 
 ### 4.1 جدول المحافظات (governorates)
@@ -169,7 +169,7 @@
     - created_at, updated_at, deleted_at ✅
 
 - [x] 4.1.2 إنشاء Model: Governorate (موجود مسبقاً)
-- [x] 4.1.3 إضافة العلاقات (hasMany districts, hasManyThrough areas) ✅
+- [x] 4.1.3 إضافة العلاقات (hasMany districts, hasManyThrough neighborhoods) ✅
 - [x] 4.1.4 تشغيل Migration (تم مسبقاً)
 
 ### 4.2 جدول المديريات (districts)
@@ -184,10 +184,10 @@
     - created_at, updated_at, deleted_at ✅
 
 - [x] 4.2.2 إنشاء Model: District (موجود مسبقاً)
-- [x] 4.2.3 إضافة العلاقات (belongsTo governorate, hasMany areas) ✅
+- [x] 4.2.3 إضافة العلاقات (belongsTo governorate, hasMany neighborhoods) ✅
 - [x] 4.2.4 تشغيل Migration (تم مسبقاً)
 
-### 4.3 جدول المناطق (areas)
+### 4.3 جدول الأحياء (areas)
 - [x] 4.3.1 إنشاء Migration (موجود مسبقاً - 2025_09_20_133737_create_areas_table.php)
   - الحقول:
     - id (bigint, primary key) ✅
@@ -198,14 +198,14 @@
     - created_by, updated_by ✅
     - created_at, updated_at, deleted_at ✅
 
-- [x] 4.3.2 إنشاء Model: Area (موجود مسبقاً)
+- [x] 4.3.2 إنشاء Model: Neighborhood (موجود مسبقاً)
 - [x] 4.3.3 إضافة العلاقات (belongsTo district) ✅
 - [x] 4.3.4 تشغيل Migration (تم مسبقاً)
 
 ### 4.4 بيانات أولية للمواقع
 - [x] 4.4.1 إنشاء Seeder للمحافظات (تم - 22 محافظة يمنية)
 - [x] 4.4.2 إنشاء Seeder للمديريات (تم - 27 مديرية رئيسية)
-- [x] 4.4.3 إنشاء Seeder للمناطق (تم - 16 منطقة رئيسية)
+- [x] 4.4.3 إنشاء Seeder للأحياء (تم - 16 حي رئيسية)
 - [x] 4.4.4 تشغيل Seeders (تم بنجاح)
 
 ---
@@ -453,7 +453,7 @@
     - price, price_negotiable ✅
   
   - معلومات الموقع:
-    - governorate_id (FK), district_id (FK, nullable), area_id (FK, nullable) ✅
+    - governorate_id (FK), district_id (FK, nullable), neighborhood_id (FK, nullable) ✅
     - address, latitude, longitude ✅
   
   - معلومات الاتصال:
@@ -474,13 +474,13 @@
   - belongsTo offerType ✅
   - belongsTo governorate ✅
   - belongsTo district ✅
-  - belongsTo area ✅
+  - belongsTo neighborhood ✅
   - hasMany images ✅
   - hasOne primaryImage ✅
 
 - [x] 8.5.1.4 إضافة Scopes والـ Helper Methods (تم)
   - available(), published(), forSale(), forRent() ✅
-  - inGovernorate(), inDistrict(), inArea() ✅
+  - inGovernorate(), inDistrict(), inNeighborhood() ✅
   - priceBetween(), orderByPriority() ✅
   - رقم الإعلان التلقائي (AQ-2026-001) ✅
 
@@ -717,14 +717,14 @@
 - [x] 10.2.10 DistrictDTO - موجود ✅
 - [x] 10.2.11 صفحات Vue للمديريات (Index, Create, Edit, Show) ✅
 - [x] 10.2.12 Routes للمديريات ✅
-- [x] 10.2.13 AreaController - موجود ✅
-- [x] 10.2.14 AreaRepository - موجود ✅
-- [x] 10.2.15 AreaService - موجود ✅
-- [x] 10.2.16 AreaDTO - موجود ✅
-- [x] 10.2.17 صفحات Vue للمناطق (Index, Create, Edit, Show) ✅
-- [x] 10.2.18 Routes للمناطق ✅
+- [x] 10.2.13 NeighborhoodController - موجود ✅
+- [x] 10.2.14 NeighborhoodRepository - موجود ✅
+- [x] 10.2.15 NeighborhoodService - موجود ✅
+- [x] 10.2.16 NeighborhoodDTO - موجود ✅
+- [x] 10.2.17 صفحات Vue للأحياء (Index, Create, Edit, Show) ✅
+- [x] 10.2.18 Routes للأحياء ✅
 - [x] 10.2.19 رابط المواقع في Sidebar ✅
-- [x] 10.2.20 إصلاح مشكلة عدم ظهور المديريات في Select (Create/Edit Area) ✅
+- [x] 10.2.20 إصلاح مشكلة عدم ظهور المديريات في Select (Create/Edit Neighborhood) ✅
 
 ### 10.3 صفحة إدارة المستخدمين ✅ **مكتمل 100%**
 - [x] 10.3.1 UserController - موجود ✅

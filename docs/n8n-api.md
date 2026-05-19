@@ -267,8 +267,8 @@ X-N8N-API-Key: your-api-key-here
     "message_type": "interactive",
     "body": {
         "type": "list",
-        "text": "اختر المنطقة التي تبحث فيها:",
-        "button_text": "عرض المناطق",
+        "text": "اختر الحي التي تبحث فيها:",
+        "button_text": "عرض الأحياء",
         "sections": [
             {
                 "title": "بغداد",
@@ -445,8 +445,8 @@ All filter parameters are optional query string parameters.
 | `property_type_id` | integer | Filter by property type (e.g., apartment, house) |
 | `offer_type_id`    | integer | Filter by offer type (e.g., sale, rent)          |
 | `governorate_id`   | integer | Filter by governorate (محافظة)                   |
-| `district_id`      | integer | Filter by district (قضاء)                        |
-| `area_id`          | integer | Filter by area (منطقة)                           |
+| `district_id`      | integer | Filter by district (مديرية)                      |
+| `neighborhood_id`  | integer | Filter by neighborhood (حي)                      |
 | `min_price`        | numeric | Minimum price filter                             |
 | `max_price`        | numeric | Maximum price filter                             |
 

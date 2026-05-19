@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreAreaRequest extends FormRequest
+class UpdateNeighborhoodRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -21,11 +21,12 @@ class StoreAreaRequest extends FormRequest
      */
     public function rules(): array
     {
+        $neighborhoodId = $this->route('neighborhood') ? $this->route('neighborhood')->id : null;
         return [
-            'name_ar' => 'required|string|max:255|unique:areas,name_ar',
-            'name_en' => 'required|string|max:255|unique:areas,name_en',
+            'name_ar' => 'sometimes|required|string|max:255|unique:neighborhoods,name_ar,' . $neighborhoodId,
+            'name_en' => 'sometimes|required|string|max:255|unique:neighborhoods,name_en,' . $neighborhoodId,
             'is_active' => 'nullable|boolean',
-            'district_id' => 'required|exists:districts,id',
+            'district_id' => 'sometimes|required|exists:districts,id',
             'created_by' => 'nullable|exists:users,id',
             'updated_by' => 'nullable|exists:users,id',
         ];

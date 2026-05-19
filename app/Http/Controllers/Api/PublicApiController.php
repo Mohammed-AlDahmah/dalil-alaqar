@@ -4,22 +4,35 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Traits\ApiResponse;
-use App\Models\Advertisement;
-use App\Models\Area;
-use App\Models\Currency;
-use App\Models\District;
-use App\Models\Governorate;
-use App\Models\Office;
-use App\Models\OfferType;
-use App\Models\Promotion;
-use App\Models\Property;
-use App\Models\PropertyType;
+use App\Repositories\AdvertisementRepository;
+use App\Repositories\NeighborhoodRepository;
+use App\Repositories\CurrencyRepository;
+use App\Repositories\DistrictRepository;
+use App\Repositories\GovernorateRepository;
+use App\Repositories\OfferTypeRepository;
+use App\Repositories\OfficeRepository;
+use App\Repositories\PromotionRepository;
+use App\Repositories\PropertyRepository;
+use App\Repositories\PropertyTypeRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class PublicApiController extends Controller
 {
     use ApiResponse;
+
+    public function __construct(
+        protected PropertyRepository $propertyRepository,
+        protected OfficeRepository $officeRepository,
+        protected AdvertisementRepository $advertisementRepository,
+        protected PromotionRepository $promotionRepository,
+        protected GovernorateRepository $governorateRepository,
+        protected DistrictRepository $districtRepository,
+        protected NeighborhoodRepository $neighborhoodRepository,
+        protected PropertyTypeRepository $propertyTypeRepository,
+        protected OfferTypeRepository $offerTypeRepository,
+        protected CurrencyRepository $currencyRepository,
+    ) {}
 
     // ========================================
     // Properties
@@ -31,55 +44,28 @@ class PublicApiController extends Controller
      */
     public function properties(Request $request): JsonResponse
     {
-        $query = Property::available()
-            ->published()
-            ->with([
-                'propertyType',
-                'offerType',
-                'area.district.governorate',
-                'currency',
-                'primaryImage',
-                'office:id,name',
-            ]);
+        $filters = $request->only([
+            'search',
+            'property_type_id',
+            'offer_type_id',
+            'governorate_id',
+            'district_id',
+            'neighborhood_id',
+        ]);
 
-        // Filters
-        if ($request->filled('property_type_id')) {
-            $query->where('property_type_id', $request->input('property_type_id'));
-        }
-
-        if ($request->filled('offer_type_id')) {
-            $query->where('offer_type_id', $request->input('offer_type_id'));
-        }
-
-        if ($request->filled('governorate_id')) {
-            $query->where('governorate_id', $request->input('governorate_id'));
-        }
-
-        if ($request->filled('district_id')) {
-            $query->where('district_id', $request->input('district_id'));
-        }
-
-        if ($request->filled('area_id')) {
-            $query->where('area_id', $request->input('area_id'));
-        }
-
+        // Map public API filter names to repository filter names
         if ($request->filled('min_price')) {
-            $query->where('price', '>=', $request->input('min_price'));
+            $filters['price_min'] = $request->input('min_price');
         }
-
         if ($request->filled('max_price')) {
-            $query->where('price', '<=', $request->input('max_price'));
+            $filters['price_max'] = $request->input('max_price');
         }
 
-        if ($request->filled('search')) {
-            $search = $request->input('search');
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
-            });
-        }
+        // Only show available published properties
+        $filters['status'] = 'available';
 
-        $properties = $query->orderBy('published_at', 'desc')->paginate(20);
+        $perPage = $request->input('per_page', 20);
+        $properties = $this->propertyRepository->getAllWithRelations($filters, $perPage);
 
         return $this->paginatedResponse($properties, 'تم جلب العقارات بنجاح');
     }
@@ -90,24 +76,19 @@ class PublicApiController extends Controller
      */
     public function showProperty(int $id): JsonResponse
     {
-        $property = Property::available()
-            ->published()
-            ->with([
-                'images',
-                'office:id,name,phone,whatsapp_number',
-                'propertyType',
-                'offerType',
-                'area.district.governorate',
-                'currency',
-            ])
-            ->find($id);
+        $property = $this->propertyRepository->findWithRelations($id);
 
         if (!$property) {
             return $this->errorResponse('العقار غير موجود', 404);
         }
 
-        // Increment views
-        $property->incrementViews();
+        // Only show available published properties
+        if ($property->status !== 'available' || !$property->published_at) {
+            return $this->errorResponse('العقار غير موجود', 404);
+        }
+
+        // Increment views via repository
+        $this->propertyRepository->incrementViews($id);
 
         return $this->successResponse($property, 'تم جلب تفاصيل العقار بنجاح');
     }
@@ -122,15 +103,17 @@ class PublicApiController extends Controller
      */
     public function offices(Request $request): JsonResponse
     {
-        $query = Office::active()
-            ->verified()
-            ->with(['governorate', 'district', 'subscription.plan']);
+        $query = $this->officeRepository->query()
+            ->where('status', 'active')
+            ->where('is_verified', true)
+            ->with(['governorate:id,name_ar', 'district:id,name_ar']);
 
         if ($request->filled('governorate_id')) {
             $query->where('governorate_id', $request->input('governorate_id'));
         }
 
-        $offices = $query->orderBy('rating', 'desc')->paginate(20);
+        $offices = $query->orderBy('rating', 'desc')
+            ->paginate($request->input('per_page', 20));
 
         return $this->paginatedResponse($offices, 'تم جلب المكاتب بنجاح');
     }
@@ -141,20 +124,22 @@ class PublicApiController extends Controller
      */
     public function showOffice(int $id): JsonResponse
     {
-        $office = Office::active()
-            ->verified()
-            ->with(['governorate', 'district'])
+        $office = $this->officeRepository->query()
+            ->where('status', 'active')
+            ->where('is_verified', true)
+            ->with(['governorate:id,name_ar', 'district:id,name_ar'])
             ->find($id);
 
         if (!$office) {
             return $this->errorResponse('المكتب غير موجود', 404);
         }
 
-        // Get latest 10 available properties
-        $recentProperties = $office->properties()
-            ->available()
-            ->published()
-            ->with(['propertyType', 'offerType', 'primaryImage', 'currency'])
+        // Get latest 10 available properties via PropertyRepository
+        $recentProperties = $this->propertyRepository->query()
+            ->where('office_id', $office->id)
+            ->where('status', 'available')
+            ->whereNotNull('published_at')
+            ->with(['propertyType:id,name', 'offerType:id,name', 'primaryImage', 'currency:id,symbol'])
             ->orderBy('published_at', 'desc')
             ->take(10)
             ->get();
@@ -173,14 +158,10 @@ class PublicApiController extends Controller
      * GET /api/public/advertisements
      * الإعلانات النشطة
      */
-    public function advertisements(): JsonResponse
+    public function advertisements(Request $request): JsonResponse
     {
-        $advertisements = Advertisement::active()
-            ->orderBy('order')
-            ->get();
-
-        // Increment views for all returned ads
-        Advertisement::active()->increment('views_count');
+        $position = $request->input('position');
+        $advertisements = $this->advertisementRepository->getActive($position);
 
         return $this->successResponse($advertisements, 'تم جلب الإعلانات بنجاح');
     }
@@ -195,9 +176,7 @@ class PublicApiController extends Controller
      */
     public function promotions(): JsonResponse
     {
-        $promotions = Promotion::active()
-            ->with(['office:id,name', 'property:id,title', 'plan:id,name'])
-            ->get();
+        $promotions = $this->promotionRepository->getActive();
 
         return $this->successResponse($promotions, 'تم جلب العروض الترويجية بنجاح');
     }
@@ -208,69 +187,69 @@ class PublicApiController extends Controller
 
     /**
      * GET /api/public/data/governorates
-     * جميع المحافظات مع عدد الأقضية
+     * جميع المحافظات مع عدد المديريات
      */
     public function governorates(): JsonResponse
     {
-        $governorates = Governorate::withCount('districts')->get();
+        $governorates = $this->governorateRepository->query()
+            ->withCount('districts')
+            ->get();
 
         return $this->successResponse($governorates, 'تم جلب المحافظات بنجاح');
     }
 
     /**
      * GET /api/public/data/governorates/{id}/districts
-     * أقضية محافظة معينة مع عدد المناطق
+     * مديريات محافظة معينة مع عدد الأحياء
      */
     public function districts(int $id): JsonResponse
     {
-        $governorate = Governorate::find($id);
+        $governorate = $this->governorateRepository->find($id);
 
         if (!$governorate) {
             return $this->errorResponse('المحافظة غير موجودة', 404);
         }
 
-        $districts = District::where('governorate_id', $id)
-            ->withCount('areas')
-            ->get();
+        $districts = $this->districtRepository->getByGovernorate($id);
 
-        return $this->successResponse($districts, 'تم جلب الأقضية بنجاح');
+        return $this->successResponse($districts, 'تم جلب المديريات بنجاح');
     }
 
     /**
-     * GET /api/public/data/districts/{id}/areas
-     * مناطق قضاء معين
+     * GET /api/public/data/districts/{id}/neighborhoods
+     * أحياء مديرية معينة
      */
-    public function areas(int $id): JsonResponse
+    public function neighborhoods(int $id): JsonResponse
     {
-        $district = District::find($id);
+        $district = $this->districtRepository->find($id);
 
         if (!$district) {
-            return $this->errorResponse('القضاء غير موجود', 404);
+            return $this->errorResponse('المديرية غير موجودة', 404);
         }
 
-        $areas = Area::where('district_id', $id)->get();
+        $neighborhoods = $this->neighborhoodRepository->getByDistrict($id);
 
-        return $this->successResponse($areas, 'تم جلب المناطق بنجاح');
+        return $this->successResponse($neighborhoods, 'تم جلب الأحياء بنجاح');
     }
 
     /**
      * GET /api/public/data/property-types
-     * جميع أنواع العقارات
+     * جميع أنواع العقارات النشطة
      */
     public function propertyTypes(): JsonResponse
     {
-        $types = PropertyType::orderBy('order')->get();
+        $types = $this->propertyTypeRepository->getActive();
 
         return $this->successResponse($types, 'تم جلب أنواع العقارات بنجاح');
     }
 
     /**
      * GET /api/public/data/offer-types
-     * جميع أنواع العروض
+     * جميع أنواع العروض النشطة
      */
     public function offerTypes(): JsonResponse
     {
-        $types = OfferType::all();
+        $types = $this->offerTypeRepository->getActive();
 
         return $this->successResponse($types, 'تم جلب أنواع العروض بنجاح');
     }
@@ -281,9 +260,7 @@ class PublicApiController extends Controller
      */
     public function currencies(): JsonResponse
     {
-        $currencies = Currency::where('is_active', true)
-            ->orderBy('is_default', 'desc')
-            ->get();
+        $currencies = $this->currencyRepository->getActive();
 
         return $this->successResponse($currencies, 'تم جلب العملات بنجاح');
     }

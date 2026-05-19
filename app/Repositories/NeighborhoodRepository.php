@@ -2,18 +2,18 @@
 
 namespace App\Repositories;
 
-use App\Models\Area;
-use App\Repositories\Contracts\AreaRepositoryInterface;
+use App\Models\Neighborhood;
+use App\Repositories\Contracts\NeighborhoodRepositoryInterface;
 use App\Repositories\Eloquent\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 
-class AreaRepository extends BaseRepository implements AreaRepositoryInterface
+class NeighborhoodRepository extends BaseRepository implements NeighborhoodRepositoryInterface
 {
     protected array $defaultWith = [
         'district' => ['id', 'name_ar', 'name_en'],
     ];
 
-    public function __construct(Area $model)
+    public function __construct(Neighborhood $model)
     {
         parent::__construct($model);
     }
@@ -28,7 +28,7 @@ class AreaRepository extends BaseRepository implements AreaRepositoryInterface
     }
 
     /**
-     * الحصول على قائمة المناطق للاختيار (dropdown)
+     * الحصول على قائمة الأحياء للاختيار (dropdown)
      */
     public function getSelectList(): Collection
     {

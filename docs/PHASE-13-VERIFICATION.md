@@ -31,7 +31,7 @@
 - ✅ OfferType
 - ✅ Governorate
 - ✅ District
-- ✅ Area
+- ✅ Neighborhood
 - ✅ Plan
 - ✅ Role
 - ✅ Permission

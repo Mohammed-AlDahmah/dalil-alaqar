@@ -19,9 +19,9 @@ class Governorate extends BaseModel
         return $this->hasMany(District::class);
     }
 
-    public function areas()
+    public function neighborhoods()
     {
-        return $this->hasManyThrough(Area::class, District::class);
+        return $this->hasManyThrough(Neighborhood::class, District::class);
     }
 
 }

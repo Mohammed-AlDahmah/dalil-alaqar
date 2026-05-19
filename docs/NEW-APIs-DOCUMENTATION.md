@@ -90,10 +90,10 @@ GET /api/public/governorates/{governorate_id}/districts
 
 ---
 
-### 1.3 عرض المناطق حسب المديرية
+### 1.3 عرض الأحياء حسب المديرية
 
 ```http
-GET /api/public/districts/{district_id}/areas
+GET /api/public/districts/{district_id}/neighborhoods
 ```
 
 **Response:**

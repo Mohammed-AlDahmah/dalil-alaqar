@@ -83,7 +83,7 @@
 - `permissions` - الصلاحيات
 
 ### المواقع:
-- `governorates` → `districts` → `areas`
+- `governorates` → `districts` → `neighborhoods`
 
 ### أنواع العقارات:
 - `property_types` - (شقة، فيلا، أرض، إلخ)

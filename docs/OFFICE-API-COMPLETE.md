@@ -182,7 +182,7 @@ Authorization: Bearer {token}
 - `status` - الحالة (available, reserved, sold, rented)
 - `governorate_id` - المحافظة
 - `district_id` - المديرية
-- `area_id` - المنطقة
+- `neighborhood_id` - الحي
 - `price_min` - السعر الأدنى
 - `price_max` - السعر الأعلى
 
@@ -228,7 +228,7 @@ Content-Type: application/json
   "price_negotiable": true,
   "governorate_id": 1,
   "district_id": 5,
-  "area_id": 12,
+  "neighborhood_id": 12,
   "address": "شارع الزبيري، بجوار مسجد الصالح",
   "latitude": 15.3694,
   "longitude": 44.1910,

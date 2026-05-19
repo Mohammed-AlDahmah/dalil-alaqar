@@ -80,7 +80,7 @@ Route::prefix('office')->name('office.')->group(function () {
         Route::prefix('data')->name('data.')->group(function () {
             Route::get('/governorates', [PublicDataController::class, 'governorates'])->name('governorates');
             Route::get('/governorates/{governorate}/districts', [PublicDataController::class, 'districts'])->name('districts');
-            Route::get('/districts/{district}/areas', [PublicDataController::class, 'areas'])->name('areas');
+            Route::get('/districts/{district}/neighborhoods', [PublicDataController::class, 'neighborhoods'])->name('neighborhoods');
             Route::get('/property-types', [PublicDataController::class, 'propertyTypes'])->name('property-types');
             Route::get('/offer-types', [PublicDataController::class, 'offerTypes'])->name('offer-types');
             Route::get('/currencies', [PublicDataController::class, 'currencies'])->name('currencies');
@@ -165,7 +165,7 @@ Route::prefix('public')->middleware('throttle:60,1')->group(function () {
     Route::prefix('data')->group(function () {
         Route::get('/governorates', [PublicApiController::class, 'governorates']);
         Route::get('/governorates/{id}/districts', [PublicApiController::class, 'districts']);
-        Route::get('/districts/{id}/areas', [PublicApiController::class, 'areas']);
+        Route::get('/districts/{id}/neighborhoods', [PublicApiController::class, 'neighborhoods']);
         Route::get('/property-types', [PublicApiController::class, 'propertyTypes']);
         Route::get('/offer-types', [PublicApiController::class, 'offerTypes']);
         Route::get('/currencies', [PublicApiController::class, 'currencies']);
