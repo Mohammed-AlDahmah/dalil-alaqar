@@ -1,12 +1,19 @@
 ## وصف المشروع
 
-هذا المشروع هو قالب مبني على Laravel مهيأ لتطبيقات الويب الإدارية. يحتوي على نماذج Eloquent مرتبة وفق نمط Repository/Service، واجهة أمامية مبنية بـ Vite، وتصدير مسارات باستخدام Ziggy.
+قالب أساسي (Base Template) مبني على **Laravel 12 + Inertia/Vue 3 + Tailwind** مع **Spatie Permission**، جاهز لبدء مشاريع SaaS إدارية جديدة.
 
-الملفات والميزات الهامة:
+### الوحدات المتضمنة
 
-- `app/Models/BaseModel.php`: نموذج أساسي (BaseModel) ترث منه النماذج الأخرى ويحتوي على حقول مشتركة مثل `created_by`, `updated_by`, و`is_active`.
-- هيكل `app/Repositories` و`app/Services` لتنظيم منطق الوصول إلى البيانات وخدمات التطبيق.
-- واجهة أمامية في `resources/js` تستخدم Vite وZiggy.
+- **المستخدمون، الأدوار، الصلاحيات**
+- **التسلسل الجغرافي:** محافظات → مديريات → أحياء
+- **الاشتراكات:** باقات، اشتراكات، مدفوعات (مرتبطة بالمستخدم)
+- **البنية التحتية:** مصادقة، لوحة تحكم، سجل النشاط، الملف الشخصي، تعدد اللغات
+
+### الهيكل
+
+- `app/Models/BaseModel.php` — نموذج أساسي مع `created_by`, `updated_by`, `is_active`
+- `app/Repositories` + `app/Services` + `app/DTOs` — نمط Repository/Service
+- `resources/js` — واجهة Inertia/Vue مع Vite و Ziggy
 
 ## المتطلبات
 
@@ -21,7 +28,7 @@
 
 ```bash
 git clone <your-repo-url> .
-cd /path/to/hamid_templetev2
+cd /path/to/codebarins_base
 ```
 
 2. تثبيت تبعيات PHP:
@@ -45,14 +52,20 @@ php artisan key:generate
 
 5. (اختياري) إذا لم تكن تستخدم قاعدة بيانات، ضبط `CACHE_DRIVER=file` في `.env` لتجنب أخطاء عند تشغيل بعض أوامر Artisan.
 
-6. تثبيت تبعيات الواجهة وبناء الأصول:
+6. تشغيل الهجرات والبيانات الأولية:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+7. تثبيت تبعيات الواجهة وبناء الأصول:
 
 ```bash
 npm ci --no-audit --no-fund
 npm run build
 ```
 
-7. توليد ملفات التوزيع (إذا رغبت):
+8. توليد ملفات التوزيع (إذا رغبت):
 
 ```bash
 php artisan route:clear
@@ -92,12 +105,18 @@ php artisan ziggy:generate resources/js/ziggy.js
 npm run build
 ```
 
-## ملاحظات وملاحظات خاصة بالمشروع
+## بيانات الدخول الافتراضية (بعد seed)
 
-- تم إنشاء `BaseModel` في `app/Models/BaseModel.php` لتقليل التكرار في النماذج.
-- تم حذف مجال Advertisement كاملًا من المشروع (موديل، ريبو، سيرفس، الكنترولات، المايجريشن، الفاكتوري، والسييدر).
+| الدور | البريد | كلمة المرور |
+|-------|--------|-------------|
+| Super Admin | `admin@example.com` | `password` |
+| Admin | `admin2@example.com` | `password` |
+| Manager | `manager@example.com` | `password` |
+| Editor | `editor@example.com` | `password` |
+| Data Entry | `dataentry@example.com` | `password` |
+| Viewer | `viewer@example.com` | `password` |
 
-## القضايا المعروفة والحلول المؤقتة
+## ملاحظات
 
 - أثناء توليد autoload قد تظهر تحذيرات PSR-4 لبعض الملفات (مثال: Requests) بسبب عدم توافق الاسماء/المسارات. يفضل فتح التحذيرات وتصحيح الـ namespace أو اسم الملف المطابق لمسار PSR-4.
 - أمر `php artisan cache:clear` قد يفشل إذا لم تكن إعدادات قاعدة البيانات في `.env` صحيحة لأن بعض إعدادات الكاش قد تعتمد على DB. حل سريع: عيّن `CACHE_DRIVER=file` مؤقتًا في `.env` ثم شغّل الأمر.
@@ -112,4 +131,4 @@ npm run build
 
 ---
 
-آخر تحديث: 17 أكتوبر 2025
+آخر تحديث: يونيو 2026
